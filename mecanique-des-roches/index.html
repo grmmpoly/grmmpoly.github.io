@@ -1,0 +1,1780 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mécanique des roches — Notes de cours</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+/* VOICE: notes de cours universitaires, calmes et exactes.
+   IDEA: une monographie technique de terrain, coupe de massif rocheux en couverture.
+   PICTURE: coupe d'un massif diaclasé avec un cercle de Mohr tracé par-dessus.
+   COLOUR and TYPE: papier blanc, encre ardoise, granite gris, accent bleu profond, surlignage jaune minéral ; Plex Sans + Source Serif.
+   LAYOUT: sommaire latéral fixe au-dessus de 1000px, colonne de lecture de 720px, figures interactives en pleine colonne. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15191b);--ink:light-dark(#1f2a2e,#e3e7e8);--mute:light-dark(#5d6a6f,#9aa7ab);--plane:light-dark(#eef0ee,#1e2427);--line:light-dark(#d5d9d8,#334047);--acc:light-dark(#0f5c75,#6cc3dd);--hi:light-dark(#f2c230,#e0b22a);--red:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.62 "Source Serif 4",Georgia,serif;overflow-x:clip}
+h1,h2,h3,h4,nav,figcaption,.w,table,.lab{font-family:"IBM Plex Sans",system-ui,sans-serif}
+a{color:var(--acc)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--plane);border-bottom:1px solid var(--line);padding:clamp(28px,5vw,48px) max(5vw,16px)}
+.hero .in{max-width:1240px;margin:0 auto}
+.hero h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 10px;font-weight:600;text-wrap:balance}
+.hero p{margin:0;color:var(--mute);font-family:"IBM Plex Sans",sans-serif;font-size:16px}
+</style>
+<header class="hero"><div class="in">
+<h1>Mécanique des roches</h1>
+<p>Notes de cours · GLQ3425 Introduction à la mécanique des roches · Polytechnique Montréal · Pedro Cacciari</p>
+</div></header>
+
+<style>
+.wrap{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:0 48px;padding:0 max(5vw,16px)}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 0;font-size:14px}
+nav.toc .bar{display:flex;align-items:center;gap:12px}
+nav.toc button{font:600 14px "IBM Plex Sans",sans-serif;min-height:40px;padding:6px 14px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;flex:none}
+nav.toc .cur{color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+nav.toc ul{list-style:none;margin:0;padding:0;display:none;max-height:70vh;overflow:auto}
+nav.toc.open ul{display:block;padding:8px 0}
+nav.toc li a{display:block;padding:6px 0 6px 14px;text-decoration:none;color:var(--mute)}
+nav.toc li.ch a{color:var(--ink);font-weight:600;padding:12px 0 4px}
+nav.toc .ch span{color:var(--acc);font-weight:600;margin-right:6px}
+nav.toc a.on{color:var(--acc)}
+nav.toc .soon{color:var(--mute);font-size:13px;margin:6px 0 0;display:none}
+nav.toc.open .soon{display:block}
+@media(min-width:1000px){.wrap{grid-template-columns:260px minmax(0,760px)}
+ nav.toc{align-self:start;max-height:100vh;overflow:auto;border:0;padding:28px 0;background:none}
+ nav.toc .bar{display:none}nav.toc ul{display:block;max-height:none;overflow:visible}nav.toc .soon{display:block}
+ nav.toc li a{padding:3px 0 3px 12px;border-left:2px solid var(--line)}
+ nav.toc li.ch a{padding:14px 0 6px;border:0}
+ nav.toc li a.on{border-left-color:var(--acc)}}
+main{padding:8px 0 80px}
+main h2{font-size:clamp(28px,3.4vw,38px);line-height:1.1;margin:64px 0 16px;padding-top:24px;border-top:3px solid var(--ink);text-wrap:balance;font-weight:600}
+main h3{font-size:22px;margin:40px 0 8px;font-weight:600}
+main h4{font-size:17px;margin:28px 0 4px;font-weight:600;color:var(--acc)}
+main p,main li{max-width:70ch}
+.eq{margin:18px 0;overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.eq code{white-space:pre-wrap;font-size:13px;color:var(--mute)}
+.eq .katex-display{margin:0}
+figure{margin:24px 0;background:#fff;border:1px solid var(--line);padding:12px}
+figure img{display:block;max-width:100%;height:auto;margin:0 auto}
+figcaption{font-size:14px;color:#3e4a4e;margin-top:10px;line-height:1.45}
+blockquote.ex{margin:22px 0;padding:14px 18px;background:var(--plane);border-left:4px solid var(--hi)}
+blockquote.ex p{margin:0}
+details.sol{margin:-10px 0 24px;border-left:4px solid var(--hi);background:var(--bg);border:1px solid var(--line);border-left-width:4px;border-left-color:var(--hi)}
+details.sol>summary{cursor:pointer;list-style:none;font:600 15px "IBM Plex Sans",sans-serif;padding:10px 16px;color:var(--acc);min-height:44px;display:flex;align-items:center;gap:8px}
+details.sol>summary::-webkit-details-marker{display:none}
+details.sol>summary::before{content:"";width:0;height:0;border-left:7px solid currentColor;border-top:5px solid transparent;border-bottom:5px solid transparent;transition:transform .15s}
+details.sol[open]>summary::before{transform:rotate(90deg)}
+details.sol>summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+details.sol>*:not(summary){margin-left:16px;margin-right:16px}
+details.sol[open]{padding-bottom:8px}
+
+.scroll{overflow-x:auto;margin:16px 0}
+table{border-collapse:collapse;font-size:15px;width:100%}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{border-bottom:2px solid var(--ink);font-weight:600}
+@media(max-width:600px){body{font-size:16px}table{font-size:13px}}
+</style>
+<div class="wrap">
+<nav class="toc" id="toc" aria-label="Sommaire"><div class="bar"><button type="button" id="toc-b" aria-expanded="false">Sommaire</button><span class="cur" id="toc-cur"></span></div><ul>
+<li class="ch"><a href="#chapitre-1-introduction"><span>Chapitre 1</span>Introduction</a></li>
+<li><a href="#11-geomecanique-geotechnique-et-mecanique-des-roches">1.1 Géomécanique, géotechnique et mécanique des roches</a></li>
+<li><a href="#12-objet-de-la-mecanique-des-roches">1.2 Objet de la mécanique des roches</a></li>
+<li><a href="#13-definitions-fondamentales">1.3 Définitions fondamentales</a></li>
+<li><a href="#14-le-milieu-ideal-et-le-milieu-reel">1.4 Le milieu idéal et le milieu réel</a></li>
+<li><a href="#15-genese-historique-de-la-discipline">1.5 Genèse historique de la discipline</a></li>
+<li><a href="#16-domaines-dapplication">1.6 Domaines d'application</a></li>
+<li><a href="#17-organisation-des-notes-et-prerequis">1.7 Organisation des notes et prérequis</a></li>
+<li><a href="#18-lectures-recommandees">1.8 Lectures recommandées</a></li>
+<li class="ch"><a href="#chapitre-2-analyse-des-contraintes-et-des-deformations"><span>Chapitre 2</span>Analyse des contraintes et des déformations</a></li>
+<li><a href="#21-conventions-et-notations">2.1 Conventions et notations</a></li>
+<li><a href="#22-le-vecteur-contrainte">2.2 Le vecteur contrainte</a></li>
+<li><a href="#23-le-tenseur-des-contraintes">2.3 Le tenseur des contraintes</a></li>
+<li><a href="#24-transformation-des-contraintes-en-2d">2.4 Transformation des contraintes en 2D</a></li>
+<li><a href="#25-contraintes-principales-et-directions-principales">2.5 Contraintes principales et directions principales</a></li>
+<li><a href="#26-representation-graphique-le-cercle-de-mohr">2.6 Représentation graphique : le cercle de Mohr</a></li>
+<li><a href="#27-contraintes-en-3d">2.7 Contraintes en 3D</a></li>
+<li><a href="#28-transformation-des-contraintes-en-3d">2.8 Transformation des contraintes en 3D</a></li>
+<li><a href="#29-contraintes-hydrostatiques-et-deviatoriques">2.9 Contraintes hydrostatiques et déviatoriques</a></li>
+<li><a href="#210-equations-dequilibre">2.10 Équations d'équilibre</a></li>
+<li><a href="#211-les-deformations">2.11 Les déformations</a></li>
+<li class="ch"><a href="#chapitre-3-elasticite-lineaire-la-loi-de-hooke-generalisee"><span>Chapitre 3</span>Élasticité linéaire : la loi de Hooke généralisée</a></li>
+<li><a href="#31-la-loi-de-hooke-generalisee">3.1 La loi de Hooke généralisée</a></li>
+<li><a href="#32-symetrie-des-tenseurs-et-notation-de-voigt">3.2 Symétrie des tenseurs et notation de Voigt</a></li>
+<li><a href="#33-changement-de-repere-en-notation-de-voigt">3.3 Changement de repère en notation de Voigt</a></li>
+<li><a href="#34-conservation-de-lenergie-elastique">3.4 Conservation de l'énergie élastique</a></li>
+<li><a href="#35-plans-de-symetrie-elastique">3.5 Plans de symétrie élastique</a></li>
+<li><a href="#36-materiau-orthotrope">3.6 Matériau orthotrope</a></li>
+<li><a href="#37-materiau-transversalement-isotrope">3.7 Matériau transversalement isotrope</a></li>
+<li><a href="#38-materiau-isotrope">3.8 Matériau isotrope</a></li>
+<li><a href="#39-choix-dune-loi-de-comportement">3.9 Choix d'une loi de comportement</a></li>
+<li><a href="#310-mesure-des-constantes-elastiques-en-laboratoire">3.10 Mesure des constantes élastiques en laboratoire</a></li>
+<li><a href="#311-synthese-les-equations-de-lelasticite">3.11 Synthèse : les équations de l'élasticité</a></li>
+</ul><p class="soon">Chapitres 4 à 8 : en préparation.</p></nav>
+
+<style>
+.w{margin:28px 0;border:1px solid var(--line);background:var(--plane);padding:16px;font-size:15px}
+.w h5{font-size:15px;margin:0 0 4px;font-weight:600}
+.w .note{color:var(--mute);font-size:13px;margin:0 0 12px}
+.w .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:700px){.w .row{grid-template-columns:minmax(0,1fr)}}
+.w .fig{position:relative;min-height:300px;background:var(--bg);border:1px solid var(--line)}
+.w .fig>svg,.w .fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+.w .ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 16px;margin-top:12px}
+.w label{display:grid;gap:2px;font-size:13px;color:var(--mute)}
+.w label b{color:var(--ink);font-weight:600}
+.w input[type=range]{width:100%;height:28px;accent-color:var(--acc)}
+.w input[type=number],.w select{font:16px "IBM Plex Sans",sans-serif;padding:6px 8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%;min-height:40px}
+.w input:focus-visible,.w select:focus-visible,.w button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.w .out{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-variant-numeric:tabular-nums}
+.w .out span b{font-weight:600}
+.w .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-width:330px}
+.w .mat{display:inline-grid;grid-template-columns:repeat(3,auto);gap:2px 14px;padding:6px 12px;border-left:2px solid var(--ink);border-right:2px solid var(--ink);font-variant-numeric:tabular-nums;text-align:right}
+.w button{font:500 14px "IBM Plex Sans",sans-serif;min-height:40px;padding:6px 14px;border:1px solid var(--acc);background:var(--bg);color:var(--acc);cursor:pointer}
+.w .chk label{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:14px;min-height:40px;cursor:pointer}.w .chk input{width:20px;height:20px;accent-color:var(--acc);margin:0}
+.w .tag{display:inline-block;background:var(--hi);color:#1f2a2e;font-size:12px;font-weight:600;padding:1px 8px;margin-bottom:6px}
+</style>
+<main>
+<h2 id="chapitre-1-introduction">Chapitre 1 — Introduction</h2>
+<p>La mécanique des roches est la discipline qui prévoit la réponse des roches et des massifs rocheux aux sollicitations mécaniques. Elle se distingue de la mécanique des solides classique parce que son matériau est discontinu, hétérogène, anisotrope et non linéaire. Ce chapitre fixe le vocabulaire, justifie l'existence de la discipline et présente l'organisation des notes.</p>
+<h3 id="11-geomecanique-geotechnique-et-mecanique-des-roches">1.1 Géomécanique, géotechnique et mécanique des roches</h3>
+<p><strong>Définition 1.1 — Géomécanique.</strong> Au sens large, la géomécanique est la branche des sciences qui étudie les processus mécaniques se produisant dans la croûte terrestre, qu'ils soient d'origine naturelle (tectonique, érosion, séismes) ou anthropique (excavations, chargements, injections de fluides).</p>
+<p>La géomécanique réunit trois domaines complémentaires :</p>
+<ul>
+<li>la <strong>géologie</strong>, qui décrit la nature, la structure et l'histoire des matériaux terrestres ;</li>
+<li>la <strong>mécanique des sols</strong>, qui traite des matériaux meubles, granulaires ou cohésifs ;</li>
+<li>la <strong>mécanique des roches</strong>, qui traite des matériaux rocheux et de leurs discontinuités.</li>
+</ul>
+<p>La <strong>géotechnique</strong> désigne la partie de la géomécanique orientée vers l'ingénierie : elle combine mécanique des sols et mécanique des roches pour concevoir des ouvrages dans ou sur les terrains naturels. La géologie fournit le cadre descriptif ; la géotechnique fournit les outils de prévision.</p>
+<h3 id="12-objet-de-la-mecanique-des-roches">1.2 Objet de la mécanique des roches</h3>
+<p><strong>Définition 1.2 — Mécanique des roches.</strong> La mécanique des roches a pour objet la prévision du comportement des roches et des massifs rocheux soumis à des sollicitations mécaniques. Ce comportement dépend fortement des éléments de la structure géologique présents dans le matériau.</p>
+<p>Cette définition contient deux idées essentielles :</p>
+<ol>
+<li><strong>Prévoir</strong> : la discipline vise des relations quantitatives entre sollicitations (contraintes, déplacements imposés) et réponses (déformations, rupture).</li>
+<li><strong>Structure géologique</strong> : les joints, failles, foliations et litages contrôlent souvent la réponse mécanique davantage que la roche elle-même.</li>
+</ol>
+<h3 id="13-definitions-fondamentales">1.3 Définitions fondamentales</h3>
+<h4 id="131-massif-rocheux-roche-intacte-et-discontinuite">1.3.1 Massif rocheux, roche intacte et discontinuité</h4>
+<p><strong>Définition 1.3 — Massif rocheux.</strong> Un massif rocheux est l'ensemble formé par la roche intacte et par les structures géologiques qui la traversent. C'est cet ensemble, et non la roche seule, qui répond aux sollicitations à l'échelle d'un ouvrage. Son comportement est difficile à étudier parce qu'il combine les propriétés de deux objets très différents.</p>
+<p><strong>Définition 1.4 — Roche intacte.</strong> La roche intacte (<em>rock material</em>, <em>intact rock</em>) est le matériau consolidé de la croûte terrestre dont les propriétés mécaniques peuvent être déterminées en laboratoire, typiquement sur une éprouvette cylindrique prélevée par carottage.</p>
+<p><strong>Définition 1.5 — Discontinuité.</strong> L'ISRM (1978) définit la discontinuité comme « any significant mechanical break or fracture of negligible tensile strength in a rock ». Deux conséquences en découlent :</p>
+<ul>
+<li>la résistance à la traction d'une discontinuité est négligeable ;</li>
+<li>sa résistance au cisaillement dépend uniquement du frottement entre ses épontes.</li>
+</ul>
+<p>Toute structure géologique plane n'est donc pas une discontinuité au sens mécanique. Un plan de foliation, dans un gneiss par exemple, reste cohésif : il oriente les propriétés de la roche sans la séparer. Une fracture, au contraire, ne transmet aucune traction.</p>
+<figure><img src="fig/f01.png" alt="Foliation et discontinuité" loading="lazy"><figcaption>Figure 1.1 — Foliation et discontinuité. À gauche, plans de foliation d'un gneiss à biotite. À droite, une foliation résiste à la traction, alors qu'une discontinuité s'ouvre en traction et ne transmet que la compression.</figcaption></figure>
+<h4 id="132-milieu-continu-et-milieu-discontinu">1.3.2 Milieu continu et milieu discontinu</h4>
+<p>En mathématiques, une fonction est discontinue lorsqu'elle présente un saut en un point. En mécanique des roches, la notion s'applique au champ de déplacement : dans un massif découpé par des discontinuités, le déplacement vertical f(z) varie par sauts à la traversée de chaque discontinuité, alors qu'il varie continûment dans un milieu continu.</p>
+<figure><img src="fig/f02.png" alt="Continu et discontinu" loading="lazy"><figcaption>Figure 1.2 — Continu et discontinu. En mathématiques (à gauche) et en mécanique des roches (à droite) : champ de déplacement d'un massif découpé par des discontinuités inclinées et profil du déplacement vertical en fonction de la profondeur z.</figcaption></figure>
+<h4 id="133-effet-dechelle">1.3.3 Effet d'échelle</h4>
+<p>Le caractère continu ou discontinu d'un massif n'est pas absolu : il dépend du rapport entre l'échelle des structures géologiques et celle de l'ouvrage. Un affleurement de 15 m de hauteur montre des familles de joints bien définies ; un détail de 2 m de ce même affleurement peut paraître presque intact ; une fosse de 75 m de profondeur recoupe en plus des structures occasionnelles, comme un dyke.</p>
+<p>Hoek et Brown (1997) illustrent cette transition : selon la taille de l'ouvrage par rapport à l'espacement des discontinuités, le massif se comporte comme une roche intacte, comme un milieu à une, deux ou plusieurs familles de discontinuités, ou comme un milieu très discontinu.</p>
+<figure><img src="fig/f03.png" alt="Effet d&#x27;échelle" loading="lazy"><figcaption>Figure 1.3 — Effet d'échelle : passage de la roche intacte au massif très discontinu selon la dimension de l'ouvrage (d'après Hoek et Brown, 1997).</figcaption></figure>
+<h4 id="134-structures-geologiques">1.3.4 Structures géologiques</h4>
+<p>Les structures géologiques qui contrôlent le comportement d'un massif rocheux se classent en trois groupes :</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Groupe</th>
+<th>Exemples</th>
+<th>Caractère</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Structures systématiques</td>
+<td>Plans de litage, joints (diaclases)</td>
+<td>Répétées en familles d'orientation semblable dans tout le massif</td>
+</tr>
+<tr>
+<td>Structures occasionnelles</td>
+<td>Filons ou dykes, failles</td>
+<td>Isolées, mais souvent de grande extension</td>
+</tr>
+<tr>
+<td>Structures non planaires</td>
+<td>Plissements à petite et à grande échelle</td>
+<td>Surfaces courbes, d'orientation variable dans l'espace</td>
+</tr>
+</tbody>
+</table></div>
+<p>La reconnaissance géologique d'un massif rocheux porte sur l'ensemble des caractéristiques de ces structures : nombre de familles, orientation, fréquence ou densité, longueur, ouverture, remplissage, rugosité, altération et résistance des épontes, type de discontinuité, type de roche, infiltration d'eau, ainsi que volume et forme des blocs. Ces caractéristiques sont étudiées au chapitre 6.</p>
+<figure><img src="fig/f04.png" alt="Caractéristiques des structures géologiques" loading="lazy"><figcaption>Figure 1.4 — Caractéristiques des structures géologiques importantes pour la reconnaissance des massifs rocheux.</figcaption></figure>
+<p>Toutes ces grandeurs ne sont pas mesurées avec la même facilité. Par ordre de fréquence décroissante, on réalise :</p>
+<ol>
+<li>des descriptions et des mesures sur les affleurements et dans les forages (toujours faites) ;</li>
+<li>des essais de laboratoire à petite échelle ;</li>
+<li>des mesures de contraintes sur le terrain ;</li>
+<li>des essais sur le terrain à grande échelle (presque jamais faits).</li>
+</ol>
+<h4 id="135-isotropie-et-anisotropie">1.3.5 Isotropie et anisotropie</h4>
+<p><strong>Définition 1.6 — Isotropie.</strong> Un matériau est isotrope lorsque ses propriétés mécaniques sont indépendantes de la direction dans laquelle elles sont mesurées.</p>
+<p>Une sphère déformable isotrope, transportée de l'air libre au fond de l'océan, reste sphérique : sous une pression uniforme, elle ne subit qu'une variation de volume.</p>
+<figure><img src="fig/f05.png" alt="Sphère isotrope" loading="lazy"><figcaption>Figure 1.5 — Corps déformable isotrope sphérique à l'air libre (A) et au fond de l'océan (B) : variation de volume seulement.</figcaption></figure>
+<p><strong>Définition 1.7 — Anisotropie.</strong> Un matériau est anisotrope lorsque ses propriétés mécaniques dépendent de la direction dans laquelle elles sont mesurées.</p>
+<p>Sous la même pression uniforme, une sphère anisotrope se raccourcit davantage dans sa direction la plus souple : elle subit une variation de volume et une variation de forme.</p>
+<figure><img src="fig/f06.png" alt="Sphère anisotrope" loading="lazy"><figcaption>Figure 1.6 — Corps déformable anisotrope sphérique à l'air libre (A) et au fond de l'océan (B) : variations de volume et de forme.</figcaption></figure>
+<p>Deux formes particulières d'anisotropie sont fréquentes dans les roches :</p>
+<ul>
+<li><strong>Anisotropie planaire</strong> : le matériau possède un plan d'isotropie. C'est le cas des roches litées ou foliées, comparables aux pages d'un livre.</li>
+<li><strong>Orthotropie</strong> : le matériau ne possède pas de plan d'isotropie, mais trois axes principaux orthogonaux selon lesquels ses propriétés diffèrent.</li>
+</ul>
+<p>Ces deux cas correspondent aux lois de comportement <em>transversalement isotrope</em> et <em>orthotrope</em> du chapitre 3.</p>
+<h4 id="136-homogeneite-et-heterogeneite">1.3.6 Homogénéité et hétérogénéité</h4>
+<p><strong>Définition 1.8 — Homogénéité.</strong> Un matériau est homogène lorsque ses propriétés mécaniques sont identiques quel que soit le point où elles sont mesurées.</p>
+<p><strong>Définition 1.9 — Hétérogénéité.</strong> Un matériau est hétérogène lorsque ses propriétés mécaniques dépendent de la position du point où elles sont mesurées.</p>
+<p>Ces deux notions n'ont de sens qu'associées à une échelle. À l'échelle atomique ou moléculaire, aucun matériau n'est homogène. Le béton d'un barrage est hétérogène en lame mince, où l'on distingue granulats et pâte de ciment, mais homogène à l'échelle de l'ouvrage.</p>
+<p>L'aspect visuel ne suffit pas à juger. Une roche peut paraître homogène et isotrope à l'œil, mais présenter en laboratoire un comportement hétérogène et anisotrope. Sous compression hydrostatique, le calcaire de St-Marc se déforme différemment selon les trois directions mesurées.</p>
+<figure><img src="fig/f07.png" alt="Calcaire de St-Marc" loading="lazy"><figcaption>Figure 1.7 — Calcaire de St-Marc : déformations principales en fonction de la contrainte hydrostatique. Les trois directions ne se déforment pas de la même façon malgré un aspect visuellement homogène.</figcaption></figure>
+<h4 id="137-questions-de-reflexion">1.3.7 Questions de réflexion</h4>
+<p>Pour chacune des roches suivantes, déterminer si elle est homogène ou hétérogène, isotrope ou anisotrope, continue ou discontinue, et préciser à quelle échelle la réponse est valable :</p>
+<ol>
+<li>un calcaire massif (échantillon) ;</li>
+<li>un calcaire avec des couches de shale (affleurement) ;</li>
+<li>un grès (échantillon et lame mince) ;</li>
+<li>un conglomérat, à l'échelle d'un claste puis de l'échantillon entier ;</li>
+<li>un gneiss.</li>
+</ol>
+<h3 id="14-le-milieu-ideal-et-le-milieu-reel">1.4 Le milieu idéal et le milieu réel</h3>
+<p>La mécanique des solides classique repose sur un milieu idéalisé, désigné ici par l'acronyme <strong>CHILE</strong> :</p>
+<ul>
+<li><strong>C</strong>ontinu : pas de surface de séparation interne ;</li>
+<li><strong>H</strong>omogène : mêmes propriétés en tout point ;</li>
+<li><strong>I</strong>sotrope : mêmes propriétés dans toutes les directions ;</li>
+<li><strong>L</strong>inéaire et <strong>É</strong>lastique : relation contrainte–déformation linéaire et réversible.</li>
+</ul>
+<p>Sous ces hypothèses, de nombreux problèmes admettent une solution analytique. L'exemple classique est la solution de <strong>Kirsch (1898)</strong> pour une ouverture circulaire de rayon <span class="m" data-tex="a"><em>a</em></span> dans une plaque infinie, élastique linéaire, soumise à une contrainte verticale <span class="m" data-tex="p"><em>p</em></span> et à une contrainte horizontale <em>Kp</em>. En coordonnées polaires <span class="m" data-tex="(r, \theta)">(<em>r</em>, θ)</span>, <span class="m" data-tex="\theta">θ</span> étant mesuré depuis l'axe horizontal :</p>
+<div class="eq" data-tex="\sigma_{rr} = \frac{p}{2}\left[(1+K)\left(1-\frac{a^2}{r^2}\right) - (1-K)\left(1-\frac{4a^2}{r^2}+\frac{3a^4}{r^4}\right)\cos 2\theta\right] \tag{1.1}"><code>\sigma_{rr} = \frac{p}{2}\left[(1+K)\left(1-\frac{a^2}{r^2}\right) - (1-K)\left(1-\frac{4a^2}{r^2}+\frac{3a^4}{r^4}\right)\cos 2\theta\right] \tag{1.1}</code></div>
+<div class="eq" data-tex="\sigma_{\theta\theta} = \frac{p}{2}\left[(1+K)\left(1+\frac{a^2}{r^2}\right) + (1-K)\left(1+\frac{3a^4}{r^4}\right)\cos 2\theta\right] \tag{1.2}"><code>\sigma_{\theta\theta} = \frac{p}{2}\left[(1+K)\left(1+\frac{a^2}{r^2}\right) + (1-K)\left(1+\frac{3a^4}{r^4}\right)\cos 2\theta\right] \tag{1.2}</code></div>
+<div class="eq" data-tex="\tau_{r\theta} = \frac{p}{2}\left[(1-K)\left(1+\frac{2a^2}{r^2}-\frac{3a^4}{r^4}\right)\sin 2\theta\right] \tag{1.3}"><code>\tau_{r\theta} = \frac{p}{2}\left[(1-K)\left(1+\frac{2a^2}{r^2}-\frac{3a^4}{r^4}\right)\sin 2\theta\right] \tag{1.3}</code></div>
+<p>À la paroi <span class="m" data-tex="(r = a)">(<em>r</em> = <em>a</em>)</span>, la contrainte tangentielle devient <span class="m" data-tex="\sigma_{\theta\theta} = p\,[(1 + K) + 2(1 - K)\cos 2\theta]">σθθ = p[(1 + K) + 2(1 − K) cos 2θ]</span>. Pour un champ isotrope <span class="m" data-tex="(K = 1)">(K = 1)</span>, elle vaut 2p en tout point : le facteur de concentration de contrainte est égal à 2, indépendamment du rayon.</p>
+
+<div class="w" id="w-kirsch">
+<span class="tag">Figure interactive 1.1</span>
+<h5>Contrainte tangentielle <span class="m" data-tex="\sigma_{\theta\theta}">σθθ</span> à la paroi d'une ouverture circulaire (Kirsch)</h5>
+<p class="note">La courbe trace <span class="m" data-tex="\sigma_{\theta \theta}">σθθ</span>/p le long de la paroi, à l'échelle, vers l'extérieur en compression et vers l'intérieur en traction (rouge). Faites varier <span class="m" data-tex="K = \sigma_{h}/\sigma_{v}">K = σh/σv</span>.</p>
+<div class="fig" style="min-height:320px"><svg id="kirsch-svg"></svg></div>
+<div class="ctl"><label><span>Rapport <span class="m" data-tex="K">K</span> = <b id="kirsch-kv">0,50</b></span><input id="kirsch-k" type="range" min="0" max="3" step="0.05" value="0.5"></label></div>
+<div class="out" id="kirsch-out"></div>
+</div>
+
+<p>Cette solution n'est qu'une illustration ; les contraintes autour des excavations relèvent d'un cours ultérieur. Elle montre cependant la puissance du modèle CHILE et, par contraste, ses limites. Un massif rocheux réel est plutôt <strong>DHANA</strong> :</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Hypothèse CHILE</th>
+<th>Réalité DHANA</th>
+<th>Origine géologique</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Continu</td>
+<td><strong>D</strong>iscontinu</td>
+<td>Joints, failles, plans de stratification</td>
+</tr>
+<tr>
+<td>Homogène</td>
+<td><strong>H</strong>étérogène</td>
+<td>Variations de lithologie, d'altération, de minéralogie</td>
+</tr>
+<tr>
+<td>Isotrope</td>
+<td><strong>A</strong>nisotrope</td>
+<td>Foliation, schistosité, familles de joints orientées</td>
+</tr>
+<tr>
+<td>Linéaire et élastique</td>
+<td><strong>N</strong>on linéaire et <strong>A</strong>nélastique</td>
+<td>Fermeture des microfissures, endommagement, plasticité, fluage</td>
+</tr>
+</tbody>
+</table></div>
+<p>Un granite massif peut s'approcher localement du milieu CHILE. Un schiste, fortement folié et anisotrope, s'en écarte nettement. <strong>La mécanique des roches existe précisément pour traiter l'écart entre ces deux modèles</strong> : elle conserve les outils de la mécanique des milieux continus (chapitre 2) et les enrichit pour tenir compte de la structure géologique (chapitres 4 à 7).</p>
+<h3 id="15-genese-historique-de-la-discipline">1.5 Genèse historique de la discipline</h3>
+<p>L'idée selon laquelle « si c'est de la roche, il n'y a pas de problème » a longtemps prévalu en ingénierie. Une série de ruptures majeures, à la fin des années 1950 et au début des années 1960, a montré qu'elle était fausse. La mécanique des roches s'est alors constituée en discipline autonome, avec la création de la Société internationale de mécanique des roches (SIMR, en anglais ISRM) au début des années 1960.</p>
+<p><strong>Barrage de Malpasset (Fréjus, France, 2 décembre 1959).</strong> Le barrage-voûte a cédé brutalement, et la vague a ravagé la vallée du Reyran jusqu'à Fréjus. Les conclusions de l'enquête sont instructives :</p>
+<ul>
+<li>la voûte elle-même n'était pas en cause ;</li>
+<li>la roche de fondation, bien que de qualité médiocre, était en théorie assez résistante pour reprendre la poussée ;</li>
+<li>une série de failles sous la rive gauche, ni décelées ni soupçonnées lors de la reconnaissance, faisait que la voûte ne reposait pas sur un milieu homogène ;</li>
+<li>le massif de rive gauche a été éjecté en bloc, et le barrage s'est ouvert « comme une porte ».</li>
+</ul>
+<p>La rupture n'est donc pas venue de la résistance de la roche intacte, mais de la <strong>géométrie des discontinuités</strong> et des pressions d'eau qui s'y exerçaient.</p>
+<p><strong>Glissement du Vajont (nord-est de l'Italie, 9 octobre 1963).</strong> Une masse rocheuse de l'ordre de 270 millions de m³ s'est détachée du mont Toc et a glissé dans la retenue du barrage. Elle a provoqué une vague qui a franchi le barrage, resté intact, et détruit plusieurs villages en aval. Le glissement s'est produit le long de plans de stratification argileux de faible résistance au cisaillement, dont la stabilité avait été réduite par la mise en eau du réservoir.</p>
+<p>Ces deux cas illustrent les thèmes fondamentaux de ce cours : la résistance au cisaillement des discontinuités (chapitre 4), la reconnaissance structurale du massif (chapitre 5) et le rôle de l'état de contrainte, y compris des pressions de fluide (chapitres 2 et 6).</p>
+<h3 id="16-domaines-dapplication">1.6 Domaines d'application</h3>
+<p>Les principes établis dans ces notes servent de base à plusieurs domaines d'ingénierie, traités dans des cours ultérieurs :</p>
+<ul>
+<li>le <strong>génie minier</strong> : exploitations à ciel ouvert et souterraines ;</li>
+<li>le <strong>génie civil</strong> : tunnels, fondations, talus routiers ;</li>
+<li>les <strong>barrages</strong> et ouvrages hydroélectriques, domaine où le Québec possède une expertise reconnue ;</li>
+<li>la <strong>géothermie</strong> et, plus largement, les réservoirs et le stockage souterrain.</li>
+</ul>
+<p>Ces applications (stabilité des pentes, des excavations souterraines, modélisation numérique) ne sont pas traitées ici. Les présentes notes portent exclusivement sur les fondements.</p>
+<h3 id="17-organisation-des-notes-et-prerequis">1.7 Organisation des notes et prérequis</h3>
+<p>Les notes suivent une progression allant du point matériel au massif rocheux :</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Chapitre</th>
+<th>Contenu</th>
+<th>Échelle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2. Analyse des contraintes et des déformations</td>
+<td>Vecteur et tenseur des contraintes, transformations, contraintes principales, cercle de Mohr, invariants, plan octaédrique, contraintes déviatoriques, équations d'équilibre, champ de déplacement et tenseur des petites déformations</td>
+<td>Point matériel</td>
+</tr>
+<tr>
+<td>3. Élasticité linéaire : loi de Hooke généralisée</td>
+<td>Matrice constitutive, symétries, matériaux orthotropes, transversalement isotropes et isotropes, mesure des constantes élastiques, synthèse des équations de l'élasticité</td>
+<td>Point matériel</td>
+</tr>
+<tr>
+<td>4. Résistance des roches intactes</td>
+<td>Propriétés physiques, essais uniaxial, de traction et triaxial, critères de rupture</td>
+<td>Éprouvette</td>
+</tr>
+<tr>
+<td>5. Résistance des discontinuités</td>
+<td>Cisaillement direct, rugosité, critères de rupture</td>
+<td>Discontinuité</td>
+</tr>
+<tr>
+<td>6. Caractérisation des massifs rocheux</td>
+<td>Orientation, espacement, persistance, analyse statistique, réseaux de fractures discrètes (DFN)</td>
+<td>Massif</td>
+</tr>
+<tr>
+<td>7. Contraintes in situ</td>
+<td>Sources, manifestations, méthodes de mesure</td>
+<td>Massif</td>
+</tr>
+<tr>
+<td>8. Comportement mécanique des massifs rocheux</td>
+<td>Essais in situ, classifications géomécaniques, effet des discontinuités sur résistance et déformabilité</td>
+<td>Massif</td>
+</tr>
+</tbody>
+</table></div>
+<p>Les chapitres 2 et 3 révisent les notions de mécanique des solides sur lesquelles reposent les mécaniques des roches et des sols. Il s'organise autour de trois relations fondamentales : la loi de comportement élastique et sa forme inverse, et le problème aux valeurs propres qui définit les contraintes principales.</p>
+<div class="eq" data-tex="\boldsymbol{\sigma} = \mathbf{C}\,\boldsymbol{\varepsilon}, \qquad \boldsymbol{\varepsilon} = \mathbf{S}\,\boldsymbol{\sigma}, \qquad \det\left(\boldsymbol{\sigma} - \sigma\,\mathbf{I}\right) = 0"><code>\boldsymbol{\sigma} = \mathbf{C}\,\boldsymbol{\varepsilon}, \qquad \boldsymbol{\varepsilon} = \mathbf{S}\,\boldsymbol{\sigma}, \qquad \det\left(\boldsymbol{\sigma} - \sigma\,\mathbf{I}\right) = 0</code></div>
+<p>Ici <span class="m" data-tex="\mathbf{C}"><strong>C</strong></span> est la matrice de rigidité, <span class="m" data-tex="\mathbf{S} = \mathbf{C}"><strong>S</strong> = <strong>C</strong></span>⁻¹ la matrice de souplesse et <span class="m" data-tex="\mathbf{I}"><strong>I</strong></span> le tenseur identité.</p>
+<p>La maîtrise des notions suivantes est supposée acquise :</p>
+<ul>
+<li>géologie générale et géologie structurale (types de roches, structures, projections stéréographiques) ;</li>
+<li>résistance des matériaux (contraintes, déformations, élasticité) ;</li>
+<li>mécanique des sols (contrainte effective, critère de Mohr-Coulomb) ;</li>
+<li>algèbre linéaire (matrices, valeurs et vecteurs propres, changements de base).</li>
+</ul>
+<h3 id="18-lectures-recommandees">1.8 Lectures recommandées</h3>
+<p>Ces notes ne remplacent pas les ouvrages de référence de la discipline :</p>
+<ul>
+<li>Jaeger, J.C., Cook, N.<span class="m" data-tex="G">G</span>.W. et Zimmerman, R.W. (2007). <em>Fundamentals of Rock Mechanics</em>, 4ᵉ éd. Blackwell.</li>
+<li>Hudson, J.A. et Harrison, J.P. (1997). <em>Engineering Rock Mechanics: An Introduction to the Principles</em>. Pergamon.</li>
+<li>Brady, B.H.<span class="m" data-tex="G">G</span>. et Brown, <span class="m" data-tex="E">E</span>.T. (2004). <em>Rock Mechanics for Underground Mining</em>, 3ᵉ éd. Kluwer.</li>
+<li>Priest, S.D. (1993). <em>Discontinuity Analysis for Rock Engineering</em>. Chapman &amp; Hall.</li>
+<li>Goodman, R.<span class="m" data-tex="E">E</span>. (1989). <em>Introduction to Rock Mechanics</em>, 2ᵉ éd. Wiley.</li>
+</ul>
+<p>Des ressources libres complètent ces ouvrages : les <a href="https://isrm.net/page/show/138?tab=1104">cours en ligne de l'ISRM</a> et le <a href="https://www.rocscience.com/learning/hoeks-corner">Hoek's Corner de Rocscience</a>.</p>
+<h2 id="chapitre-2-analyse-des-contraintes-et-des-deformations">Chapitre 2 — Analyse des contraintes et des déformations</h2>
+<p>L'état de contrainte en un point est entièrement décrit par un tenseur symétrique d'ordre deux, le tenseur des contraintes de Cauchy <span class="m" data-tex="\boldsymbol{\sigma}"><strong>σ</strong></span>. Ses valeurs propres, les contraintes principales, et ses invariants sont indépendants du repère choisi. Le même formalisme s'applique au tenseur des déformations <span class="m" data-tex="\boldsymbol{\varepsilon}"><strong>ε</strong></span>. Ce chapitre suit le chapitre 2 de Jaeger, Cook et Zimmerman (2007), « Analysis of stress and strain ».</p>
+<h3 id="21-conventions-et-notations">2.1 Conventions et notations</h3>
+<p>Les conventions suivantes sont utilisées dans l'ensemble de ces notes. Ce sont celles de la mécanique des roches (Jaeger et al., 2007).</p>
+<ul>
+<li><strong>Signe des contraintes</strong> : les contraintes de compression sont positives, les contraintes de traction négatives.</li>
+<li><strong>Signe des déformations</strong> : les raccourcissements sont positifs, les allongements négatifs ; ainsi <span class="m" data-tex="\varepsilon_{xx}">εxx</span> = −∂ux/∂x (section 2.11).</li>
+<li><strong>Contraintes principales</strong> : elles sont ordonnées <span class="m" data-tex="\sigma_{1} \geq  \sigma_{2} \geq  \sigma_{3}">σ1 ≥ σ2 ≥ σ3</span>.</li>
+<li><strong>Angles</strong> : <span class="m" data-tex="\theta">θ</span> est mesuré dans le sens antihoraire, depuis l'axe <span class="m" data-tex="x">x</span> ou depuis la direction de <span class="m" data-tex="\sigma_{1}">σ1</span>.</li>
+<li><strong>Cercle de Mohr</strong> : l'axe des contraintes de cisaillement est orienté positivement vers le haut ; le point représentatif d'un plan tourne sur le cercle dans le même sens que le plan (section 2.6).</li>
+<li><strong>Axes</strong> : les axes <span class="m" data-tex="x, y, z">x, y, z</span> sont aussi notés 1, 2, 3 ; les indices i, j, k, l prennent les valeurs 1, 2, 3.</li>
+<li><strong>Écriture</strong> : les vecteurs et les tenseurs sont en gras ; dans le texte courant, les indices sont écrits sans mise en indice <span class="m" data-tex="(\sigma_{xx}, n_x, \sigma_{1})">(σxx, nx, σ1)</span>.</li>
+<li><strong>Signe de la contrainte de cisaillement sur un plan</strong> : <span class="m" data-tex="\tau">τ</span> est positive lorsque la force de cisaillement exercée sur la facette est orientée selon la normale <span class="m" data-tex="\mathbf{n}"><strong>n</strong></span> tournée de 90° dans le sens antihoraire (section 2.4). C'est la convention de la plupart des ouvrages de mécanique des roches.</li>
+</ul>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Symbole</th>
+<th>Signification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="m" data-tex="\boldsymbol{\sigma}"><strong>σ</strong></span></td>
+<td>Tenseur des contraintes</td>
+</tr>
+<tr>
+<td><span class="m" data-tex="\sigma_{xx}, \sigma_{yy}, \sigma_{zz}">σxx, σyy, σzz</span></td>
+<td>Composantes normales du tenseur des contraintes</td>
+</tr>
+<tr>
+<td><span class="m" data-tex="\tau_{xy}, \tau_{xz}, \tau_{yz}">τxy, τxz, τyz</span></td>
+<td>Composantes de cisaillement du tenseur des contraintes <span class="m" data-tex="(\tau_{xy} = \sigma_{xy})">(τxy = σxy)</span></td>
+</tr>
+<tr>
+<td><span class="m" data-tex="\sigma, \tau">σ, τ</span></td>
+<td>Contraintes normale et de cisaillement sur un plan donné</td>
+</tr>
+<tr>
+<td><span class="m" data-tex="\sigma_{1}, \sigma_{2}, \sigma_{3}">σ1, σ2, σ3</span></td>
+<td>Contraintes principales</td>
+</tr>
+<tr>
+<td><span class="m" data-tex="\mathbf{p}, \mathbf{n}"><strong>p</strong>, <strong>n</strong></span></td>
+<td>Vecteur contrainte et normale unitaire sortante d'un plan</td>
+</tr>
+<tr>
+<td><span class="m" data-tex="I_1, I_2, I_3">I1, I2, I3</span></td>
+<td>Invariants du tenseur des contraintes (<span class="m" data-tex="I_2">I2</span> au signe de Jaeger et al.)</td>
+</tr>
+<tr>
+<td><span class="m" data-tex="\sigma_{oct}, \tau_{oct}">σoct, τoct</span></td>
+<td>Contraintes normale et de cisaillement octaédriques</td>
+</tr>
+<tr>
+<td><span class="m" data-tex="\mathbf{s}, s_{1}, s_{2}, s_{3}"><strong>s</strong>, s1, s2, s3</span></td>
+<td>Tenseur des contraintes déviatoriques et ses valeurs principales</td>
+</tr>
+<tr>
+<td><span class="m" data-tex="J_1, J_2, J_3">J1, J2, J3</span></td>
+<td>Invariants du tenseur déviatorique</td>
+</tr>
+<tr>
+<td><span class="m" data-tex="\boldsymbol{\varepsilon}, \varepsilon_{xx}, \varepsilon_{xy}"><strong>ε</strong>, εxx, εxy</span></td>
+<td>Tenseur des déformations et ses composantes (<span class="m" data-tex="\varepsilon_{xy} = \gamma_{xy}">εxy = γxy</span> / 2)</td>
+</tr>
+<tr>
+<td><span class="m" data-tex="\gamma_{xy}">γxy</span></td>
+<td>Distorsion angulaire (déformation de cisaillement de l'ingénieur)</td>
+</tr>
+<tr>
+<td><span class="m" data-tex="I_1^{\varepsilon}, I_2^{\varepsilon}, I_3^{\varepsilon}">I1ε, I2ε, I3ε</span></td>
+<td>Invariants du tenseur des déformations</td>
+</tr>
+<tr>
+<td><span class="m" data-tex="\varepsilon_{v}">εv</span></td>
+<td>Déformation volumique</td>
+</tr>
+<tr>
+<td><strong>u</strong>, ux, uy, uz</td>
+<td>Champ de déplacement et ses composantes</td>
+</tr>
+<tr>
+<td><strong>ω</strong>, ωij</td>
+<td>Tenseur des rotations infinitésimales (antisymétrique)</td>
+</tr>
+<tr>
+<td>ρ, <strong>b</strong>, <strong>a</strong></td>
+<td>Masse volumique, force de volume par unité de masse, accélération</td>
+</tr>
+<tr>
+<td><span class="m" data-tex="\mathbf{L}"><strong>L</strong></span></td>
+<td>Matrice de changement de repère (cosinus directeurs)</td>
+</tr>
+<tr>
+<td><span class="m" data-tex="\mathbf{C}, \mathbf{S}"><strong>C</strong>, <strong>S</strong></span></td>
+<td>Matrice de rigidité (matrice constitutive) et matrice de souplesse, <span class="m" data-tex="\mathbf{S} = \mathbf{C}"><strong>S</strong> = <strong>C</strong></span>⁻¹</td>
+</tr>
+<tr>
+<td><span class="m" data-tex="E, \nu, G">E, ν, G</span></td>
+<td>Module de Young, coefficient de Poisson, module de cisaillement</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="22-le-vecteur-contrainte">2.2 Le vecteur contrainte</h3>
+<p>Considérons un plan fictif qui traverse un corps rocheux. L'action que la roche située d'un côté du plan exerce sur la roche située de l'autre côté se représente par une force résultante <span class="m" data-tex="\mathbf{F}"><strong>F</strong></span>. Le vecteur contrainte <span class="m" data-tex="\mathbf{p}"><strong>p</strong></span> est le rapport de cette force à l'aire <span class="m" data-tex="A">A</span> sur laquelle elle s'exerce.</p>
+<p>Pour définir <span class="m" data-tex="\mathbf{p}"><strong>p</strong></span> en un point précis, on fait tendre l'aire vers zéro :</p>
+<div class="eq" data-tex="\mathbf{p}(\mathbf{x};\mathbf{n}) = \lim_{dA \to 0} \frac{1}{dA}\, d\mathbf{F} \tag{2.1}"><code>\mathbf{p}(\mathbf{x};\mathbf{n}) = \lim_{dA \to 0} \frac{1}{dA}\, d\mathbf{F} \tag{2.1}</code></div>
+<p><span class="m" data-tex="\mathbf{p}"><strong>p</strong></span> a deux composantes en 2D et trois en 3D. Il dépend de deux vecteurs, la position <span class="m" data-tex="\mathbf{x}"><strong>x</strong></span> et la normale unitaire <span class="m" data-tex="\mathbf{n}"><strong>n</strong></span> au plan considéré. Cauchy (1823) a levé cette difficulté en introduisant le <strong>tenseur des contraintes</strong>, une seule entité mathématique qui représente tous les vecteurs <span class="m" data-tex="\mathbf{p}"><strong>p</strong></span> possibles en un point, sans dépendre explicitement de la normale d'un plan particulier.</p>
+<p><strong>Principe d'action et de réaction.</strong> Considérons une fine plaque de roche en forme de pièce de monnaie, d'épaisseur <span class="m" data-tex="h">h</span> et de rayon <span class="m" data-tex="r">r</span>. L'équilibre des forces s'écrit :</p>
+<div class="eq" data-tex="\pi r^2\, \mathbf{p}(\mathbf{n}) + \pi r^2\, \mathbf{p}(-\mathbf{n}) + 2\pi r h\, \mathbf{t} = 0"><code>\pi r^2\, \mathbf{p}(\mathbf{n}) + \pi r^2\, \mathbf{p}(-\mathbf{n}) + 2\pi r h\, \mathbf{t} = 0</code></div>
+<p>Lorsque h → 0, le terme de bord disparaît et l'on obtient la version « vecteur contrainte » de la troisième loi de Newton :</p>
+<div class="eq" data-tex="\mathbf{p}(-\mathbf{n}) = -\mathbf{p}(\mathbf{n}) \tag{2.2}"><code>\mathbf{p}(-\mathbf{n}) = -\mathbf{p}(\mathbf{n}) \tag{2.2}</code></div>
+<p><strong>Relation de Cauchy.</strong> Considérons maintenant une plaque triangulaire d'épaisseur uniforme <span class="m" data-tex="w">w</span> dans la direction <span class="m" data-tex="z">z</span>, dont la face inclinée, de longueur <span class="m" data-tex="h">h</span>, a pour normale <span class="m" data-tex="\mathbf{n} = (n_x, n_y)"><strong>n</strong> = (nx, ny)</span>. Les deux autres faces ont pour longueurs h·<span class="m" data-tex="n_x">nx</span> et h·<span class="m" data-tex="n_y">ny</span>. L'équilibre des forces donne :</p>
+<div class="eq" data-tex="hwn_x\,\mathbf{p}(-\mathbf{e}_x) + hwn_y\,\mathbf{p}(-\mathbf{e}_y) + hw\,\mathbf{p}(\mathbf{n}) = 0
+\quad\Longrightarrow\quad
+\mathbf{p}(\mathbf{n}) = n_x\,\mathbf{p}(\mathbf{e}_x) + n_y\,\mathbf{p}(\mathbf{e}_y) \tag{2.3}"><code>hwn_x\,\mathbf{p}(-\mathbf{e}_x) + hwn_y\,\mathbf{p}(-\mathbf{e}_y) + hw\,\mathbf{p}(\mathbf{n}) = 0
+\quad\Longrightarrow\quad
+\mathbf{p}(\mathbf{n}) = n_x\,\mathbf{p}(\mathbf{e}_x) + n_y\,\mathbf{p}(\mathbf{e}_y) \tag{2.3}</code></div>
+<p>Le vecteur contrainte sur un plan quelconque est donc une combinaison linéaire des vecteurs contraintes agissant sur les plans de coordonnées.</p>
+<figure><img src="fig/f08.png" alt="Plaque triangulaire de Cauchy" loading="lazy"><figcaption>Figure 2.1 — Équilibre d'une plaque triangulaire de roche : vecteurs contraintes sur les faces de normales −<span class="m" data-tex="\mathbf{e}_{x}, -\mathbf{e}_{y}"><strong>e</strong>x, −<strong>e</strong>y</span> et <span class="m" data-tex="\mathbf{n}"><strong>n</strong></span>.</figcaption></figure>
+<h3 id="23-le-tenseur-des-contraintes">2.3 Le tenseur des contraintes</h3>
+<p>Les composantes des vecteurs contraintes portent deux indices : le premier indique la direction de la normale unitaire sortante du plan, le second la composante du vecteur <span class="m" data-tex="\mathbf{p}"><strong>p</strong></span>. Ainsi :</p>
+<div class="eq" data-tex="\mathbf{p}(\mathbf{e}_x) = \begin{bmatrix} \sigma_{xx} \\ \tau_{xy} \end{bmatrix},
+\qquad
+\mathbf{p}(\mathbf{n}) = \begin{bmatrix} \sigma_{xx} &amp; \tau_{xy} \\ \tau_{yx} &amp; \sigma_{yy} \end{bmatrix}^{\mathrm{T}} \begin{bmatrix} n_x \\ n_y \end{bmatrix}
+= \boldsymbol{\sigma}^{\mathrm{T}}\mathbf{n}"><code>\mathbf{p}(\mathbf{e}_x) = \begin{bmatrix} \sigma_{xx} \\ \tau_{xy} \end{bmatrix},
+\qquad
+\mathbf{p}(\mathbf{n}) = \begin{bmatrix} \sigma_{xx} &amp; \tau_{xy} \\ \tau_{yx} &amp; \sigma_{yy} \end{bmatrix}^{\mathrm{T}} \begin{bmatrix} n_x \\ n_y \end{bmatrix}
+= \boldsymbol{\sigma}^{\mathrm{T}}\mathbf{n}</code></div>
+<p>Considérons un élément de roche carré dont chaque face est perpendiculaire à l'un des axes. L'équilibre des moments impose :</p>
+<div class="eq" data-tex="\tau_{xy} = \tau_{yx} \quad\Longrightarrow\quad \boldsymbol{\sigma}^{\mathrm{T}} = \boldsymbol{\sigma}, \qquad \mathbf{p}(\mathbf{n}) = \boldsymbol{\sigma}\,\mathbf{n} \tag{2.4}"><code>\tau_{xy} = \tau_{yx} \quad\Longrightarrow\quad \boldsymbol{\sigma}^{\mathrm{T}} = \boldsymbol{\sigma}, \qquad \mathbf{p}(\mathbf{n}) = \boldsymbol{\sigma}\,\mathbf{n} \tag{2.4}</code></div>
+<p>Le tenseur des contraintes est symétrique : il possède trois composantes indépendantes en 2D et six en 3D.</p>
+<h3 id="24-transformation-des-contraintes-en-2d">2.4 Transformation des contraintes en 2D</h3>
+<p>Une roche est soumise à des forces dans plusieurs directions, et la contrainte qui s'exerce sur un plan dépend de l'orientation de ce plan. La transformation des contraintes permet de calculer les contraintes sur un plan d'orientation quelconque, ce qui est indispensable pour comprendre le comportement d'un matériau sous différentes conditions de chargement.</p>
+<p>Soit un plan de normale <span class="m" data-tex="\mathbf{n} = (n_x, n_y)"><strong>n</strong> = (nx, ny)</span> et de vecteur tangent <span class="m" data-tex="\mathbf{t} = (-n_y, n_x)"><strong>t</strong> = (−ny, nx)</span>. Le couple {<span class="m" data-tex="\mathbf{n}, \mathbf{t}"><strong>n</strong>, <strong>t</strong></span>} forme un repère cartésien tourné d'un angle <span class="m" data-tex="\theta = \arccos(n_x)">θ = arccos(nx)</span> dans le sens antihoraire par rapport au repère <span class="m" data-tex="(x, y)">(x, y)</span>. Les composantes normale et tangentielle de <span class="m" data-tex="\mathbf{p}"><strong>p</strong></span> s'obtiennent par produit scalaire :</p>
+<div class="eq" data-tex="p_n = \mathbf{p}\cdot\mathbf{n} = \sigma_{xx} n_x^2 + 2\tau_{xy} n_x n_y + \sigma_{yy} n_y^2,
+\qquad
+p_t = \mathbf{p}\cdot\mathbf{t} = (\sigma_{yy} - \sigma_{xx})\, n_x n_y + \tau_{xy}\,(n_x^2 - n_y^2)"><code>p_n = \mathbf{p}\cdot\mathbf{n} = \sigma_{xx} n_x^2 + 2\tau_{xy} n_x n_y + \sigma_{yy} n_y^2,
+\qquad
+p_t = \mathbf{p}\cdot\mathbf{t} = (\sigma_{yy} - \sigma_{xx})\, n_x n_y + \tau_{xy}\,(n_x^2 - n_y^2)</code></div>
+<p>En notant {<span class="m" data-tex="\mathbf{e}_{x&#x27;}, \mathbf{e}_{y&#x27;}"><strong>e</strong>x′, <strong>e</strong>y′</span>} le nouveau repère et en posant <span class="m" data-tex="(n_x, n_y) = (\cos \theta, \sin \theta)">(nx, ny) = (cos θ, sin θ)</span>, les composantes du tenseur dans le repère tourné sont :</p>
+<div class="eq" data-tex="\begin{aligned}
+\sigma_{x&#x27;x&#x27;} &amp;= \sigma_{xx}\cos^2\theta + 2\tau_{xy}\sin\theta\cos\theta + \sigma_{yy}\sin^2\theta \\
+\sigma_{y&#x27;y&#x27;} &amp;= \sigma_{xx}\sin^2\theta - 2\tau_{xy}\sin\theta\cos\theta + \sigma_{yy}\cos^2\theta \\
+\tau_{x&#x27;y&#x27;} &amp;= (\sigma_{yy} - \sigma_{xx})\sin\theta\cos\theta + \tau_{xy}(\cos^2\theta - \sin^2\theta)
+\end{aligned}"><code>\begin{aligned}
+\sigma_{x&#x27;x&#x27;} &amp;= \sigma_{xx}\cos^2\theta + 2\tau_{xy}\sin\theta\cos\theta + \sigma_{yy}\sin^2\theta \\
+\sigma_{y&#x27;y&#x27;} &amp;= \sigma_{xx}\sin^2\theta - 2\tau_{xy}\sin\theta\cos\theta + \sigma_{yy}\cos^2\theta \\
+\tau_{x&#x27;y&#x27;} &amp;= (\sigma_{yy} - \sigma_{xx})\sin\theta\cos\theta + \tau_{xy}(\cos^2\theta - \sin^2\theta)
+\end{aligned}</code></div>
+<p>Sous forme matricielle :</p>
+<div class="eq" data-tex="\begin{bmatrix} \sigma_{x&#x27;x&#x27;} &amp; \tau_{x&#x27;y&#x27;} \\ \tau_{y&#x27;x&#x27;} &amp; \sigma_{y&#x27;y&#x27;} \end{bmatrix}
+=
+\begin{bmatrix} \cos\theta &amp; \sin\theta \\ -\sin\theta &amp; \cos\theta \end{bmatrix}
+\begin{bmatrix} \sigma_{xx} &amp; \tau_{xy} \\ \tau_{yx} &amp; \sigma_{yy} \end{bmatrix}
+\begin{bmatrix} \cos\theta &amp; -\sin\theta \\ \sin\theta &amp; \cos\theta \end{bmatrix}
+\quad\Longleftrightarrow\quad
+\boldsymbol{\sigma}&#x27; = \mathbf{L}\,\boldsymbol{\sigma}\,\mathbf{L}^{\mathrm{T}} \tag{2.5}"><code>\begin{bmatrix} \sigma_{x&#x27;x&#x27;} &amp; \tau_{x&#x27;y&#x27;} \\ \tau_{y&#x27;x&#x27;} &amp; \sigma_{y&#x27;y&#x27;} \end{bmatrix}
+=
+\begin{bmatrix} \cos\theta &amp; \sin\theta \\ -\sin\theta &amp; \cos\theta \end{bmatrix}
+\begin{bmatrix} \sigma_{xx} &amp; \tau_{xy} \\ \tau_{yx} &amp; \sigma_{yy} \end{bmatrix}
+\begin{bmatrix} \cos\theta &amp; -\sin\theta \\ \sin\theta &amp; \cos\theta \end{bmatrix}
+\quad\Longleftrightarrow\quad
+\boldsymbol{\sigma}&#x27; = \mathbf{L}\,\boldsymbol{\sigma}\,\mathbf{L}^{\mathrm{T}} \tag{2.5}</code></div>
+<p><strong>Contraintes sur un plan donné.</strong> Lorsqu'on s'intéresse à un seul plan, on note <span class="m" data-tex="\sigma">σ</span> la contrainte normale et <span class="m" data-tex="\tau">τ</span> la contrainte de cisaillement qui s'y exercent. <span class="m" data-tex="\sigma">σ</span> est positive en compression. <span class="m" data-tex="\tau">τ</span> est positive lorsque la force de cisaillement exercée sur la facette est orientée selon la normale <span class="m" data-tex="\mathbf{n}"><strong>n</strong></span> tournée de 90° dans le sens antihoraire (figure interactive 2.1). Avec cette convention, <span class="m" data-tex="\sigma = \sigma_{x&#x27;x&#x27;}">σ = σx′x′</span> et <span class="m" data-tex="\tau = -\taux&#x27;y&#x27;">τ = −τx′y′</span>. Les identités <span class="m" data-tex="\cos^2\theta - \sin^2\theta = \cos 2\theta">cos²θ − sin²θ = cos 2θ</span> et 2 <span class="m" data-tex="\sin \theta \cos \theta = \sin 2\theta">sin θ cos θ = sin 2θ</span> conduisent à :</p>
+<div class="eq" data-tex="\sigma = \tfrac{1}{2}(\sigma_{xx} + \sigma_{yy}) + \tfrac{1}{2}(\sigma_{xx} - \sigma_{yy})\cos 2\theta + \tau_{xy}\sin 2\theta \tag{2.6}"><code>\sigma = \tfrac{1}{2}(\sigma_{xx} + \sigma_{yy}) + \tfrac{1}{2}(\sigma_{xx} - \sigma_{yy})\cos 2\theta + \tau_{xy}\sin 2\theta \tag{2.6}</code></div>
+<div class="eq" data-tex="\tau = \tfrac{1}{2}(\sigma_{xx} - \sigma_{yy})\sin 2\theta - \tau_{xy}\cos 2\theta \tag{2.7}"><code>\tau = \tfrac{1}{2}(\sigma_{xx} - \sigma_{yy})\sin 2\theta - \tau_{xy}\cos 2\theta \tag{2.7}</code></div>
+<p><span class="m" data-tex="\theta">θ</span> est l'angle, mesuré dans le sens antihoraire depuis l'axe <span class="m" data-tex="x">x</span>, de la normale au plan.</p>
+<h3 id="25-contraintes-principales-et-directions-principales">2.5 Contraintes principales et directions principales</h3>
+<p>Existe-t-il des plans sur lesquels le vecteur contrainte est purement normal, sans composante de cisaillement ? Sur un tel plan, <span class="m" data-tex="\mathbf{p}"><strong>p</strong></span> est parallèle à <span class="m" data-tex="\mathbf{n}"><strong>n</strong></span> et s'écrit <span class="m" data-tex="\mathbf{p} = \sigma\mathbf{n}"><strong>p</strong> = σ<strong>n</strong></span>, où <span class="m" data-tex="\sigma">σ</span> est un scalaire inconnu. Puisque <span class="m" data-tex="\mathbf{p} = \boldsymbol{\sigma}\mathbf{n}"><strong>p</strong> = <strong>σn</strong></span>, ce plan doit satisfaire :</p>
+<div class="eq" data-tex="\boldsymbol{\sigma}\,\mathbf{n} = \sigma\,\mathbf{n}
+\quad\Longleftrightarrow\quad
+(\boldsymbol{\sigma} - \sigma\mathbf{I})\,\mathbf{n} = 0"><code>\boldsymbol{\sigma}\,\mathbf{n} = \sigma\,\mathbf{n}
+\quad\Longleftrightarrow\quad
+(\boldsymbol{\sigma} - \sigma\mathbf{I})\,\mathbf{n} = 0</code></div>
+<p>C'est un problème classique de valeurs propres : <span class="m" data-tex="\mathbf{n}"><strong>n</strong></span> est un vecteur propre de <span class="m" data-tex="\boldsymbol{\sigma}"><strong>σ</strong></span> et <span class="m" data-tex="\sigma">σ</span> la valeur propre associée. Une solution non nulle n'existe que si le polynôme caractéristique s'annule :</p>
+<div class="eq" data-tex="\det(\boldsymbol{\sigma} - \sigma\mathbf{I}) = 0
+\quad\Longleftrightarrow\quad
+\sigma^2 - (\sigma_{xx} + \sigma_{yy})\,\sigma + (\sigma_{xx}\sigma_{yy} - \tau_{xy}^2) = 0 \tag{2.8}"><code>\det(\boldsymbol{\sigma} - \sigma\mathbf{I}) = 0
+\quad\Longleftrightarrow\quad
+\sigma^2 - (\sigma_{xx} + \sigma_{yy})\,\sigma + (\sigma_{xx}\sigma_{yy} - \tau_{xy}^2) = 0 \tag{2.8}</code></div>
+<p>Les racines de ce polynôme sont les <strong>contraintes principales</strong> <span class="m" data-tex="\sigma_{1} \geq  \sigma_{2}">σ1 ≥ σ2</span> ; les vecteurs propres correspondants définissent les <strong>directions principales</strong>. Elles s'écrivent :</p>
+<div class="eq" data-tex="\sigma_{1,2} = \frac{\sigma_{xx} + \sigma_{yy}}{2} \pm \sqrt{\left(\frac{\sigma_{xx} - \sigma_{yy}}{2}\right)^2 + \tau_{xy}^2} \tag{2.9}"><code>\sigma_{1,2} = \frac{\sigma_{xx} + \sigma_{yy}}{2} \pm \sqrt{\left(\frac{\sigma_{xx} - \sigma_{yy}}{2}\right)^2 + \tau_{xy}^2} \tag{2.9}</code></div>
+<p>Les contraintes principales sont des scalaires : leurs valeurs ne dépendent pas du repère. Les deux coefficients du polynôme, <span class="m" data-tex="(\sigma_{xx} + \sigma_{yy})">(σxx + σyy)</span> et <span class="m" data-tex="(\sigma_{xx}\cdot \sigma_{yy} - \tau_{xy}^2)">(σxx·σyy − τxy²)</span>, sont donc eux aussi indépendants du repère. Ce sont les <strong>invariants des contraintes</strong> en 2D.</p>
+<blockquote class="ex">
+<p><strong>Exemple 2.1</strong> — Déterminer les invariants, les contraintes principales et les directions principales du tenseur <span class="m" data-tex="\boldsymbol{\sigma}"><strong>σ</strong></span> = [9,5 1,0 ; 1,0 5,0].</p>
+</blockquote>
+<details class="sol"><summary>Solution de l'exemple 2.1</summary>
+<p><strong>Invariants.</strong> <span class="m" data-tex="\sigma_{xx} + \sigma_{yy} = 9{,}5">σxx + σyy = 9,5</span> + 5,0 = 14,5 et <span class="m" data-tex="\sigma_{xx}\cdot \sigma_{yy} - \tau_{xy}^2 = 9{,}5">σxx·σyy − τxy² = 9,5</span> × 5,0 − 1,0² = 46,5.</p>
+<p><strong>Contraintes principales.</strong> L'équation (2.9) donne :</p>
+<div class="eq" data-tex="\sigma_{1,2} = \frac{14{,}5}{2} \pm \sqrt{\left(\frac{9{,}5 - 5{,}0}{2}\right)^2 + 1{,}0^2} = 7{,}25 \pm 2{,}462
+\quad\Longrightarrow\quad \sigma_1 = 9{,}71, \quad \sigma_2 = 4{,}79"><code>\sigma_{1,2} = \frac{14{,}5}{2} \pm \sqrt{\left(\frac{9{,}5 - 5{,}0}{2}\right)^2 + 1{,}0^2} = 7{,}25 \pm 2{,}462
+\quad\Longrightarrow\quad \sigma_1 = 9{,}71, \quad \sigma_2 = 4{,}79</code></div>
+<p>Vérification : <span class="m" data-tex="\sigma_{1} + \sigma_{2} = 14{,}5">σ1 + σ2 = 14,5</span> et <span class="m" data-tex="\sigma_{1}\cdot \sigma_{2} = 46{,}5">σ1·σ2 = 46,5</span>, égaux aux invariants.</p>
+<p><strong>Directions principales.</strong> Sur un plan principal, <span class="m" data-tex="\tau = 0">τ = 0</span>. L'équation (2.7) donne tan 2<span class="m" data-tex="\theta = 2\tau_{xy} / (\sigma_{xx} - \sigma_{yy}) = 2{,}0">θ = 2τxy / (σxx − σyy) = 2,0</span> / 4,5, soit 2<span class="m" data-tex="\theta = 23{,}96">θ = 23,96</span>° et <span class="m" data-tex="\theta = 11{,}98">θ = 11,98</span>°. La direction de <span class="m" data-tex="\sigma_{1}">σ1</span> fait 11,98° avec l'axe <span class="m" data-tex="x">x</span>, dans le sens antihoraire, et celle de <span class="m" data-tex="\sigma_{2}">σ2</span> fait 101,98° :</p>
+<div class="eq" data-tex="\mathbf{n}_1 = (0{,}978;\; 0{,}208), \qquad \mathbf{n}_2 = (-0{,}208;\; 0{,}978)"><code>\mathbf{n}_1 = (0{,}978;\; 0{,}208), \qquad \mathbf{n}_2 = (-0{,}208;\; 0{,}978)</code></div>
+</details>
+<h3 id="26-representation-graphique-le-cercle-de-mohr">2.6 Représentation graphique : le cercle de Mohr</h3>
+<p>Plaçons-nous dans le repère principal, où les contraintes de cisaillement sont nulles. On remplace <span class="m" data-tex="\sigma_{xx}">σxx</span> par <span class="m" data-tex="\sigma_{1}, \sigma_{yy}">σ1, σyy</span> par <span class="m" data-tex="\sigma_{2}">σ2</span> et <span class="m" data-tex="\tau_{xy}">τxy</span> par 0 ; <span class="m" data-tex="\theta">θ</span> devient l'angle de rotation antihoraire mesuré depuis la direction de <span class="m" data-tex="\sigma_{1}">σ1</span>. Les équations (2.6) et (2.7) deviennent :</p>
+<div class="eq" data-tex="\sigma = \frac{\sigma_1 + \sigma_2}{2} + \frac{\sigma_1 - \sigma_2}{2}\cos 2\theta,
+\qquad
+\tau = \frac{\sigma_1 - \sigma_2}{2}\sin 2\theta \tag{2.10}"><code>\sigma = \frac{\sigma_1 + \sigma_2}{2} + \frac{\sigma_1 - \sigma_2}{2}\cos 2\theta,
+\qquad
+\tau = \frac{\sigma_1 - \sigma_2}{2}\sin 2\theta \tag{2.10}</code></div>
+
+<p>Dans le plan <span class="m" data-tex="(\sigma, \tau)">(σ, τ)</span>, ces équations décrivent un cercle de centre (<span class="m" data-tex="(\sigma_{1} + \sigma_{2})/2">(σ1 + σ2)/2</span>, 0) et de rayon <span class="m" data-tex="(\sigma_{1} - \sigma_{2})/2">(σ1 − σ2)/2</span> : c'est le <strong>cercle de Mohr</strong>. L'axe <span class="m" data-tex="\tau">τ</span> est orienté positivement vers le haut. Le point A représentant un plan d'orientation <span class="m" data-tex="\theta">θ</span> se trouve à l'angle 2<span class="m" data-tex="\theta">θ</span> du point P <span class="m" data-tex="(\sigma = \sigma_{1})">(σ = σ1)</span>, mesuré dans le sens antihoraire : le point tourne sur le cercle dans le même sens que le plan dans l'espace physique. Les faces de normales <span class="m" data-tex="x">x</span> et y sont représentées par les points diamétralement opposés X (<span class="m" data-tex="\sigma_{xx}, -\tau">σxx, −τ</span>xy) et Y <span class="m" data-tex="(\sigma_{yy}, \tau_{xy})">(σyy, τxy)</span>.</p>
+<p><strong>Lien avec l'essai de compression.</strong> Dans un essai de compression en laboratoire, <span class="m" data-tex="\sigma_{1}">σ1</span> est vertical. L'angle <span class="m" data-tex="\theta">θ</span> entre la normale au plan et <span class="m" data-tex="\sigma_{1}">σ1</span> est alors égal au pendage du plan, c'est-à-dire à l'angle entre le plan et l'horizontale. Le point A du cercle de Mohr donne ainsi directement les contraintes normale et de cisaillement sur un plan de pendage <span class="m" data-tex="\theta">θ</span>, par exemple le plan de rupture de l'éprouvette (chapitre 4).</p>
+
+
+<div class="w" id="w-mohr">
+<span class="tag">Figure interactive 2.1</span>
+<h5>Transformation des contraintes en 2D et cercle de Mohr</h5>
+<p class="note">Équations (2.6), (2.7), (2.9) et (2.10). Choisissez de définir l'état de contrainte par les contraintes principales ou par ses composantes dans le repère <span class="m" data-tex="(x, y)">(x, y)</span>. En contraintes principales, <span class="m" data-tex="\sigma_{1}">σ1</span> est vertical, comme dans un essai de compression en laboratoire : l'angle <span class="m" data-tex="\theta">θ</span> entre la normale au plan et <span class="m" data-tex="\sigma_{1}">σ1</span> est aussi le pendage du plan, c'est-à-dire l'angle entre le plan et l'horizontale, par exemple celui du plan de rupture de l'éprouvette. Compression positive ; <span class="m" data-tex="\theta">θ</span> antihoraire depuis <span class="m" data-tex="x">x</span> ; <span class="m" data-tex="\tau">τ</span> positive selon <span class="m" data-tex="\mathbf{n}"><strong>n</strong></span> tourné de 90° dans le sens antihoraire ; axe <span class="m" data-tex="\tau">τ</span> positif vers le haut. Le point A représente le plan dont la normale fait l'angle <span class="m" data-tex="\theta">θ</span> avec x ; X (<span class="m" data-tex="\sigma_{xx}, -\tau">σxx, −τ</span>xy) et Y <span class="m" data-tex="(\sigma_{yy}, \tau_{xy})">(σyy, τxy)</span> représentent les faces de normales <span class="m" data-tex="x">x</span> et y. Les contraintes restent en compression <span class="m" data-tex="(\sigma_{2} \geq  0)">(σ2 ≥ 0)</span> : <span class="m" data-tex="|\tau_{xy}| \le \sqrt{\sigma_{xx}\,\sigma_{yy}}">|τxy| ≤ √(σxx·σyy)</span>. Les flèches de l'élément sont les forces exercées sur la facette.</p>
+<div class="row">
+<div class="fig"><svg id="mohr-el" aria-label="Élément tourné"></svg></div>
+<div class="fig"><svg id="mohr-c" aria-label="Cercle de Mohr"></svg></div>
+</div>
+<div class="ctl" style="grid-template-columns:minmax(0,1fr)"><label><span>Données</span><select id="m-mode"><option value="pr">Contraintes principales σ1, σ2 (repère principal)</option><option value="xy">Composantes σxx, σyy, τxy (repère x, y)</option></select></label></div>
+<div class="ctl" id="m-prc">
+<label><span><span class="m" data-tex="\sigma_{1}">σ1</span> = <b id="m-s1-v"></b> MPa</span><input id="m-s1" type="range" min="0" max="100" step="0.5" value="60"></label>
+<label><span><span class="m" data-tex="\sigma_{2}">σ2</span> = <b id="m-s2-v"></b> MPa</span><input id="m-s2" type="range" min="0" max="100" step="0.5" value="20"></label>
+<label><span><span class="m" data-tex="\theta">θ</span> = <b id="m-th1-v"></b>° (normale / <span class="m" data-tex="\sigma_{1}">σ1</span> = pendage du plan)</span><input id="m-th1" type="range" min="0" max="90" step="0.5" value="30"></label>
+</div>
+<div class="ctl" id="m-xyc" hidden>
+<label><span><span class="m" data-tex="\sigma_{xx}">σxx</span> = <b id="m-sxx-v"></b> MPa</span><input id="m-sxx" type="range" min="0" max="100" step="1" value="60"></label>
+<label><span><span class="m" data-tex="\sigma_{yy}">σyy</span> = <b id="m-syy-v"></b> MPa</span><input id="m-syy" type="range" min="0" max="100" step="1" value="20"></label>
+<label><span><span class="m" data-tex="\tau_{xy}">τxy</span> = <b id="m-txy-v"></b> MPa</span><input id="m-txy" type="range" min="-60" max="60" step="1" value="15"></label>
+<label><span><span class="m" data-tex="\theta">θ</span> = <b id="m-th-v"></b>°</span><input id="m-th" type="range" min="0" max="180" step="1" value="30"></label>
+</div>
+<div class="out" id="mohr-out"></div>
+<div class="ctl" id="m-btn" hidden style="grid-template-columns:auto auto 1fr"><button type="button" id="m-ex">Charger l'exemple 2.1</button><button type="button" id="m-pr">Aller à la direction principale</button></div>
+</div>
+<p>Une autre version interactive du cercle de Mohr est disponible sur <a href="https://soilmodels.com/wp-content/uploads/2020/12/mohr-circle-1.wgl">soilmodels.com</a>.</p>
+
+<h3 id="27-contraintes-en-3d">2.7 Contraintes en 3D</h3>
+<p>La théorie en trois dimensions est une extension directe de la théorie en deux dimensions :</p>
+<div class="eq" data-tex="\begin{bmatrix} p_x(\mathbf{n}) \\ p_y(\mathbf{n}) \\ p_z(\mathbf{n}) \end{bmatrix}
+=
+\begin{bmatrix} \sigma_{xx} &amp; \tau_{yx} &amp; \tau_{zx} \\ \tau_{xy} &amp; \sigma_{yy} &amp; \tau_{zy} \\ \tau_{xz} &amp; \tau_{yz} &amp; \sigma_{zz} \end{bmatrix}
+\begin{bmatrix} n_x \\ n_y \\ n_z \end{bmatrix},
+\qquad
+\tau_{yx} = \tau_{xy},\quad \tau_{yz} = \tau_{zy},\quad \tau_{zx} = \tau_{xz}"><code>\begin{bmatrix} p_x(\mathbf{n}) \\ p_y(\mathbf{n}) \\ p_z(\mathbf{n}) \end{bmatrix}
+=
+\begin{bmatrix} \sigma_{xx} &amp; \tau_{yx} &amp; \tau_{zx} \\ \tau_{xy} &amp; \sigma_{yy} &amp; \tau_{zy} \\ \tau_{xz} &amp; \tau_{yz} &amp; \sigma_{zz} \end{bmatrix}
+\begin{bmatrix} n_x \\ n_y \\ n_z \end{bmatrix},
+\qquad
+\tau_{yx} = \tau_{xy},\quad \tau_{yz} = \tau_{zy},\quad \tau_{zx} = \tau_{xz}</code></div>
+<p>soit <span class="m" data-tex="\mathbf{p}(\mathbf{n}) = \boldsymbol{\sigma}\mathbf{n}"><strong>p(n)</strong> = <strong>σn</strong></span>. Les contraintes principales sont les racines de l'équation caractéristique :</p>
+<div class="eq" data-tex="\det(\boldsymbol{\sigma} - \sigma\mathbf{I}) = 0
+\quad\Longleftrightarrow\quad
+\sigma^3 - I_1\sigma^2 - I_2\sigma - I_3 = 0 \tag{2.11}"><code>\det(\boldsymbol{\sigma} - \sigma\mathbf{I}) = 0
+\quad\Longleftrightarrow\quad
+\sigma^3 - I_1\sigma^2 - I_2\sigma - I_3 = 0 \tag{2.11}</code></div>
+<p>où les trois invariants des contraintes valent :</p>
+<div class="eq" data-tex="\begin{aligned}
+I_1 &amp;= \sigma_{xx} + \sigma_{yy} + \sigma_{zz} \\
+I_2 &amp;= \tau_{xy}^2 + \tau_{xz}^2 + \tau_{yz}^2 - \sigma_{xx}\sigma_{yy} - \sigma_{xx}\sigma_{zz} - \sigma_{yy}\sigma_{zz} \\
+I_3 &amp;= \sigma_{xx}\sigma_{yy}\sigma_{zz} + 2\tau_{xy}\tau_{xz}\tau_{yz} - \sigma_{xx}\tau_{yz}^2 - \sigma_{yy}\tau_{xz}^2 - \sigma_{zz}\tau_{xy}^2
+\end{aligned} \tag{2.12}"><code>\begin{aligned}
+I_1 &amp;= \sigma_{xx} + \sigma_{yy} + \sigma_{zz} \\
+I_2 &amp;= \tau_{xy}^2 + \tau_{xz}^2 + \tau_{yz}^2 - \sigma_{xx}\sigma_{yy} - \sigma_{xx}\sigma_{zz} - \sigma_{yy}\sigma_{zz} \\
+I_3 &amp;= \sigma_{xx}\sigma_{yy}\sigma_{zz} + 2\tau_{xy}\tau_{xz}\tau_{yz} - \sigma_{xx}\tau_{yz}^2 - \sigma_{yy}\tau_{xz}^2 - \sigma_{zz}\tau_{xy}^2
+\end{aligned} \tag{2.12}</code></div>
+<p><span class="m" data-tex="I_2">I2</span> est défini ici au signe de Jaeger et al. (2007), opposé à celui de certains ouvrages ; <span class="m" data-tex="I_1">I1</span> et <span class="m" data-tex="I_3">I3</span> sont identiques dans les deux conventions.</p>
+<p><strong>L'espace des contraintes principales.</strong> En laboratoire, il est très difficile d'appliquer directement des contraintes de cisaillement à une éprouvette de roche intacte. On travaille donc presque toujours dans le repère principal, où le tenseur est diagonal : <span class="m" data-tex="\boldsymbol{\sigma} = \mathrm{diag}(\sigma_{1}, \sigma_{2}, \sigma_{3})"><strong>σ</strong> = diag(σ1, σ2, σ3)</span>. Par conséquent, tous les critères de résistance sont définis dans l'espace des contraintes principales <span class="m" data-tex="(\sigma_{1}, \sigma_{2}, \sigma_{3})">(σ1, σ2, σ3)</span>. En mécanique des roches, les représentations dans le plan <span class="m" data-tex="(\sigma, \tau)">(σ, τ)</span> sont peu utilisées.</p>
+<blockquote class="ex">
+<p><strong>Exemple 2.2</strong> — Représenter graphiquement les états de contrainte suivants dans l'espace <span class="m" data-tex="(\sigma_{1}, \sigma_{2}, \sigma_{3})">(σ1, σ2, σ3)</span> et dans le plan <span class="m" data-tex="(\sigma, \tau)">(σ, τ)</span>, puis nommer chacun d'eux : a) <span class="m" data-tex="\sigma_{1} \neq  0, \sigma_{2} = \sigma_{3} = 0">σ1 ≠ 0, σ2 = σ3 = 0</span> ; b) <span class="m" data-tex="\sigma_{1} \neq  0, \sigma_{2} \neq  0, \sigma_{3} = 0">σ1 ≠ 0, σ2 ≠ 0, σ3 = 0</span> ; c) <span class="m" data-tex="\sigma_{1} = \sigma_{2} = \sigma_{3}">σ1 = σ2 = σ3</span> ; d) <span class="m" data-tex="\sigma_{1}, \sigma_{2}, \sigma_{3}">σ1, σ2, σ3</span> ≠ 0 avec <span class="m" data-tex="\sigma_{2} = \sigma_{3}">σ2 = σ3</span> ; e) <span class="m" data-tex="\sigma_{1}, \sigma_{2}, \sigma_{3}">σ1, σ2, σ3</span> ≠ 0 avec <span class="m" data-tex="\sigma_{2} \neq  \sigma_{3}">σ2 ≠ σ3</span>.</p>
+</blockquote>
+<details class="sol"><summary>Solution de l'exemple 2.2</summary>
+<p>Dans l'espace <span class="m" data-tex="(\sigma_{1}, \sigma_{2}, \sigma_{3})">(σ1, σ2, σ3)</span>, chaque état est un point. Dans le plan <span class="m" data-tex="(\sigma, \tau)">(σ, τ)</span>, un état triaxial est représenté par trois cercles de Mohr, de diamètres [<span class="m" data-tex="\sigma_{3}, \sigma_{2}], [\sigma_{2}, \sigma_{1}">σ3, σ2], [σ2, σ1</span>] et [<span class="m" data-tex="\sigma_{3}, \sigma_{1}">σ3, σ1</span>] ; les contraintes sur un plan quelconque tombent dans la zone comprise entre ces trois cercles.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Cas</th>
+<th>État de contrainte</th>
+<th>Espace <span class="m" data-tex="(\sigma_{1}, \sigma_{2}, \sigma_{3})">(σ1, σ2, σ3)</span></th>
+<th>Plan <span class="m" data-tex="(\sigma, \tau)">(σ, τ)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a) <span class="m" data-tex="\sigma_{1} \neq  0, \sigma_{2} = \sigma_{3} = 0">σ1 ≠ 0, σ2 = σ3 = 0</span></td>
+<td>Uniaxial (compression simple)</td>
+<td>Point sur l'axe <span class="m" data-tex="\sigma_{1}">σ1</span></td>
+<td>Un cercle de diamètre [0, <span class="m" data-tex="\sigma_{1}">σ1</span>], passant par l'origine</td>
+</tr>
+<tr>
+<td>b) <span class="m" data-tex="\sigma_{1}, \sigma_{2} \neq  0, \sigma_{3} = 0">σ1, σ2 ≠ 0, σ3 = 0</span></td>
+<td>Biaxial (contraintes planes)</td>
+<td>Point dans le plan <span class="m" data-tex="(\sigma_{1}, \sigma_{2})">(σ1, σ2)</span></td>
+<td>Trois cercles : [0, <span class="m" data-tex="\sigma_{2}], [\sigma_{2}, \sigma_{1}">σ2], [σ2, σ1</span>] et [0, <span class="m" data-tex="\sigma_{1}">σ1</span>]</td>
+</tr>
+<tr>
+<td>c) <span class="m" data-tex="\sigma_{1} = \sigma_{2} = \sigma_{3}">σ1 = σ2 = σ3</span></td>
+<td>Hydrostatique (isotrope)</td>
+<td>Point sur l'axe hydrostatique</td>
+<td>Un point sur l'axe <span class="m" data-tex="\sigma">σ</span> : <span class="m" data-tex="\tau = 0">τ = 0</span> sur tous les plans</td>
+</tr>
+<tr>
+<td>d) <span class="m" data-tex="\sigma_{2} = \sigma_{3}">σ2 = σ3</span> ≠ 0</td>
+<td>Triaxial de révolution (essai triaxial conventionnel)</td>
+<td>Point dans le plan <span class="m" data-tex="\sigma_{2} = \sigma_{3}">σ2 = σ3</span></td>
+<td>Un cercle [<span class="m" data-tex="\sigma_{3}, \sigma_{1}">σ3, σ1</span>] ; le cercle [<span class="m" data-tex="\sigma_{3}, \sigma_{2}">σ3, σ2</span>] se réduit à un point</td>
+</tr>
+<tr>
+<td>e) <span class="m" data-tex="\sigma_{2} \neq  \sigma_{3}">σ2 ≠ σ3</span>, tous non nuls</td>
+<td>Triaxial vrai (polyaxial)</td>
+<td>Point quelconque</td>
+<td>Trois cercles distincts</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h3 id="28-transformation-des-contraintes-en-3d">2.8 Transformation des contraintes en 3D</h3>
+<p>Comme en 2D, le changement de repère s'écrit <span class="m" data-tex="\boldsymbol{\sigma}&#x27; = \mathbf{L}\boldsymbol{\sigma}\mathbf{L}^{\mathrm{T}}"><strong>σ′</strong> = <strong>LσL</strong>ᵀ</span> (2.5). La matrice <span class="m" data-tex="\mathbf{L}"><strong>L</strong></span> ne peut plus être définie par un seul angle : ses lignes contiennent les cosinus directeurs des nouveaux axes dans l'ancien repère.</p>
+<div class="eq" data-tex="\mathbf{e}_{x&#x27;} = (l_{11}, l_{12}, l_{13}),\quad
+\mathbf{e}_{y&#x27;} = (l_{21}, l_{22}, l_{23}),\quad
+\mathbf{e}_{z&#x27;} = (l_{31}, l_{32}, l_{33}),
+\qquad
+\mathbf{L} = \begin{bmatrix} l_{11} &amp; l_{12} &amp; l_{13} \\ l_{21} &amp; l_{22} &amp; l_{23} \\ l_{31} &amp; l_{32} &amp; l_{33} \end{bmatrix}"><code>\mathbf{e}_{x&#x27;} = (l_{11}, l_{12}, l_{13}),\quad
+\mathbf{e}_{y&#x27;} = (l_{21}, l_{22}, l_{23}),\quad
+\mathbf{e}_{z&#x27;} = (l_{31}, l_{32}, l_{33}),
+\qquad
+\mathbf{L} = \begin{bmatrix} l_{11} &amp; l_{12} &amp; l_{13} \\ l_{21} &amp; l_{22} &amp; l_{23} \\ l_{31} &amp; l_{32} &amp; l_{33} \end{bmatrix}</code></div>
+<p>En géomécanique, l'orientation des forages, des structures géologiques ou des galeries est donnée par deux angles. On adopte le repère géographique x = Est, y = Nord, z vertical vers le haut (la profondeur vaut −z). Le nouveau repère est défini par deux angles :</p>
+<ul>
+<li><strong><span class="m" data-tex="\lambda">λ</span>, l'azimut</strong> : angle horizontal mesuré depuis le nord (axe <span class="m" data-tex="y">y</span>), dans le sens horaire ;</li>
+<li><strong><span class="m" data-tex="\theta">θ</span>, l'inclinaison</strong> : angle mesuré depuis la verticale (axe <span class="m" data-tex="z">z</span>).</li>
+</ul>
+<p>Le repère tourné s'obtient en deux rotations : une rotation <span class="m" data-tex="\lambda">λ</span> autour de z, dans le sens horaire vu d'en haut, qui amène y sur l'azimut <span class="m" data-tex="\lambda">λ</span>, puis une inclinaison <span class="m" data-tex="\theta">θ</span> autour du nouvel axe <span class="m" data-tex="x&#x27;">x′</span>, qui incline <span class="m" data-tex="z&#x27;">z′</span> de <span class="m" data-tex="\theta">θ</span> par rapport à la verticale dans la direction d'azimut <span class="m" data-tex="\lambda">λ</span>. Lorsque <span class="m" data-tex="\lambda = \theta = 0">λ = θ = 0</span>, les deux repères coïncident. Pour un plan de pendage <span class="m" data-tex="\theta">θ</span> et de direction de pendage <span class="m" data-tex="\lambda, z&#x27;">λ, z′</span> est la normale au plan, <span class="m" data-tex="y&#x27;">y′</span> la ligne de plus grande pente, dirigée vers le bas, et <span class="m" data-tex="x&#x27;">x′</span> la direction du plan, horizontale. Les cosinus directeurs valent :</p>
+<div class="eq" data-tex="\begin{aligned}
+\mathbf{e}_{x&#x27;} &amp;= (\cos\lambda,\; -\sin\lambda,\; 0) \\
+\mathbf{e}_{y&#x27;} &amp;= (\cos\theta\sin\lambda,\; \cos\theta\cos\lambda,\; -\sin\theta) \\
+\mathbf{e}_{z&#x27;} &amp;= (\sin\theta\sin\lambda,\; \sin\theta\cos\lambda,\; \cos\theta)
+\end{aligned} \tag{2.13}"><code>\begin{aligned}
+\mathbf{e}_{x&#x27;} &amp;= (\cos\lambda,\; -\sin\lambda,\; 0) \\
+\mathbf{e}_{y&#x27;} &amp;= (\cos\theta\sin\lambda,\; \cos\theta\cos\lambda,\; -\sin\theta) \\
+\mathbf{e}_{z&#x27;} &amp;= (\sin\theta\sin\lambda,\; \sin\theta\cos\lambda,\; \cos\theta)
+\end{aligned} \tag{2.13}</code></div>
+<p>Ce paramétrage diffère de celui de Jaeger et al. (2007), où <span class="m" data-tex="\lambda">λ</span> est mesuré depuis l'axe <span class="m" data-tex="x">x</span> dans le sens antihoraire.</p>
+<p>Le produit <span class="m" data-tex="\mathbf{L}\boldsymbol{\sigma}\mathbf{L}^{\mathrm{T}}"><strong>LσL</strong>ᵀ</span> demande alors de nombreuses opérations trigonométriques ; ces calculs se font généralement par ordinateur (tableur ou programme).</p>
+
+<div class="w" id="w-tr">
+<span class="tag">Figure interactive 2.2</span>
+<h5>Calculateur : changement de repère en 3D, <span class="m" data-tex="\boldsymbol{\sigma}' = \mathbf{L}\boldsymbol{\sigma}\mathbf{L}^{\mathrm{T}}">σ′ = LσLᵀ</span></h5>
+<p class="note">Entrez le tenseur dans le repère <span class="m" data-tex="(x, y, z)">(x, y, z)</span> et les angles <span class="m" data-tex="\theta">θ</span> et <span class="m" data-tex="\lambda">λ</span> de l'équation (2.13). Repère géographique : x = Est, y = Nord, z vers le haut. <span class="m" data-tex="\lambda">λ</span> est l'azimut, mesuré depuis le nord dans le sens horaire, et <span class="m" data-tex="\theta">θ</span> l'inclinaison de <span class="m" data-tex="z&#x27;">z′</span> par rapport à la verticale. Pour <span class="m" data-tex="\lambda = \theta = 0">λ = θ = 0</span>, les deux repères coïncident. Pour un plan de pendage <span class="m" data-tex="\theta">θ</span> et de direction de pendage <span class="m" data-tex="\lambda, z&#x27;">λ, z′</span> est la normale, <span class="m" data-tex="y&#x27;">y′</span> la ligne de plus grande pente et <span class="m" data-tex="x&#x27;">x′</span> la direction. La figure montre le repère original, en gris, et le repère tourné, en couleur. Faites glisser la figure pour changer le point de vue. Les invariants <span class="m" data-tex="I_1, I_2">I1, I2</span> et <span class="m" data-tex="I_3">I3</span> restent identiques dans les deux repères.</p>
+<div class="row">
+<div><div class="lab" style="font-size:13px;color:var(--mute);margin-bottom:4px">Tenseur <span class="m" data-tex="\sigma">σ</span> (MPa), symétrique</div>
+<div class="grid3" id="tr-in"></div>
+<div class="ctl"><label><span><span class="m" data-tex="\theta">θ</span> = <b id="tr-th-v"></b>°</span><input id="tr-th" type="range" min="0" max="90" step="1" value="25"></label><label><span><span class="m" data-tex="\lambda">λ</span> = <b id="tr-la-v"></b>°</span><input id="tr-la" type="range" min="0" max="360" step="1" value="45"></label></div></div>
+<div id="tr-out" style="font-size:15px"></div>
+</div>
+<div class="ctl" style="grid-template-columns:auto 1fr"><button type="button" id="tr-ex">Charger l'exemple 2.3</button></div>
+<div class="fig" style="min-height:360px;margin-top:14px;cursor:grab"><canvas id="tr-c" aria-label="Repère original et repère tourné"></canvas></div>
+<div class="ctl chk"><label><input type="checkbox" id="tr-cube" checked><span>Élément de roche dans le repère tourné</span></label></div>
+</div>
+
+<blockquote class="ex">
+<p><strong>Exemple 2.3</strong> (tableur) — Des contraintes mesurées sur le terrain par fracturation hydraulique (méthode étudiée au chapitre 7) donnent les contraintes principales <span class="m" data-tex="\sigma_{1} = 55, \sigma_{2} = 25">σ1 = 55, σ2 = 25</span> et <span class="m" data-tex="\sigma_{3} = 20">σ3 = 20</span>. <span class="m" data-tex="\sigma_{1}">σ1</span> et <span class="m" data-tex="\sigma_{2}">σ2</span> sont horizontales, <span class="m" data-tex="\sigma_{1}">σ1</span> faisant un angle de 25° avec l'est, vers le nord ; <span class="m" data-tex="\sigma_{3}">σ3</span> est verticale. Un tunnel sera construit sur le site selon un axe de plongée 25° et d'azimut 45°. Quel est l'état de contrainte du massif dans le repère du tunnel, avant sa construction ?</p>
+</blockquote>
+<details class="sol"><summary>Solution de l'exemple 2.3</summary>
+<p>Les contraintes sont exprimées en MPa, dans le repère géographique x = Est, y = Nord, z vers le haut.</p>
+<p><strong>1. Tenseur dans le repère géographique.</strong> Les directions principales sont <span class="m" data-tex="a_1 = (\cos 25^\circ, \sin 25^\circ, 0)">a1 = (cos 25°, sin 25°, 0)</span> pour <span class="m" data-tex="\sigma_{1}, a_2 = (-\sin 25^\circ, \cos 25^\circ, 0)">σ1, a2 = (−sin 25°, cos 25°, 0)</span> pour <span class="m" data-tex="\sigma_{2}">σ2</span> et <span class="m" data-tex="a_3">a3</span> = (0, 0, 1) pour <span class="m" data-tex="\sigma_{3}">σ3</span>. Le tenseur vaut <span class="m" data-tex="\boldsymbol{\sigma} = \sigma_{1}\cdot a_1a_1^{\mathrm{T}} + \sigma_{2}\cdot a_2a_2^{\mathrm{T}} + \sigma_{3}\cdot a_3a_3^{\mathrm{T}}"><strong>σ</strong> = σ1·a1a1ᵀ + σ2·a2a2ᵀ + σ3·a3a3ᵀ</span> :</p>
+<div class="eq" data-tex="\boldsymbol{\sigma} = \begin{bmatrix} 49{,}64 &amp; 11{,}49 &amp; 0 \\ 11{,}49 &amp; 30{,}36 &amp; 0 \\ 0 &amp; 0 &amp; 20{,}00 \end{bmatrix}"><code>\boldsymbol{\sigma} = \begin{bmatrix} 49{,}64 &amp; 11{,}49 &amp; 0 \\ 11{,}49 &amp; 30{,}36 &amp; 0 \\ 0 &amp; 0 &amp; 20{,}00 \end{bmatrix}</code></div>
+<p><strong>2. Repère du tunnel.</strong> Dans l'équation (2.13), l'axe <span class="m" data-tex="y&#x27;">y′</span> a pour azimut <span class="m" data-tex="\lambda">λ</span> et pour plongée <span class="m" data-tex="\theta">θ</span>. L'axe du tunnel correspond donc à <span class="m" data-tex="y&#x27;">y′</span>, avec <span class="m" data-tex="\lambda = 45">λ = 45</span>° et <span class="m" data-tex="\theta = 25">θ = 25</span>° ; <span class="m" data-tex="x&#x27;">x′</span> est horizontal et perpendiculaire au tunnel, et <span class="m" data-tex="z&#x27;">z′</span> est perpendiculaire au tunnel dans le plan vertical qui le contient :</p>
+<div class="eq" data-tex="\mathbf{L} = \begin{bmatrix} 0{,}707 &amp; -0{,}707 &amp; 0 \\ 0{,}641 &amp; 0{,}641 &amp; -0{,}423 \\ 0{,}299 &amp; 0{,}299 &amp; 0{,}906 \end{bmatrix}"><code>\mathbf{L} = \begin{bmatrix} 0{,}707 &amp; -0{,}707 &amp; 0 \\ 0{,}641 &amp; 0{,}641 &amp; -0{,}423 \\ 0{,}299 &amp; 0{,}299 &amp; 0{,}906 \end{bmatrix}</code></div>
+<p><strong>3. Changement de repère.</strong> L'équation (2.5) donne :</p>
+<div class="eq" data-tex="\boldsymbol{\sigma}&#x27; = \mathbf{L}\boldsymbol{\sigma}\mathbf{L}^{\mathrm{T}} = \begin{bmatrix} 28{,}51 &amp; 8{,}74 &amp; 4{,}08 \\ 8{,}74 &amp; 45{,}87 &amp; 12{,}06 \\ 4{,}08 &amp; 12{,}06 &amp; 25{,}62 \end{bmatrix}"><code>\boldsymbol{\sigma}&#x27; = \mathbf{L}\boldsymbol{\sigma}\mathbf{L}^{\mathrm{T}} = \begin{bmatrix} 28{,}51 &amp; 8{,}74 &amp; 4{,}08 \\ 8{,}74 &amp; 45{,}87 &amp; 12{,}06 \\ 4{,}08 &amp; 12{,}06 &amp; 25{,}62 \end{bmatrix}</code></div>
+<p><strong>Interprétation.</strong> La contrainte normale parallèle à l'axe du tunnel vaut <span class="m" data-tex="\sigma_{y&#x27;y&#x27;} = 45{,}9">σy′y′ = 45,9</span> MPa. Dans la section transversale (plan <span class="m" data-tex="x&#x27;z&#x27;">x′z′</span>), <span class="m" data-tex="\sigma_{x&#x27;x&#x27;} = 28{,}5">σx′x′ = 28,5</span> MPa, <span class="m" data-tex="\sigma_{z&#x27;z&#x27;} = 25{,}6">σz′z′ = 25,6</span> MPa et <span class="m" data-tex="\tau_{x&#x27;z&#x27;} = 4{,}1">τx′z′ = 4,1</span> MPa.</p>
+<p><strong>Vérification.</strong> Les invariants sont identiques dans les deux repères : <span class="m" data-tex="I_1 = 100, I_2 = -2975">I1 = 100, I2 = −2975</span> et <span class="m" data-tex="I_3 = 27">I3 = 27</span> 500.</p>
+</details>
+<h3 id="29-contraintes-hydrostatiques-et-deviatoriques">2.9 Contraintes hydrostatiques et déviatoriques</h3>
+<p>Dans le repère principal, les contraintes de cisaillement s'annulent et les invariants (2.12) prennent une forme simple :</p>
+<div class="eq" data-tex="I_1 = \sigma_1 + \sigma_2 + \sigma_3,
+\qquad
+I_2 = -(\sigma_1\sigma_2 + \sigma_2\sigma_3 + \sigma_1\sigma_3),
+\qquad
+I_3 = \sigma_1\sigma_2\sigma_3"><code>I_1 = \sigma_1 + \sigma_2 + \sigma_3,
+\qquad
+I_2 = -(\sigma_1\sigma_2 + \sigma_2\sigma_3 + \sigma_1\sigma_3),
+\qquad
+I_3 = \sigma_1\sigma_2\sigma_3</code></div>
+<p><strong>Le plan octaédrique.</strong> Le plan octaédrique, ou plan <span class="m" data-tex="\pi">π</span>, a pour normale <span class="m" data-tex="\mathbf{n} = (\pm 1/\sqrt{3}, \pm 1/\sqrt{3}, \pm 1/\sqrt{3})"><strong>n</strong> = (±1/√3, ±1/√3, ±1/√3)</span> dans le repère principal. Cette normale est parallèle à l'axe hydrostatique <span class="m" data-tex="\sigma_{1} = \sigma_{2} = \sigma_{3}">σ1 = σ2 = σ3</span>. Le vecteur contrainte sur ce plan vaut <span class="m" data-tex="\mathbf{p} = \boldsymbol{\sigma}\mathbf{n} = (\sigma_{1}\cdot n_1, \sigma_{2}\cdot n_2, \sigma_{3}\cdot n_3)"><strong>p</strong> = <strong>σn</strong> = (σ1·n1, σ2·n2, σ3·n3)</span>. La contrainte normale octaédrique est la projection de <span class="m" data-tex="\mathbf{p}"><strong>p</strong></span> sur <span class="m" data-tex="\mathbf{n}"><strong>n</strong></span> :</p>
+<div class="eq" data-tex="\sigma_{oct} = \mathbf{p}\cdot\mathbf{n} = \sigma_1 n_1^2 + \sigma_2 n_2^2 + \sigma_3 n_3^2 = \tfrac{1}{3}(\sigma_1 + \sigma_2 + \sigma_3) = \tfrac{1}{3} I_1 \tag{2.14}"><code>\sigma_{oct} = \mathbf{p}\cdot\mathbf{n} = \sigma_1 n_1^2 + \sigma_2 n_2^2 + \sigma_3 n_3^2 = \tfrac{1}{3}(\sigma_1 + \sigma_2 + \sigma_3) = \tfrac{1}{3} I_1 \tag{2.14}</code></div>
+<p>Le carré de la norme de <span class="m" data-tex="\mathbf{p}"><strong>p</strong></span> vaut <span class="m" data-tex="|\mathbf{p}|^2 = \sigma_{1}^2\cdot n_1^2 + \sigma_{2}^2\cdot n_2^2 + \sigma_{3}^2\cdot n_3^2">|<strong>p</strong>|² = σ1²·n1² + σ2²·n2² + σ3²·n3²</span>. Par le théorème de Pythagore, <span class="m" data-tex="\tau_{oct}^2 = |\mathbf{p}|^2 - \sigma_{oct}^2">τoct² = |<strong>p</strong>|² − σoct²</span>, d'où la contrainte de cisaillement octaédrique :</p>
+<div class="eq" data-tex="\tau_{oct} = \tfrac{1}{3}\left[(\sigma_1 - \sigma_2)^2 + (\sigma_2 - \sigma_3)^2 + (\sigma_3 - \sigma_1)^2\right]^{1/2} = \frac{\sqrt{2}}{3}\left(I_1^2 + 3I_2\right)^{1/2} \tag{2.15}"><code>\tau_{oct} = \tfrac{1}{3}\left[(\sigma_1 - \sigma_2)^2 + (\sigma_2 - \sigma_3)^2 + (\sigma_3 - \sigma_1)^2\right]^{1/2} = \frac{\sqrt{2}}{3}\left(I_1^2 + 3I_2\right)^{1/2} \tag{2.15}</code></div>
+
+<div class="w" id="w-oct">
+<span class="tag">Figure interactive 2.3</span>
+<h5>L'état de contrainte dans l'espace des contraintes principales</h5>
+<p class="note">Le point P = <span class="m" data-tex="(\sigma_{1}, \sigma_{2}, \sigma_{3})">(σ1, σ2, σ3)</span> représente l'état de contrainte. Le vecteur contrainte sur le plan octaédrique, <span class="m" data-tex="\mathbf{p} = \boldsymbol{\sigma}\mathbf{n}"><strong>p</strong> = <strong>σn</strong></span>, est parallèle à OP et de longueur |OP|/<span class="m" data-tex="\sqrt{3}">√3</span> ; il se décompose en <span class="m" data-tex="\sigma_{oct}">σoct</span>, selon l'axe hydrostatique, et <span class="m" data-tex="\tau_{oct}">τoct</span>, dans le plan <span class="m" data-tex="\pi">π</span> (équations 2.14 et 2.15). Au point H, intersection de l'axe hydrostatique et du plan <span class="m" data-tex="\pi">π</span> passant par P, les flèches représentent les forces exercées sur la facette : la compression étant positive, elles sont dirigées vers le plan. À l'origine, en clair, le vecteur <span class="m" data-tex="\mathbf{p}"><strong>p</strong></span> et ses composantes dans l'espace des contraintes. Faites glisser la figure pour la tourner.</p>
+<div class="fig" style="min-height:360px;cursor:grab"><canvas id="oct-c"></canvas></div>
+<div class="ctl">
+<label><span><span class="m" data-tex="\sigma_{1}">σ1</span> = <b id="o1v"></b> MPa</span><input id="o1" type="range" min="0" max="100" step="1" value="80"></label>
+<label><span><span class="m" data-tex="\sigma_{2}">σ2</span> = <b id="o2v"></b> MPa</span><input id="o2" type="range" min="0" max="100" step="1" value="40"></label>
+<label><span><span class="m" data-tex="\sigma_{3}">σ3</span> = <b id="o3v"></b> MPa</span><input id="o3" type="range" min="0" max="100" step="1" value="20"></label>
+</div>
+<div class="ctl chk"><label><input type="checkbox" id="oct-vh" checked><span>Vecteurs sur le plan octaédrique (point H)</span></label><label><input type="checkbox" id="oct-vo" checked><span>Vecteurs à l'origine</span></label></div>
+<div class="out" id="oct-out"></div>
+</div>
+
+<p><strong>Décomposition du tenseur des contraintes.</strong> La rupture par cisaillement ne peut se produire que si des contraintes de cisaillement agissent sur la roche. Il est donc utile de séparer le tenseur des contraintes en une partie isotrope, ou hydrostatique, et une partie déviatorique. La partie hydrostatique vaut :</p>
+<div class="eq" data-tex="\boldsymbol{\sigma}^{hyd} = \tfrac{1}{3} I_1\,\mathbf{I} = \sigma_{oct}\,\mathbf{I} = \begin{bmatrix} \sigma_{oct} &amp; 0 &amp; 0 \\ 0 &amp; \sigma_{oct} &amp; 0 \\ 0 &amp; 0 &amp; \sigma_{oct} \end{bmatrix}"><code>\boldsymbol{\sigma}^{hyd} = \tfrac{1}{3} I_1\,\mathbf{I} = \sigma_{oct}\,\mathbf{I} = \begin{bmatrix} \sigma_{oct} &amp; 0 &amp; 0 \\ 0 &amp; \sigma_{oct} &amp; 0 \\ 0 &amp; 0 &amp; \sigma_{oct} \end{bmatrix}</code></div>
+<p>Le <strong>tenseur des contraintes déviatoriques s</strong> s'obtient en la soustrayant du tenseur complet :</p>
+<div class="eq" data-tex="\mathbf{s} = \boldsymbol{\sigma} - \sigma_{oct}\,\mathbf{I} = \begin{bmatrix} \sigma_{xx} - \sigma_{oct} &amp; \tau_{xy} &amp; \tau_{xz} \\ &amp; \sigma_{yy} - \sigma_{oct} &amp; \tau_{yz} \\ \text{sym.} &amp; &amp; \sigma_{zz} - \sigma_{oct} \end{bmatrix} \tag{2.16}"><code>\mathbf{s} = \boldsymbol{\sigma} - \sigma_{oct}\,\mathbf{I} = \begin{bmatrix} \sigma_{xx} - \sigma_{oct} &amp; \tau_{xy} &amp; \tau_{xz} \\ &amp; \sigma_{yy} - \sigma_{oct} &amp; \tau_{yz} \\ \text{sym.} &amp; &amp; \sigma_{zz} - \sigma_{oct} \end{bmatrix} \tag{2.16}</code></div>
+<p>Les contraintes principales déviatoriques s sont les valeurs propres de <span class="m" data-tex="\mathbf{s}"><strong>s</strong></span> : <span class="m" data-tex="(\mathbf{s} - s\,\mathbf{I})\,\mathbf{n} = 0">(<strong>s</strong> − s<strong>I</strong>)<strong>n</strong> = 0</span>. Comme <span class="m" data-tex="\mathbf{s} = \boldsymbol{\sigma} - \sigma_{oct}\mathbf{I}"><strong>s</strong> = <strong>σ</strong> − σoct<strong>I</strong></span>, ce problème est identique à celui des contraintes principales, la valeur propre de <span class="m" data-tex="\boldsymbol{\sigma}"><strong>σ</strong></span> valant <span class="m" data-tex="s + \sigma_{oct}">s + σoct</span>. Les directions principales de <span class="m" data-tex="\mathbf{s}"><strong>s</strong></span> sont donc celles de <span class="m" data-tex="\boldsymbol{\sigma}"><strong>σ</strong></span>, et :</p>
+<div class="eq" data-tex="s_1 = \sigma_1 - \sigma_{oct} = \tfrac{1}{3}(2\sigma_1 - \sigma_2 - \sigma_3),\quad
+s_2 = \tfrac{1}{3}(2\sigma_2 - \sigma_1 - \sigma_3),\quad
+s_3 = \tfrac{1}{3}(2\sigma_3 - \sigma_1 - \sigma_2)"><code>s_1 = \sigma_1 - \sigma_{oct} = \tfrac{1}{3}(2\sigma_1 - \sigma_2 - \sigma_3),\quad
+s_2 = \tfrac{1}{3}(2\sigma_2 - \sigma_1 - \sigma_3),\quad
+s_3 = \tfrac{1}{3}(2\sigma_3 - \sigma_1 - \sigma_2)</code></div>
+<p>Les invariants du tenseur déviatorique sont :</p>
+<div class="eq" data-tex="\begin{aligned}
+J_1 &amp;= s_{xx} + s_{yy} + s_{zz} = 0 \\
+J_2 &amp;= s_{xy}^2 + s_{xz}^2 + s_{yz}^2 - s_{xx}s_{yy} - s_{xx}s_{zz} - s_{yy}s_{zz} = -(s_1 s_2 + s_1 s_3 + s_2 s_3) \\
+J_3 &amp;= s_{xx}s_{yy}s_{zz} + 2s_{xy}s_{xz}s_{yz} - s_{xx}s_{yz}^2 - s_{yy}s_{xz}^2 - s_{zz}s_{xy}^2 = s_1 s_2 s_3
+\end{aligned}"><code>\begin{aligned}
+J_1 &amp;= s_{xx} + s_{yy} + s_{zz} = 0 \\
+J_2 &amp;= s_{xy}^2 + s_{xz}^2 + s_{yz}^2 - s_{xx}s_{yy} - s_{xx}s_{zz} - s_{yy}s_{zz} = -(s_1 s_2 + s_1 s_3 + s_2 s_3) \\
+J_3 &amp;= s_{xx}s_{yy}s_{zz} + 2s_{xy}s_{xz}s_{yz} - s_{xx}s_{yz}^2 - s_{yy}s_{xz}^2 - s_{zz}s_{xy}^2 = s_1 s_2 s_3
+\end{aligned}</code></div>
+<p>Quelques manipulations algébriques conduisent aux formes équivalentes suivantes de <span class="m" data-tex="J_2">J2</span> :</p>
+<div class="eq" data-tex="J_2 = 3\sigma_{oct}^2 + I_2 = \tfrac{3}{2}\,\tau_{oct}^2 \tag{2.17}"><code>J_2 = 3\sigma_{oct}^2 + I_2 = \tfrac{3}{2}\,\tau_{oct}^2 \tag{2.17}</code></div>
+<p><span class="m" data-tex="J_2">J2</span> est directement proportionnel au carré de la contrainte de cisaillement dans le plan <span class="m" data-tex="\pi">π</span>. C'est pourquoi il intervient dans pratiquement tous les critères de résistance, y compris le critère de Mohr-Coulomb (chapitre 4).</p>
+<h3 id="210-equations-dequilibre">2.10 Équations d'équilibre</h3>
+<p>Jusqu'ici, l'état de contrainte a été étudié en un point. Dans un massif rocheux, les contraintes varient d'un point à l'autre, mais pas de façon arbitraire : en tout point d'un corps en équilibre, leurs dérivées spatiales sont liées aux forces de volume par trois équations d'équilibre.</p>
+<h4 id="2101-element-infinitesimal-et-forces-de-volume">2.10.1 Élément infinitésimal et forces de volume</h4>
+<p>Considérons un élément infinitésimal de roche, de dimensions dx, dy et dz, isolé à l'intérieur du massif. Deux types de forces agissent sur lui :</p>
+<ul>
+<li>les <strong>forces de surface</strong>, exercées sur ses six faces par la roche environnante et décrites par le tenseur des contraintes ;</li>
+<li>les <strong>forces de volume</strong>, proportionnelles à son volume, comme la gravité. On les note ρ<strong>b</strong> dx dy dz, où ρ est la masse volumique et <strong>b</strong> la force par unité de masse. Pour la gravité, avec z vers le haut, <strong>b</strong> = (0, 0, −g).</li>
+</ul>
+<h4 id="2102-variation-des-contraintes-sur-lelement">2.10.2 Variation des contraintes sur l'élément</h4>
+<p>Les contraintes qui agissent sur deux faces opposées de l'élément ne sont pas égales. Leur variation sur la longueur de l'élément s'obtient par un développement de Taylor au premier ordre :</p>
+<div class="eq" data-tex="\sigma_{xx}(x + dx) = \sigma_{xx}(x) + \frac{\partial \sigma_{xx}}{\partial x}\,dx \tag{2.18}"><code>\sigma_{xx}(x + dx) = \sigma_{xx}(x) + \frac{\partial \sigma_{xx}}{\partial x}\,dx \tag{2.18}</code></div>
+<p>Le terme (∂<span class="m" data-tex="\sigma_{xx}">σxx</span>/∂x) dx représente la variation de <span class="m" data-tex="\sigma_{xx}">σxx</span> sur la longueur dx. Il en va de même pour toutes les composantes : chacune varie dans la direction normale à la face sur laquelle elle agit.</p>
+<h4 id="2103-bilan-des-forces-selon-x">2.10.3 Bilan des forces selon <span class="m" data-tex="x">x</span></h4>
+<p>Trois paires de faces contribuent à la force selon <span class="m" data-tex="x">x</span> : <span class="m" data-tex="\sigma_{xx}">σxx</span> agit sur les faces normales à x, <span class="m" data-tex="\tau_{yx}">τyx</span> sur les faces normales à y et <span class="m" data-tex="\tau_{zx}">τzx</span> sur les faces normales à z. La compression étant positive, une contrainte positive pousse chaque face vers l'intérieur de l'élément. Sur la face de normale −x, <span class="m" data-tex="\sigma_{xx}">σxx</span> exerce donc la force +<span class="m" data-tex="\sigma_{xx}">σxx</span> dy dz ; sur la face de normale +x, la force −(<span class="m" data-tex="\sigma_{xx}">σxx</span> + (∂<span class="m" data-tex="\sigma_{xx}">σxx</span>/∂x) dx) dy dz. Les contraintes de cisaillement suivent la même règle.</p>
+<figure><img src="fig/e1.png" alt="Forces selon x sur un élément" loading="lazy"><figcaption>Figure 2.2 — Forces selon <span class="m" data-tex="x">x</span> sur un élément infinitésimal, vu dans le plan xy. Les faces normales à z, non représentées, portent <span class="m" data-tex="\tau_{zx}">τzx</span>. La compression étant positive, une contrainte positive pousse la face vers l'intérieur de l'élément.</figcaption></figure>
+<p>Selon la deuxième loi de Newton, la résultante des forces est égale à la masse ρ dx dy dz multipliée par l'accélération ax :</p>
+<div class="eq" data-tex="\sum F_x = -\frac{\partial \sigma_{xx}}{\partial x}dx\,dy\,dz - \frac{\partial \tau_{yx}}{\partial y}dy\,dx\,dz - \frac{\partial \tau_{zx}}{\partial z}dz\,dx\,dy + \rho b_x\,dx\,dy\,dz = \rho a_x\,dx\,dy\,dz"><code>\sum F_x = -\frac{\partial \sigma_{xx}}{\partial x}dx\,dy\,dz - \frac{\partial \tau_{yx}}{\partial y}dy\,dx\,dz - \frac{\partial \tau_{zx}}{\partial z}dz\,dx\,dy + \rho b_x\,dx\,dy\,dz = \rho a_x\,dx\,dy\,dz</code></div>
+<p>Les termes <span class="m" data-tex="\sigma_{xx}">σxx</span> dy dz des deux faces opposées s'annulent : seules leurs variations subsistent. En divisant par le volume dx dy dz :</p>
+<div class="eq" data-tex="\frac{\partial \sigma_{xx}}{\partial x} + \frac{\partial \tau_{yx}}{\partial y} + \frac{\partial \tau_{zx}}{\partial z} = \rho\,(b_x - a_x) \tag{2.19}"><code>\frac{\partial \sigma_{xx}}{\partial x} + \frac{\partial \tau_{yx}}{\partial y} + \frac{\partial \tau_{zx}}{\partial z} = \rho\,(b_x - a_x) \tag{2.19}</code></div>
+<h4 id="2104-equations-dequilibre-des-milieux-continus">2.10.4 Équations d'équilibre des milieux continus</h4>
+<p>Le même raisonnement selon <span class="m" data-tex="y">y</span> et z, avec la symétrie du tenseur des contraintes <span class="m" data-tex="(\tau_{yx} = \tau_{xy}, \tau_{zx} = \tau_{xz}, \tau_{zy} = \tau_{yz})">(τyx = τxy, τzx = τxz, τzy = τyz)</span>, donne les trois équations d'équilibre :</p>
+<div class="eq" data-tex="\begin{aligned}
+\frac{\partial \sigma_{xx}}{\partial x} + \frac{\partial \tau_{xy}}{\partial y} + \frac{\partial \tau_{xz}}{\partial z} &amp;= \rho\,(b_x - a_x) \\
+\frac{\partial \tau_{xy}}{\partial x} + \frac{\partial \sigma_{yy}}{\partial y} + \frac{\partial \tau_{yz}}{\partial z} &amp;= \rho\,(b_y - a_y) \\
+\frac{\partial \tau_{xz}}{\partial x} + \frac{\partial \tau_{yz}}{\partial y} + \frac{\partial \sigma_{zz}}{\partial z} &amp;= \rho\,(b_z - a_z)
+\end{aligned} \tag{2.20}"><code>\begin{aligned}
+\frac{\partial \sigma_{xx}}{\partial x} + \frac{\partial \tau_{xy}}{\partial y} + \frac{\partial \tau_{xz}}{\partial z} &amp;= \rho\,(b_x - a_x) \\
+\frac{\partial \tau_{xy}}{\partial x} + \frac{\partial \sigma_{yy}}{\partial y} + \frac{\partial \tau_{yz}}{\partial z} &amp;= \rho\,(b_y - a_y) \\
+\frac{\partial \tau_{xz}}{\partial x} + \frac{\partial \tau_{yz}}{\partial y} + \frac{\partial \sigma_{zz}}{\partial z} &amp;= \rho\,(b_z - a_z)
+\end{aligned} \tag{2.20}</code></div>
+<p>En notation indicielle, avec sommation sur l'indice répété j :</p>
+<div class="eq" data-tex="\frac{\partial \sigma_{ij}}{\partial x_j} = \rho\,(b_i - a_i), \qquad i = 1, 2, 3 \tag{2.21}"><code>\frac{\partial \sigma_{ij}}{\partial x_j} = \rho\,(b_i - a_i), \qquad i = 1, 2, 3 \tag{2.21}</code></div>
+<p>Chaque point du milieu continu doit satisfaire ces équations. En statique, les accélérations sont nulles et les équations se réduisent à ∂<span class="m" data-tex="\sigma_{ij}">σij</span>/∂xj = ρbi.</p>
+<p><strong>Remarque sur la convention de signe.</strong> En mécanique des milieux continus et dans la plupart des logiciels de modélisation numérique, les contraintes de traction sont positives. Les équations d'équilibre s'écrivent alors ∂<span class="m" data-tex="\sigma_{ij}">σij</span>/∂xj + ρbi = ρai : seul le signe du terme de contrainte change.</p>
+<h4 id="2105-application-contrainte-verticale-due-au-poids-des-terrains">2.10.5 Application : contrainte verticale due au poids des terrains</h4>
+<p>Considérons un massif au repos, de surface horizontale en z = 0, avec l'axe <span class="m" data-tex="z">z</span> vers le haut et <strong>b</strong> = (0, 0, −g). Si les contraintes ne varient qu'avec la profondeur et que les cisaillements sur les plans horizontaux sont nuls <span class="m" data-tex="(\tau_{xz} = \tau_{yz} = 0)">(τxz = τyz = 0)</span>, la troisième équation (2.20) se réduit à dσzz/dz = −ρg. Avec <span class="m" data-tex="\sigma_{zz} = 0">σzz = 0</span> à la surface et h = −z la profondeur :</p>
+<div class="eq" data-tex="\sigma_v = \sigma_{zz} = \rho\,g\,h \tag{2.22}"><code>\sigma_v = \sigma_{zz} = \rho\,g\,h \tag{2.22}</code></div>
+<p>Pour ρ = 2700 kg/m³, le gradient vaut ρg ≈ 0,026 MPa/m, soit environ 26 MPa par kilomètre de profondeur. Ce résultat est repris au chapitre 7 (contraintes in situ).</p>
+<blockquote class="ex">
+<p><strong>Exemple 2.4</strong> — Un exemple typique d'équilibre statique est le cas 2D sans forces de volume, avec <span class="m" data-tex="\tau_{xy} = 0, \sigma_{xx}">τxy = 0, σxx</span> = f(y) et <span class="m" data-tex="\sigma_{yy}">σyy</span> = f(x). Ces distributions satisfont-elles les équations d'équilibre ? Représenter les forces exercées sur un carré de côté 0,1, pour des fonctions linéaires (<span class="m" data-tex="\sigma_{xx}">σxx</span> = Ay, <span class="m" data-tex="\sigma_{yy}">σyy</span> = Ax) et non linéaires (<span class="m" data-tex="\sigma_{xx}">σxx</span> = y², <span class="m" data-tex="\sigma_{yy}">σyy</span> = x²).</p>
+</blockquote>
+<details class="sol"><summary>Solution de l'exemple 2.4</summary>
+<p>En 2D, sans forces de volume ni accélération, les équations (2.20) se réduisent à :</p>
+<div class="eq" data-tex="\frac{\partial \sigma_{xx}}{\partial x} + \frac{\partial \tau_{xy}}{\partial y} = 0, \qquad \frac{\partial \tau_{xy}}{\partial x} + \frac{\partial \sigma_{yy}}{\partial y} = 0"><code>\frac{\partial \sigma_{xx}}{\partial x} + \frac{\partial \tau_{xy}}{\partial y} = 0, \qquad \frac{\partial \tau_{xy}}{\partial x} + \frac{\partial \sigma_{yy}}{\partial y} = 0</code></div>
+<p>Avec <span class="m" data-tex="\tau_{xy} = 0">τxy = 0</span>, il reste ∂<span class="m" data-tex="\sigma_{xx}">σxx</span>/∂x = 0 et ∂<span class="m" data-tex="\sigma_{yy}">σyy</span>/∂y = 0. Toute distribution <span class="m" data-tex="\sigma_{xx}">σxx</span> = f(y) et <span class="m" data-tex="\sigma_{yy}">σyy</span> = f(x) satisfait donc l'équilibre, qu'elle soit linéaire ou non : <span class="m" data-tex="\sigma_{xx}">σxx</span> ne varie pas selon <span class="m" data-tex="x">x</span>, et <span class="m" data-tex="\sigma_{yy}">σyy</span> ne varie pas selon <span class="m" data-tex="y">y</span>.</p>
+<p><strong>Forces sur le carré</strong> 0 ≤ x ≤ 0,1, 0 ≤ y ≤ 0,1, par unité d'épaisseur. Sur les faces x = 0 et x = 0,1, <span class="m" data-tex="\sigma_{xx}">σxx</span> suit la même distribution le long de la face. Les deux résultantes sont égales, de sens opposés et portées par la même ligne d'action : elles s'équilibrent en force et en moment. Il en va de même pour <span class="m" data-tex="\sigma_{yy}">σyy</span> sur les faces y = 0 et y = 0,1.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Cas</th>
+<th>Résultante sur chaque face normale à x</th>
+<th>Ligne d'action</th>
+<th>Résultante sur chaque face normale à y</th>
+<th>Ligne d'action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linéaire</td>
+<td>0,005 A</td>
+<td>y = 0,0667</td>
+<td>0,005 A</td>
+<td>x = 0,0667</td>
+</tr>
+<tr>
+<td>Non linéaire</td>
+<td>3,33 × 10⁻⁴</td>
+<td>y = 0,075</td>
+<td>3,33 × 10⁻⁴</td>
+<td>x = 0,075</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Contre-exemple.</strong> Avec <span class="m" data-tex="\sigma_{xx}">σxx</span> = Ax, ∂<span class="m" data-tex="\sigma_{xx}">σxx</span>/∂x = A ≠ 0 : la résultante est nulle sur la face x = 0 et vaut 0,01 A sur la face x = 0,1. Le carré n'est pas en équilibre, sauf si une force de volume ρbx = A le compense.</p>
+</details>
+
+<div class="w" id="w-eq">
+<span class="tag">Figure interactive 2.4</span>
+<h5>Équilibre d'un carré de côté 0,1 (exemple 2.4)</h5>
+<p class="note">Cas 2D sans forces de volume, <span class="m" data-tex="\tau_{xy} = 0">τxy = 0</span>. Les flèches représentent les forces exercées sur les faces : vers l'intérieur en compression, vers l'extérieur en traction. Les flèches épaisses sont les résultantes, tracées sur leur ligne d'action.</p>
+<div class="row">
+<div class="fig" style="min-height:340px"><svg id="eq-svg"></svg></div>
+<div>
+<label><span>Distribution</span><select id="eq-case"><option value="lin">Linéaire : σxx = Ay, σyy = Ax</option><option value="quad">Non linéaire : σxx = y², σyy = x²</option><option value="bad">Contre-exemple : σxx = Ax, σyy = Ay</option></select></label>
+<div class="ctl"><label id="eq-al"><span>A = <b id="eq-av"></b></span><input id="eq-a" type="range" min="-10" max="10" step="0.5" value="5"></label></div>
+<div class="out" id="eq-out" style="display:block"></div>
+</div></div>
+</div>
+
+<h3 id="211-les-deformations">2.11 Les déformations</h3>
+<p>La déformation mesure la modification de la forme d'un matériau par rapport à sa forme initiale. Dans la théorie des petites déformations, le tenseur des déformations s'obtient à partir des dérivées du champ de déplacement.</p>
+<h4 id="2111-definition">2.11.1 Définition</h4>
+<p>On distingue deux types de déformation :</p>
+<ul>
+<li>la <strong>déformation normale</strong> : variation relative de longueur le long d'un axe (raccourcissement ou allongement) ;</li>
+<li>la <strong>déformation de cisaillement</strong> : variation de l'angle, initialement droit, entre deux directions.</li>
+</ul>
+<h4 id="2112-champ-de-deplacement">2.11.2 Champ de déplacement</h4>
+<p>Lorsqu'un corps se déforme sous l'effet des forces appliquées, chacun de ses points se déplace. Le <strong>champ de déplacement u</strong><span class="m" data-tex="(x, y, z)">(x, y, z)</span> = (ux, uy, uz) associe à chaque point de position initiale <span class="m" data-tex="(x, y, z)">(x, y, z)</span> le vecteur qui le relie à sa position finale.</p>
+<figure><img src="fig/e2.png" alt="Champ de déplacement" loading="lazy"><figcaption>Figure 2.3 — Champ de déplacement u<span class="m" data-tex="(x, y)">(x, y)</span> d'une poutre console soumise à une force F à son extrémité.</figcaption></figure>
+<p>Un déplacement n'implique pas une déformation. Si tous les points se déplacent du même vecteur, ou si le corps tourne sans changer de forme, il s'agit d'un mouvement de corps rigide. Il y a déformation lorsque le déplacement varie d'un point à l'autre de façon à modifier les longueurs ou les angles. C'est donc le gradient du champ de déplacement qui décrit la déformation.</p>
+<figure><img src="fig/e3.png" alt="Corps rigide et déformation" loading="lazy"><figcaption>Figure 2.4 — Mouvement de corps rigide (à gauche) : les points O, A et B subissent le même déplacement. Déformation (à droite) : leurs déplacements diffèrent.</figcaption></figure>
+<h4 id="2113-deformations-normales">2.11.3 Déformations normales</h4>
+<p>Considérons le segment OB, de longueur dx, porté par l'axe <span class="m" data-tex="x">x</span>. Le point O se déplace de ux(0) et le point B de ux(dx), donné par un développement de Taylor :</p>
+<div class="eq" data-tex="u_x(dx) = u_x(0) + \frac{\partial u_x}{\partial x}\,dx \tag{2.23}"><code>u_x(dx) = u_x(0) + \frac{\partial u_x}{\partial x}\,dx \tag{2.23}</code></div>
+<p>Après déformation, le segment O′B′ a pour longueur dx + (∂ux/∂x) dx. Les raccourcissements étant comptés positivement (section 2.1) :</p>
+<div class="eq" data-tex="\varepsilon_{xx} = \frac{OB - O&#x27;B&#x27;}{OB} = \frac{dx - \left(dx + \frac{\partial u_x}{\partial x}dx\right)}{dx} = -\frac{\partial u_x}{\partial x} \tag{2.24}"><code>\varepsilon_{xx} = \frac{OB - O&#x27;B&#x27;}{OB} = \frac{dx - \left(dx + \frac{\partial u_x}{\partial x}dx\right)}{dx} = -\frac{\partial u_x}{\partial x} \tag{2.24}</code></div>
+<p>De même, <span class="m" data-tex="\varepsilon_{yy}">εyy</span> = −∂uy/∂y et <span class="m" data-tex="\varepsilon_{zz}">εzz</span> = −∂uz/∂z.</p>
+<figure><img src="fig/e4.png" alt="Déformation normale" loading="lazy"><figcaption>Figure 2.5 — Déformation normale du segment OB. Ici ∂ux/∂x &lt; 0 : le segment se raccourcit et <span class="m" data-tex="\varepsilon_{xx}">εxx</span> &gt; 0.</figcaption></figure>
+<h4 id="2114-distorsion-angulaire">2.11.4 Distorsion angulaire</h4>
+<p>Considérons maintenant les segments OA, de longueur dy sur l'axe <span class="m" data-tex="y">y</span>, et OB, de longueur dx sur l'axe <span class="m" data-tex="x">x</span>. Le point A se déplace horizontalement de (∂ux/∂y) dy par rapport à O : le segment OA tourne de l'angle <span class="m" data-tex="\alpha">α</span> ≈ ∂ux/∂y. De même, le point B se déplace verticalement de (∂uy/∂x) dx : le segment OB tourne de l'angle <span class="m" data-tex="\beta">β</span> ≈ ∂uy/∂x. Ces approximations (tan <span class="m" data-tex="\alpha \approx  \alpha">α ≈ α</span>, tan <span class="m" data-tex="\beta \approx  \beta">β ≈ β</span>) sont celles de la théorie des petites déformations.</p>
+<p>L'angle droit AOB diminue de <span class="m" data-tex="\alpha + \beta">α + β</span>. Avec la convention de signe adoptée, cohérente avec celle des déformations normales, la distorsion angulaire est positive lorsque l'angle droit augmente :</p>
+<div class="eq" data-tex="\gamma_{xy} = -(\alpha + \beta) = -\left(\frac{\partial u_x}{\partial y} + \frac{\partial u_y}{\partial x}\right), \qquad \varepsilon_{xy} = \frac{\gamma_{xy}}{2} \tag{2.25}"><code>\gamma_{xy} = -(\alpha + \beta) = -\left(\frac{\partial u_x}{\partial y} + \frac{\partial u_y}{\partial x}\right), \qquad \varepsilon_{xy} = \frac{\gamma_{xy}}{2} \tag{2.25}</code></div>
+<figure><img src="fig/e5.png" alt="Distorsion angulaire" loading="lazy"><figcaption>Figure 2.6 — Distorsion angulaire : les côtés OA et OB tournent de <span class="m" data-tex="\alpha">α</span> et <span class="m" data-tex="\beta">β</span> ; l'angle droit AOB diminue de <span class="m" data-tex="\alpha + \beta">α + β</span>, et <span class="m" data-tex="\gamma_{xy} = -(\alpha + \beta)">γxy = −(α + β)</span> &lt; 0.</figcaption></figure>
+<p><strong>Remarque sur la convention de signe.</strong> Avec la convention de traction positive, utilisée en mécanique des milieux continus et dans les logiciels de modélisation, les signes de (2.24) et (2.25) s'inversent : <span class="m" data-tex="\varepsilon_{xx}">εxx</span> = ∂ux/∂x et <span class="m" data-tex="\gamma_{xy}">γxy</span> = ∂ux/∂y + ∂uy/∂x.</p>
+<h4 id="2115-tenseur-des-petites-deformations">2.11.5 Tenseur des petites déformations</h4>
+<p>Les relations (2.24) et (2.25) se regroupent dans le tenseur des petites déformations :</p>
+<div class="eq" data-tex="\varepsilon_{ij} = -\frac{1}{2}\left(\frac{\partial u_i}{\partial x_j} + \frac{\partial u_j}{\partial x_i}\right) \tag{2.26}"><code>\varepsilon_{ij} = -\frac{1}{2}\left(\frac{\partial u_i}{\partial x_j} + \frac{\partial u_j}{\partial x_i}\right) \tag{2.26}</code></div>
+<div class="eq" data-tex="\boldsymbol{\varepsilon} = \begin{bmatrix} \varepsilon_{xx} &amp; \varepsilon_{xy} &amp; \varepsilon_{xz} \\ &amp; \varepsilon_{yy} &amp; \varepsilon_{yz} \\ \text{sym.} &amp; &amp; \varepsilon_{zz} \end{bmatrix} = -\begin{bmatrix} \dfrac{\partial u_x}{\partial x} &amp; \dfrac{1}{2}\left(\dfrac{\partial u_x}{\partial y} + \dfrac{\partial u_y}{\partial x}\right) &amp; \dfrac{1}{2}\left(\dfrac{\partial u_x}{\partial z} + \dfrac{\partial u_z}{\partial x}\right) \\ &amp; \dfrac{\partial u_y}{\partial y} &amp; \dfrac{1}{2}\left(\dfrac{\partial u_y}{\partial z} + \dfrac{\partial u_z}{\partial y}\right) \\ \text{sym.} &amp; &amp; \dfrac{\partial u_z}{\partial z} \end{bmatrix}"><code>\boldsymbol{\varepsilon} = \begin{bmatrix} \varepsilon_{xx} &amp; \varepsilon_{xy} &amp; \varepsilon_{xz} \\ &amp; \varepsilon_{yy} &amp; \varepsilon_{yz} \\ \text{sym.} &amp; &amp; \varepsilon_{zz} \end{bmatrix} = -\begin{bmatrix} \dfrac{\partial u_x}{\partial x} &amp; \dfrac{1}{2}\left(\dfrac{\partial u_x}{\partial y} + \dfrac{\partial u_y}{\partial x}\right) &amp; \dfrac{1}{2}\left(\dfrac{\partial u_x}{\partial z} + \dfrac{\partial u_z}{\partial x}\right) \\ &amp; \dfrac{\partial u_y}{\partial y} &amp; \dfrac{1}{2}\left(\dfrac{\partial u_y}{\partial z} + \dfrac{\partial u_z}{\partial y}\right) \\ \text{sym.} &amp; &amp; \dfrac{\partial u_z}{\partial z} \end{bmatrix}</code></div>
+<p>Les termes hors diagonale sont les demi-distorsions <span class="m" data-tex="\varepsilon_{xy} = \gamma_{xy}/2">εxy = γxy/2</span> : c'est sous cette forme que les déformations se transforment comme un tenseur. Les distorsions <span class="m" data-tex="\gamma">γ</span> apparaissent dans le vecteur de Voigt du chapitre 3.</p>
+<p><strong>Rotation de corps rigide.</strong> Le gradient du déplacement se décompose en une partie symétrique et une partie antisymétrique :</p>
+<div class="eq" data-tex="\frac{\partial u_i}{\partial x_j} = -\varepsilon_{ij} + \omega_{ij}, \qquad \omega_{ij} = \frac{1}{2}\left(\frac{\partial u_i}{\partial x_j} - \frac{\partial u_j}{\partial x_i}\right) \tag{2.27}"><code>\frac{\partial u_i}{\partial x_j} = -\varepsilon_{ij} + \omega_{ij}, \qquad \omega_{ij} = \frac{1}{2}\left(\frac{\partial u_i}{\partial x_j} - \frac{\partial u_j}{\partial x_i}\right) \tag{2.27}</code></div>
+<p>Le tenseur antisymétrique ω (ωji = −ωij) décrit une rotation de corps rigide infinitésimale. Par exemple, une rotation d'angle φ autour de z donne ux = −φy et uy = φx, d'où <span class="m" data-tex="\varepsilon_{ij} = 0">εij = 0</span> et ωyx = φ. Seule la partie symétrique <span class="m" data-tex="\varepsilon">ε</span> modifie les longueurs et les angles ; c'est elle qui intervient dans la loi de comportement.</p>
+
+<div class="w" id="w-def">
+<span class="tag">Figure interactive 2.5</span>
+<h5>Gradient du déplacement : déformation et rotation de corps rigide</h5>
+<p class="note">Le carré unité de sommets O, B et A subit le déplacement u = (∇u)·x, à gradient constant. Les composantes du gradient sont fixées par les curseurs. La partie symétrique donne les déformations (2.26), la partie antisymétrique la rotation (2.27). Choisissez ce qui est affiché : le déplacement total, la déformation seule ou la rotation seule. Les déplacements sont exagérés pour être visibles.</p>
+<div class="row">
+<div class="fig" style="min-height:340px"><svg id="def-svg"></svg></div>
+<div>
+<div class="ctl">
+<label><span>∂ux/∂x = <b id="d-xx-v"></b></span><input id="d-xx" type="range" min="-0.3" max="0.3" step="0.01" value="-0.1"></label>
+<label><span>∂ux/∂y = <b id="d-xy-v"></b></span><input id="d-xy" type="range" min="-0.3" max="0.3" step="0.01" value="0.15"></label>
+<label><span>∂uy/∂x = <b id="d-yx-v"></b></span><input id="d-yx" type="range" min="-0.3" max="0.3" step="0.01" value="0.05"></label>
+<label><span>∂uy/∂y = <b id="d-yy-v"></b></span><input id="d-yy" type="range" min="-0.3" max="0.3" step="0.01" value="0.05"></label>
+</div>
+<div class="ctl" style="grid-template-columns:minmax(0,1fr)"><label><span>Affichage</span><select id="d-show"><option value="tot">Déplacement total</option><option value="eps">Déformation seule (partie symétrique)</option><option value="rot">Rotation seule (partie antisymétrique)</option></select></label></div>
+<div class="ctl" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button type="button" data-p="uni">Compression uniaxiale</button><button type="button" data-p="pure">Cisaillement pur</button><button type="button" data-p="simple">Cisaillement simple</button><button type="button" data-p="rot">Rotation rigide</button></div>
+</div></div>
+<div class="out" id="def-out"></div>
+</div>
+
+<h4 id="2116-changement-de-repere-et-invariants">2.11.6 Changement de repère et invariants</h4>
+<p>Comme pour les contraintes, les changements de repère s'écrivent <span class="m" data-tex="\boldsymbol{\varepsilon}&#x27; = \mathbf{L}\boldsymbol{\varepsilon}\mathbf{L}^{\mathrm{T}}"><strong>ε′</strong> = <strong>LεL</strong>ᵀ</span>. Les déformations principales <span class="m" data-tex="\varepsilon_{1} \geq  \varepsilon_{2} \geq  \varepsilon_{3}">ε1 ≥ ε2 ≥ ε3</span> sont les racines de <span class="m" data-tex="\det(\boldsymbol{\varepsilon} - \varepsilon\mathbf{I}) = 0">det(<strong>ε</strong> − ε<strong>I</strong>) = 0</span>, soit :</p>
+<div class="eq" data-tex="\varepsilon^3 - I_1^{\varepsilon}\varepsilon^2 - I_2^{\varepsilon}\varepsilon - I_3^{\varepsilon} = 0"><code>\varepsilon^3 - I_1^{\varepsilon}\varepsilon^2 - I_2^{\varepsilon}\varepsilon - I_3^{\varepsilon} = 0</code></div>
+<p>où les invariants des déformations valent :</p>
+<div class="eq" data-tex="\begin{aligned}
+I_1^{\varepsilon} &amp;= \varepsilon_{xx} + \varepsilon_{yy} + \varepsilon_{zz} \\
+I_2^{\varepsilon} &amp;= \varepsilon_{xy}^2 + \varepsilon_{xz}^2 + \varepsilon_{yz}^2 - \varepsilon_{xx}\varepsilon_{yy} - \varepsilon_{xx}\varepsilon_{zz} - \varepsilon_{yy}\varepsilon_{zz} \\
+I_3^{\varepsilon} &amp;= \varepsilon_{xx}\varepsilon_{yy}\varepsilon_{zz} + 2\varepsilon_{xy}\varepsilon_{xz}\varepsilon_{yz} - \varepsilon_{xx}\varepsilon_{yz}^2 - \varepsilon_{yy}\varepsilon_{xz}^2 - \varepsilon_{zz}\varepsilon_{xy}^2
+\end{aligned}"><code>\begin{aligned}
+I_1^{\varepsilon} &amp;= \varepsilon_{xx} + \varepsilon_{yy} + \varepsilon_{zz} \\
+I_2^{\varepsilon} &amp;= \varepsilon_{xy}^2 + \varepsilon_{xz}^2 + \varepsilon_{yz}^2 - \varepsilon_{xx}\varepsilon_{yy} - \varepsilon_{xx}\varepsilon_{zz} - \varepsilon_{yy}\varepsilon_{zz} \\
+I_3^{\varepsilon} &amp;= \varepsilon_{xx}\varepsilon_{yy}\varepsilon_{zz} + 2\varepsilon_{xy}\varepsilon_{xz}\varepsilon_{yz} - \varepsilon_{xx}\varepsilon_{yz}^2 - \varepsilon_{yy}\varepsilon_{xz}^2 - \varepsilon_{zz}\varepsilon_{xy}^2
+\end{aligned}</code></div>
+<h4 id="2117-deformation-volumique">2.11.7 Déformation volumique</h4>
+<p>Un cube d'arête <span class="m" data-tex="L">L</span>, soumis aux contraintes principales <span class="m" data-tex="\sigma_{1}, \sigma_{2}, \sigma_{3}">σ1, σ2, σ3</span>, se raccourcit de <span class="m" data-tex="\varepsilon_{1}">ε1</span>·L, <span class="m" data-tex="\varepsilon_{2}">ε2</span>·L et <span class="m" data-tex="\varepsilon_{3}">ε3</span>·L selon les trois directions principales. La déformation volumique, positive en contraction comme les autres déformations, vaut :</p>
+<div class="eq" data-tex="\begin{aligned}
+\varepsilon_v = -\frac{\Delta V}{V} &amp;= \frac{L^3 - (L - \varepsilon_1 L)(L - \varepsilon_2 L)(L - \varepsilon_3 L)}{L^3} = 1 - (1 - \varepsilon_1)(1 - \varepsilon_2)(1 - \varepsilon_3) \\
+&amp;= \underbrace{(\varepsilon_1 + \varepsilon_2 + \varepsilon_3)}_{a} - \underbrace{(\varepsilon_1\varepsilon_2 + \varepsilon_1\varepsilon_3 + \varepsilon_2\varepsilon_3)}_{b} + \underbrace{\varepsilon_1\varepsilon_2\varepsilon_3}_{c}
+\end{aligned}"><code>\begin{aligned}
+\varepsilon_v = -\frac{\Delta V}{V} &amp;= \frac{L^3 - (L - \varepsilon_1 L)(L - \varepsilon_2 L)(L - \varepsilon_3 L)}{L^3} = 1 - (1 - \varepsilon_1)(1 - \varepsilon_2)(1 - \varepsilon_3) \\
+&amp;= \underbrace{(\varepsilon_1 + \varepsilon_2 + \varepsilon_3)}_{a} - \underbrace{(\varepsilon_1\varepsilon_2 + \varepsilon_1\varepsilon_3 + \varepsilon_2\varepsilon_3)}_{b} + \underbrace{\varepsilon_1\varepsilon_2\varepsilon_3}_{c}
+\end{aligned}</code></div>
+<p>En petites déformations, a ≫ b ≫ c. Avec (2.24), on retient :</p>
+<div class="eq" data-tex="\varepsilon_v \approx \varepsilon_1 + \varepsilon_2 + \varepsilon_3 = I_1^{\varepsilon} = -\left(\frac{\partial u_x}{\partial x} + \frac{\partial u_y}{\partial y} + \frac{\partial u_z}{\partial z}\right) \tag{2.28}"><code>\varepsilon_v \approx \varepsilon_1 + \varepsilon_2 + \varepsilon_3 = I_1^{\varepsilon} = -\left(\frac{\partial u_x}{\partial x} + \frac{\partial u_y}{\partial y} + \frac{\partial u_z}{\partial z}\right) \tag{2.28}</code></div>
+<p>Ce résultat est essentiel pour l'interprétation des essais uniaxiaux et triaxiaux (chapitre 4).</p>
+<figure><img src="fig/f13.png" alt="Déformation volumique" loading="lazy"><figcaption>Figure 2.7 — Déformation volumique d'un cube soumis aux contraintes principales <span class="m" data-tex="\sigma_{1}, \sigma_{2}, \sigma_{3}">σ1, σ2, σ3</span>.</figcaption></figure>
+<h2 id="chapitre-3-elasticite-lineaire-la-loi-de-hooke-generalisee">Chapitre 3 — Élasticité linéaire : la loi de Hooke généralisée</h2>
+<p>Un matériau élastique linéaire relie le tenseur des contraintes au tenseur des déformations par un tenseur de rigidité d'ordre quatre. Ses 81 composantes se réduisent à 21 par les symétries des tenseurs et la conservation de l'énergie, puis à 9, 5 ou 2 constantes selon les symétries du matériau. Ce chapitre suit la section 5.2 de Jaeger, Cook et Zimmerman (2007), « Stress-strain relations for anisotropic materials ». Les conventions et notations sont celles de la section 2.1.</p>
+<h3 id="31-la-loi-de-hooke-generalisee">3.1 La loi de Hooke généralisée</h3>
+<p>Les tenseurs des contraintes <span class="m" data-tex="\boldsymbol{\sigma}"><strong>σ</strong></span> et des déformations <span class="m" data-tex="\boldsymbol{\varepsilon}"><strong>ε</strong></span> sont deux tenseurs d'ordre deux. Une relation linéaire entre chacune de leurs composantes fait donc intervenir un tenseur d'ordre quatre, le tenseur de rigidité <span class="m" data-tex="\mathbf{C}"><strong>C</strong></span> :</p>
+<div class="eq" data-tex="\boldsymbol{\sigma} = \mathbf{C}\,\boldsymbol{\varepsilon}
+\qquad\Longleftrightarrow\qquad
+\sigma_{ij} = C_{ijkl}\,\varepsilon_{kl}, \quad i,j,k,l \in \{1,2,3\} \tag{3.1}"><code>\boldsymbol{\sigma} = \mathbf{C}\,\boldsymbol{\varepsilon}
+\qquad\Longleftrightarrow\qquad
+\sigma_{ij} = C_{ijkl}\,\varepsilon_{kl}, \quad i,j,k,l \in \{1,2,3\} \tag{3.1}</code></div>
+<p>Avec quatre indices variant de 1 à 3, <span class="m" data-tex="\mathbf{C}"><strong>C</strong></span> possède 3 × 3 × 3 × 3 = 81 composantes.</p>
+<h3 id="32-symetrie-des-tenseurs-et-notation-de-voigt">3.2 Symétrie des tenseurs et notation de Voigt</h3>
+<p>Les deux tenseurs sont symétriques : <span class="m" data-tex="\sigma_{ij} = \sigma_{ji}">σij = σji</span> et <span class="m" data-tex="\varepsilon_{kl} = \varepsilon_{lk}">εkl = εlk</span>. Il en découle :</p>
+<div class="eq" data-tex="C_{ijkl} = C_{jikl}, \qquad C_{ijkl} = C_{ijlk}"><code>C_{ijkl} = C_{jikl}, \qquad C_{ijkl} = C_{ijlk}</code></div>
+<p>La <strong>notation de Voigt</strong> représente alors chaque tenseur par un vecteur à six composantes, et <span class="m" data-tex="\mathbf{C}"><strong>C</strong></span> par une matrice 6 × 6 à 36 composantes, la <strong>matrice de rigidité</strong>, ou matrice constitutive :</p>
+<div class="eq" data-tex="\begin{bmatrix} \sigma_{xx} \\ \sigma_{yy} \\ \sigma_{zz} \\ \tau_{yz} \\ \tau_{xz} \\ \tau_{xy} \end{bmatrix}
+=
+\begin{bmatrix}
+C_{11} &amp; C_{12} &amp; C_{13} &amp; C_{14} &amp; C_{15} &amp; C_{16} \\
+C_{21} &amp; C_{22} &amp; C_{23} &amp; C_{24} &amp; C_{25} &amp; C_{26} \\
+C_{31} &amp; C_{32} &amp; C_{33} &amp; C_{34} &amp; C_{35} &amp; C_{36} \\
+C_{41} &amp; C_{42} &amp; C_{43} &amp; C_{44} &amp; C_{45} &amp; C_{46} \\
+C_{51} &amp; C_{52} &amp; C_{53} &amp; C_{54} &amp; C_{55} &amp; C_{56} \\
+C_{61} &amp; C_{62} &amp; C_{63} &amp; C_{64} &amp; C_{65} &amp; C_{66}
+\end{bmatrix}
+\begin{bmatrix} \varepsilon_{xx} \\ \varepsilon_{yy} \\ \varepsilon_{zz} \\ 2\varepsilon_{yz} \\ 2\varepsilon_{xz} \\ 2\varepsilon_{xy} \end{bmatrix} \tag{3.2}"><code>\begin{bmatrix} \sigma_{xx} \\ \sigma_{yy} \\ \sigma_{zz} \\ \tau_{yz} \\ \tau_{xz} \\ \tau_{xy} \end{bmatrix}
+=
+\begin{bmatrix}
+C_{11} &amp; C_{12} &amp; C_{13} &amp; C_{14} &amp; C_{15} &amp; C_{16} \\
+C_{21} &amp; C_{22} &amp; C_{23} &amp; C_{24} &amp; C_{25} &amp; C_{26} \\
+C_{31} &amp; C_{32} &amp; C_{33} &amp; C_{34} &amp; C_{35} &amp; C_{36} \\
+C_{41} &amp; C_{42} &amp; C_{43} &amp; C_{44} &amp; C_{45} &amp; C_{46} \\
+C_{51} &amp; C_{52} &amp; C_{53} &amp; C_{54} &amp; C_{55} &amp; C_{56} \\
+C_{61} &amp; C_{62} &amp; C_{63} &amp; C_{64} &amp; C_{65} &amp; C_{66}
+\end{bmatrix}
+\begin{bmatrix} \varepsilon_{xx} \\ \varepsilon_{yy} \\ \varepsilon_{zz} \\ 2\varepsilon_{yz} \\ 2\varepsilon_{xz} \\ 2\varepsilon_{xy} \end{bmatrix} \tag{3.2}</code></div>
+<h3 id="33-changement-de-repere-en-notation-de-voigt">3.3 Changement de repère en notation de Voigt</h3>
+<p>Les composantes de la matrice <span class="m" data-tex="\mathbf{C}"><strong>C</strong></span> dépendent du repère : un même matériau anisotrope possède une matrice différente dans chaque repère. Le passage d'un repère à l'autre peut se faire sur les tenseurs avec la loi (2.5), <span class="m" data-tex="\boldsymbol{\sigma}&#x27; = \mathbf{L}\boldsymbol{\sigma}\mathbf{L}^{\mathrm{T}}">σ′ = LσLᵀ</span>, mais il est souvent plus commode de travailler directement sur les vecteurs de Voigt. Dans cette section, <span class="m" data-tex="\boldsymbol{\sigma}"><strong>σ</strong></span> et <span class="m" data-tex="\boldsymbol{\varepsilon}"><strong>ε</strong></span> désignent les vecteurs à six composantes de (3.2), et <span class="m" data-tex="\mathbf{L}"><strong>L</strong></span> est la matrice de rotation du chapitre 2, dont les lignes contiennent les cosinus directeurs des nouveaux axes <span class="m" data-tex="x&#x27;, y&#x27;, z&#x27;">x′, y′, z′</span> dans le repère <span class="m" data-tex="x, y, z">x, y, z</span>. En géomécanique, <span class="m" data-tex="\mathbf{L}"><strong>L</strong></span> est construite à partir de l'azimut <span class="m" data-tex="\lambda">λ</span> et de l'inclinaison <span class="m" data-tex="\theta">θ</span> selon (2.13), avec la même convention qu'à la section 2.8 : x = Est, y = Nord, z vers le haut.</p>
+<p>Le changement de repère devient alors un simple produit matrice–vecteur :</p>
+<div class="eq" data-tex="\boldsymbol{\sigma}&#x27; = \mathbf{T}\,\boldsymbol{\sigma} \tag{3.3}"><code>\boldsymbol{\sigma}&#x27; = \mathbf{T}\,\boldsymbol{\sigma} \tag{3.3}</code></div>
+<div class="eq" data-tex="\boldsymbol{\varepsilon}&#x27; = \mathbf{T}^{*}\,\boldsymbol{\varepsilon} \tag{3.4}"><code>\boldsymbol{\varepsilon}&#x27; = \mathbf{T}^{*}\,\boldsymbol{\varepsilon} \tag{3.4}</code></div>
+<p>où <span class="m" data-tex="\mathbf{T}"><strong>T</strong></span> et <span class="m" data-tex="\mathbf{T}^{*}"><strong>T</strong>*</span> sont les <strong>matrices de transformation</strong> (6 × 6) des contraintes et des déformations. Chaque composante de (2.5) s'écrit <span class="m" data-tex="\sigma&#x27;_{ij} = l_{ik}\,l_{jl}\,\sigma_{kl}">σ′ij = lik ljl σkl</span>. En regroupant les termes selon l'ordre de Voigt (xx, yy, zz, yz, xz, xy), on obtient la forme par blocs :</p>
+<div class="eq" data-tex="\mathbf{T} = \begin{bmatrix} \mathbf{M}_1 &amp; 2\mathbf{M}_2 \\ \mathbf{M}_3 &amp; \mathbf{M}_4 \end{bmatrix},
+\qquad
+\mathbf{T}^{*} = \begin{bmatrix} \mathbf{M}_1 &amp; \mathbf{M}_2 \\ 2\mathbf{M}_3 &amp; \mathbf{M}_4 \end{bmatrix} \tag{3.5}"><code>\mathbf{T} = \begin{bmatrix} \mathbf{M}_1 &amp; 2\mathbf{M}_2 \\ \mathbf{M}_3 &amp; \mathbf{M}_4 \end{bmatrix},
+\qquad
+\mathbf{T}^{*} = \begin{bmatrix} \mathbf{M}_1 &amp; \mathbf{M}_2 \\ 2\mathbf{M}_3 &amp; \mathbf{M}_4 \end{bmatrix} \tag{3.5}</code></div>
+<p>avec les quatre blocs 3 × 3 :</p>
+<div class="eq" data-tex="\begin{aligned}
+\mathbf{M}_1 &amp;= \begin{bmatrix} l_{11}^2 &amp; l_{12}^2 &amp; l_{13}^2 \\ l_{21}^2 &amp; l_{22}^2 &amp; l_{23}^2 \\ l_{31}^2 &amp; l_{32}^2 &amp; l_{33}^2 \end{bmatrix},
+&amp;
+\mathbf{M}_2 &amp;= \begin{bmatrix} l_{12}l_{13} &amp; l_{11}l_{13} &amp; l_{11}l_{12} \\ l_{22}l_{23} &amp; l_{21}l_{23} &amp; l_{21}l_{22} \\ l_{32}l_{33} &amp; l_{31}l_{33} &amp; l_{31}l_{32} \end{bmatrix},
+\\[6pt]
+\mathbf{M}_3 &amp;= \begin{bmatrix} l_{21}l_{31} &amp; l_{22}l_{32} &amp; l_{23}l_{33} \\ l_{11}l_{31} &amp; l_{12}l_{32} &amp; l_{13}l_{33} \\ l_{11}l_{21} &amp; l_{12}l_{22} &amp; l_{13}l_{23} \end{bmatrix},
+&amp;
+\mathbf{M}_4 &amp;= \begin{bmatrix} l_{22}l_{33}+l_{23}l_{32} &amp; l_{21}l_{33}+l_{23}l_{31} &amp; l_{21}l_{32}+l_{22}l_{31} \\ l_{12}l_{33}+l_{13}l_{32} &amp; l_{11}l_{33}+l_{13}l_{31} &amp; l_{11}l_{32}+l_{12}l_{31} \\ l_{12}l_{23}+l_{13}l_{22} &amp; l_{11}l_{23}+l_{13}l_{21} &amp; l_{11}l_{22}+l_{12}l_{21} \end{bmatrix}
+\end{aligned}"><code>\begin{aligned}
+\mathbf{M}_1 &amp;= \begin{bmatrix} l_{11}^2 &amp; l_{12}^2 &amp; l_{13}^2 \\ l_{21}^2 &amp; l_{22}^2 &amp; l_{23}^2 \\ l_{31}^2 &amp; l_{32}^2 &amp; l_{33}^2 \end{bmatrix},
+&amp;
+\mathbf{M}_2 &amp;= \begin{bmatrix} l_{12}l_{13} &amp; l_{11}l_{13} &amp; l_{11}l_{12} \\ l_{22}l_{23} &amp; l_{21}l_{23} &amp; l_{21}l_{22} \\ l_{32}l_{33} &amp; l_{31}l_{33} &amp; l_{31}l_{32} \end{bmatrix},
+\\[6pt]
+\mathbf{M}_3 &amp;= \begin{bmatrix} l_{21}l_{31} &amp; l_{22}l_{32} &amp; l_{23}l_{33} \\ l_{11}l_{31} &amp; l_{12}l_{32} &amp; l_{13}l_{33} \\ l_{11}l_{21} &amp; l_{12}l_{22} &amp; l_{13}l_{23} \end{bmatrix},
+&amp;
+\mathbf{M}_4 &amp;= \begin{bmatrix} l_{22}l_{33}+l_{23}l_{32} &amp; l_{21}l_{33}+l_{23}l_{31} &amp; l_{21}l_{32}+l_{22}l_{31} \\ l_{12}l_{33}+l_{13}l_{32} &amp; l_{11}l_{33}+l_{13}l_{31} &amp; l_{11}l_{32}+l_{12}l_{31} \\ l_{12}l_{23}+l_{13}l_{22} &amp; l_{11}l_{23}+l_{13}l_{21} &amp; l_{11}l_{22}+l_{12}l_{21} \end{bmatrix}
+\end{aligned}</code></div>
+<p>Le facteur 2 vient de la symétrie : dans la somme <span class="m" data-tex="\sigma&#x27;_{ij} = l_{ik}\,l_{jl}\,\sigma_{kl}">σ′ij = lik ljl σkl</span>, chaque cisaillement apparaît deux fois (<span class="m" data-tex="\tau_{yz}">τyz</span> et <span class="m" data-tex="\tau_{zy}">τzy</span>, par exemple), alors qu'il n'apparaît qu'une fois dans le vecteur de Voigt. Les deux matrices ne diffèrent que par la position de ce facteur, parce que le vecteur des déformations contient les distorsions <span class="m" data-tex="\gamma = 2\varepsilon">γ = 2ε</span> et non les composantes tensorielles <span class="m" data-tex="\varepsilon">ε</span>. Avec <span class="m" data-tex="\mathbf{R} = \mathrm{diag}(1, 1, 1, 2, 2, 2)"><strong>R</strong> = diag(1, 1, 1, 2, 2, 2)</span>, la matrice qui double les trois dernières composantes :</p>
+<div class="eq" data-tex="\mathbf{T}^{*} = \mathbf{R}\,\mathbf{T}\,\mathbf{R}^{-1} = \left(\mathbf{T}^{-1}\right)^{\mathrm{T}} \tag{3.6}"><code>\mathbf{T}^{*} = \mathbf{R}\,\mathbf{T}\,\mathbf{R}^{-1} = \left(\mathbf{T}^{-1}\right)^{\mathrm{T}} \tag{3.6}</code></div>
+<p>La seconde égalité traduit l'invariance du travail de déformation : le produit <span class="m" data-tex="\boldsymbol{\sigma}^{\mathrm{T}}\boldsymbol{\varepsilon} = \boldsymbol{\sigma}&#x27;^{\mathrm{T}}\boldsymbol{\varepsilon}&#x27;">σᵀε = σ′ᵀε′</span> ne dépend pas du repère, d'où <span class="m" data-tex="\mathbf{T}^{\mathrm{T}}\mathbf{T}^{*} = \mathbf{I}">Tᵀ T* = <strong>I</strong></span>. Elle dispense d'inverser <span class="m" data-tex="\mathbf{T}"><strong>T</strong></span> numériquement, car la transformation inverse, du repère <span class="m" data-tex="x&#x27;y&#x27;z&#x27;">x′y′z′</span> vers le repère xyz, est simplement <span class="m" data-tex="\mathbf{T}^{-1} = \mathbf{T}^{*\mathrm{T}}">T⁻¹ = T*ᵀ</span>.</p>
+<p><strong>Rigidité et souplesse dans le nouveau repère.</strong> En portant <span class="m" data-tex="\boldsymbol{\sigma} = \mathbf{C}\boldsymbol{\varepsilon}">σ = Cε</span> dans (3.3), puis <span class="m" data-tex="\boldsymbol{\varepsilon} = \mathbf{T}^{*-1}\boldsymbol{\varepsilon}&#x27; = \mathbf{T}^{\mathrm{T}}\boldsymbol{\varepsilon}&#x27;">ε = T*⁻¹ε′ = Tᵀε′</span> d'après (3.4) et (3.6), on obtient <span class="m" data-tex="\boldsymbol{\sigma}&#x27; = \mathbf{T}\mathbf{C}\mathbf{T}^{\mathrm{T}}\boldsymbol{\varepsilon}&#x27;">σ′ = T C Tᵀ ε′</span>. Le même raisonnement s'applique à la souplesse :</p>
+<div class="eq" data-tex="\mathbf{C}&#x27; = \mathbf{T}\,\mathbf{C}\,\mathbf{T}^{\mathrm{T}}, \qquad \mathbf{S}&#x27; = \mathbf{T}^{*}\,\mathbf{S}\,\mathbf{T}^{*\mathrm{T}} \tag{3.7}"><code>\mathbf{C}&#x27; = \mathbf{T}\,\mathbf{C}\,\mathbf{T}^{\mathrm{T}}, \qquad \mathbf{S}&#x27; = \mathbf{T}^{*}\,\mathbf{S}\,\mathbf{T}^{*\mathrm{T}} \tag{3.7}</code></div>
+<p>Ces relations conservent la symétrie des matrices. Elles permettent par exemple de calculer le module d'Young d'une roche litée dans une direction quelconque : on écrit <span class="m" data-tex="\mathbf{S}"><strong>S</strong></span> dans le repère lié à la stratification, puis on la tourne vers le repère de l'essai.</p>
+<p><strong>Cas plan.</strong> Deux cas particuliers de (2.13) se réduisent à une seule rotation autour d'un axe du repère. Les matrices deviennent alors 3 × 3 :</p>
+<ul>
+<li><strong><span class="m" data-tex="\theta = 0">θ = 0</span></strong> : rotation d'azimut <span class="m" data-tex="\lambda">λ</span> autour de la verticale z. Le plan concerné est le plan horizontal <span class="m" data-tex="(x, y)">(x, y)</span>, et les vecteurs sont <span class="m" data-tex="(\sigma_{xx}, \sigma_{yy}, \tau_{xy})">(σxx, σyy, τxy)</span> et <span class="m" data-tex="(\varepsilon_{xx}, \varepsilon_{yy}, \gamma_{xy})">(εxx, εyy, γxy)</span>.</li>
+<li><strong><span class="m" data-tex="\lambda = 0">λ = 0</span></strong> : inclinaison <span class="m" data-tex="\theta">θ</span> autour de l'axe <span class="m" data-tex="x">x</span> (Est). Le plan concerné est le plan vertical <span class="m" data-tex="(y, z)">(y, z)</span>, orienté nord–sud, et les vecteurs sont <span class="m" data-tex="(\sigma_{yy}, \sigma_{zz}, \tau_{yz})">(σyy, σzz, τyz)</span> et <span class="m" data-tex="(\varepsilon_{yy}, \varepsilon_{zz}, \gamma_{yz})">(εyy, εzz, γyz)</span>. C'est le cas d'un plan de pendage <span class="m" data-tex="\theta">θ</span> dont la direction de pendage est le nord.</li>
+</ul>
+<p>Dans les deux cas, la rotation dans le plan s'écrit avec la même matrice 2 × 2, <span class="m" data-tex="\left[\begin{smallmatrix} c &amp; -s \\ s &amp; c \end{smallmatrix}\right]">[c −s ; s c]</span>, où <span class="m" data-tex="c = \cos\psi">c = cos ψ</span> et <span class="m" data-tex="s = \sin\psi">s = sin ψ</span>, avec <span class="m" data-tex="\psi = \lambda">ψ = λ</span> dans le premier cas et <span class="m" data-tex="\psi = \theta">ψ = θ</span> dans le second. En extrayant de (3.5) les lignes et colonnes correspondantes :</p>
+<div class="eq" data-tex="\mathbf{T} = \begin{bmatrix} c^2 &amp; s^2 &amp; -2sc \\ s^2 &amp; c^2 &amp; 2sc \\ sc &amp; -sc &amp; c^2 - s^2 \end{bmatrix},
+\qquad
+\mathbf{T}^{*} = \begin{bmatrix} c^2 &amp; s^2 &amp; -sc \\ s^2 &amp; c^2 &amp; sc \\ 2sc &amp; -2sc &amp; c^2 - s^2 \end{bmatrix} \tag{3.8}"><code>\mathbf{T} = \begin{bmatrix} c^2 &amp; s^2 &amp; -2sc \\ s^2 &amp; c^2 &amp; 2sc \\ sc &amp; -sc &amp; c^2 - s^2 \end{bmatrix},
+\qquad
+\mathbf{T}^{*} = \begin{bmatrix} c^2 &amp; s^2 &amp; -sc \\ s^2 &amp; c^2 &amp; sc \\ 2sc &amp; -2sc &amp; c^2 - s^2 \end{bmatrix} \tag{3.8}</code></div>
+<p>La rotation de la section 2.4, où l'angle est compté dans le sens antihoraire, est de sens opposé : il suffit d'y changer s en −s. La première ligne de <span class="m" data-tex="\mathbf{T}"><strong>T</strong></span> redonne alors (2.6).</p>
+<h3 id="34-conservation-de-lenergie-elastique">3.4 Conservation de l'énergie élastique</h3>
+<p>Dans un matériau élastique, l'énergie stockée pendant le chargement est entièrement récupérée au déchargement. En chargement uniaxial, la densité d'énergie de déformation Ū est l'aire sous la courbe contrainte–déformation :</p>
+<div class="eq" data-tex="\bar{U} = \tfrac{1}{2}\sigma\varepsilon = \tfrac{1}{2}(C\varepsilon)\varepsilon = \tfrac{1}{2}C\varepsilon^2,
+\qquad
+\frac{\partial \bar{U}}{\partial \varepsilon} = C\varepsilon = \sigma"><code>\bar{U} = \tfrac{1}{2}\sigma\varepsilon = \tfrac{1}{2}(C\varepsilon)\varepsilon = \tfrac{1}{2}C\varepsilon^2,
+\qquad
+\frac{\partial \bar{U}}{\partial \varepsilon} = C\varepsilon = \sigma</code></div>
+<p>En 3D, on a de même <span class="m" data-tex="\sigma_{ij}">σij</span> = ∂Ū/∂<span class="m" data-tex="\varepsilon_{ij}">εij</span>. L'ordre de dérivation étant indifférent, la matrice de rigidité est symétrique :</p>
+<div class="eq" data-tex="C_{ijkl} = \frac{\partial \sigma_{ij}}{\partial \varepsilon_{kl}} = \frac{\partial}{\partial \varepsilon_{kl}}\left(\frac{\partial \bar{U}}{\partial \varepsilon_{ij}}\right) = \frac{\partial^2 \bar{U}}{\partial \varepsilon_{kl}\,\partial \varepsilon_{ij}} = \frac{\partial^2 \bar{U}}{\partial \varepsilon_{ij}\,\partial \varepsilon_{kl}} = C_{klij} \tag{3.9}"><code>C_{ijkl} = \frac{\partial \sigma_{ij}}{\partial \varepsilon_{kl}} = \frac{\partial}{\partial \varepsilon_{kl}}\left(\frac{\partial \bar{U}}{\partial \varepsilon_{ij}}\right) = \frac{\partial^2 \bar{U}}{\partial \varepsilon_{kl}\,\partial \varepsilon_{ij}} = \frac{\partial^2 \bar{U}}{\partial \varepsilon_{ij}\,\partial \varepsilon_{kl}} = C_{klij} \tag{3.9}</code></div>
+<p>La matrice <span class="m" data-tex="\mathbf{C}"><strong>C</strong></span> passe ainsi de 36 à <strong>21 composantes indépendantes</strong>. La réduction suivante repose sur les plans de symétrie du matériau. On examine trois cas, par complexité décroissante : le matériau orthotrope, le matériau transversalement isotrope et le matériau isotrope.</p>
+<h3 id="35-plans-de-symetrie-elastique">3.5 Plans de symétrie élastique</h3>
+<p>Si un solide élastique possède en chaque point un plan de symétrie élastique, deux directions symétriques par rapport à ce plan ont les mêmes propriétés élastiques. Les relations constitutives sont alors identiques dans la base originale et dans la base réfléchie par rapport à ce plan : <span class="m" data-tex="C_{ijkl} = C&#x27;_{ijkl}">Cijkl = C′ijkl</span>.</p>
+<figure><img src="fig/f14.png" alt="Plan de symétrie élastique" loading="lazy"><figcaption>Figure 3.1 — Plan de symétrie élastique : la réflexion de la base par rapport au plan vertical laisse la loi constitutive inchangée.</figcaption></figure>
+<p>Considérons la réflexion par rapport au plan de normale (1, 0, 0) :</p>
+<div class="eq" data-tex="\mathbf{L} = \begin{bmatrix} -1 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{bmatrix},
+\qquad
+\boldsymbol{\sigma}&#x27; = \mathbf{L}\boldsymbol{\sigma}\mathbf{L}^{\mathrm{T}} = \begin{bmatrix} \sigma_{xx} &amp; -\tau_{xy} &amp; -\tau_{xz} \\ &amp; \sigma_{yy} &amp; \tau_{yz} \\ \text{sym.} &amp; &amp; \sigma_{zz} \end{bmatrix},
+\qquad
+\boldsymbol{\varepsilon}&#x27; = \mathbf{L}\boldsymbol{\varepsilon}\mathbf{L}^{\mathrm{T}} = \begin{bmatrix} \varepsilon_{xx} &amp; -\varepsilon_{xy} &amp; -\varepsilon_{xz} \\ &amp; \varepsilon_{yy} &amp; \varepsilon_{yz} \\ \text{sym.} &amp; &amp; \varepsilon_{zz} \end{bmatrix}"><code>\mathbf{L} = \begin{bmatrix} -1 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{bmatrix},
+\qquad
+\boldsymbol{\sigma}&#x27; = \mathbf{L}\boldsymbol{\sigma}\mathbf{L}^{\mathrm{T}} = \begin{bmatrix} \sigma_{xx} &amp; -\tau_{xy} &amp; -\tau_{xz} \\ &amp; \sigma_{yy} &amp; \tau_{yz} \\ \text{sym.} &amp; &amp; \sigma_{zz} \end{bmatrix},
+\qquad
+\boldsymbol{\varepsilon}&#x27; = \mathbf{L}\boldsymbol{\varepsilon}\mathbf{L}^{\mathrm{T}} = \begin{bmatrix} \varepsilon_{xx} &amp; -\varepsilon_{xy} &amp; -\varepsilon_{xz} \\ &amp; \varepsilon_{yy} &amp; \varepsilon_{yz} \\ \text{sym.} &amp; &amp; \varepsilon_{zz} \end{bmatrix}</code></div>
+<p>Pour la composante <span class="m" data-tex="C_{61} = C_{16}">C61 = C16</span>, qui relie <span class="m" data-tex="\tau_{xy}">τxy</span> à <span class="m" data-tex="\varepsilon_{xx}">εxx</span> :</p>
+<div class="eq" data-tex="C&#x27;_{61} = \frac{\partial \tau&#x27;_{xy}}{\partial \varepsilon&#x27;_{xx}} = \frac{\partial(-\tau_{xy})}{\partial \varepsilon_{xx}} = -C_{61}"><code>C&#x27;_{61} = \frac{\partial \tau&#x27;_{xy}}{\partial \varepsilon&#x27;_{xx}} = \frac{\partial(-\tau_{xy})}{\partial \varepsilon_{xx}} = -C_{61}</code></div>
+<p>Si le plan (1, 0, 0) est un plan de symétrie, il faut que <span class="m" data-tex="C&#x27;_{61} = C_{61}">C′61 = C61</span>, donc <strong><span class="m" data-tex="C_{61} = C_{16} = 0">C61 = C16 = 0</span></strong>. Le même raisonnement annule toutes les composantes qui changent de signe dans la réflexion : <span class="m" data-tex="C_{15}, C_{16}, C_{25}, C_{26}, C_{35}, C_{36}, C_{45}">C15, C16, C25, C26, C35, C36, C45</span> et <span class="m" data-tex="C_{46}">C46</span>. La matrice passe de 21 à <strong>13 composantes</strong>.</p>
+<h3 id="36-materiau-orthotrope">3.6 Matériau orthotrope</h3>
+<p>Si les plans (0, 1, 0) et (0, 0, 1) sont aussi des plans de symétrie, toutes les composantes qui couplent les contraintes normales aux cisaillements, ou les cisaillements entre eux, s'annulent. Il reste <strong>9 composantes</strong> :</p>
+<div class="eq" data-tex="\begin{bmatrix} \sigma_{xx} \\ \sigma_{yy} \\ \sigma_{zz} \\ \tau_{yz} \\ \tau_{xz} \\ \tau_{xy} \end{bmatrix}
+=
+\begin{bmatrix}
+C_{11} &amp; C_{12} &amp; C_{13} &amp; 0 &amp; 0 &amp; 0 \\
+ &amp; C_{22} &amp; C_{23} &amp; 0 &amp; 0 &amp; 0 \\
+ &amp; &amp; C_{33} &amp; 0 &amp; 0 &amp; 0 \\
+ &amp; &amp; &amp; C_{44} &amp; 0 &amp; 0 \\
+ &amp; \text{sym.} &amp; &amp; &amp; C_{55} &amp; 0 \\
+ &amp; &amp; &amp; &amp; &amp; C_{66}
+\end{bmatrix}
+\begin{bmatrix} \varepsilon_{xx} \\ \varepsilon_{yy} \\ \varepsilon_{zz} \\ 2\varepsilon_{yz} \\ 2\varepsilon_{xz} \\ 2\varepsilon_{xy} \end{bmatrix}"><code>\begin{bmatrix} \sigma_{xx} \\ \sigma_{yy} \\ \sigma_{zz} \\ \tau_{yz} \\ \tau_{xz} \\ \tau_{xy} \end{bmatrix}
+=
+\begin{bmatrix}
+C_{11} &amp; C_{12} &amp; C_{13} &amp; 0 &amp; 0 &amp; 0 \\
+ &amp; C_{22} &amp; C_{23} &amp; 0 &amp; 0 &amp; 0 \\
+ &amp; &amp; C_{33} &amp; 0 &amp; 0 &amp; 0 \\
+ &amp; &amp; &amp; C_{44} &amp; 0 &amp; 0 \\
+ &amp; \text{sym.} &amp; &amp; &amp; C_{55} &amp; 0 \\
+ &amp; &amp; &amp; &amp; &amp; C_{66}
+\end{bmatrix}
+\begin{bmatrix} \varepsilon_{xx} \\ \varepsilon_{yy} \\ \varepsilon_{zz} \\ 2\varepsilon_{yz} \\ 2\varepsilon_{xz} \\ 2\varepsilon_{xy} \end{bmatrix}</code></div>
+<p>Cette matrice représente les matériaux <strong>orthotropes</strong>.</p>
+<p><strong>Constantes élastiques de l'ingénieur.</strong> Les essais de laboratoire mesurent des déformations sous des contraintes imposées. On écrit donc la loi sous sa forme inverse, <span class="m" data-tex="\boldsymbol{\varepsilon} = \mathbf{S}\boldsymbol{\sigma}"><strong>ε</strong> = <strong>Sσ</strong></span>, où <span class="m" data-tex="\mathbf{S} = \mathbf{C}"><strong>S</strong> = <strong>C</strong></span>⁻¹ est la <strong>matrice de souplesse</strong>. Ses termes s'expriment à l'aide de trois types de constantes :</p>
+<ul>
+<li>le <strong>module de Young</strong> <span class="m" data-tex="E_{i}">Ei</span> : rapport entre la contrainte uniaxiale et la déformation uniaxiale dans la direction <span class="m" data-tex="\mathbf{e}_{i}"><strong>e</strong>i</span> ;</li>
+<li>le <strong>coefficient de Poisson</strong> <span class="m" data-tex="\nu_{ij}">νij</span> : rapport, changé de signe, entre la déformation dans la direction <span class="m" data-tex="\mathbf{e}_{j}"><strong>e</strong>j</span> et la déformation dans la direction <span class="m" data-tex="\mathbf{e}_{i}"><strong>e</strong>i</span> ;</li>
+<li>le <strong>module de cisaillement</strong> <span class="m" data-tex="G_{ij}">Gij</span> : rapport entre la contrainte de cisaillement <span class="m" data-tex="\tau_{ij}">τij</span> et la distorsion <span class="m" data-tex="\gamma_{ij} = 2\varepsilon_{ij}">γij = 2εij</span> dans le plan défini par <span class="m" data-tex="\mathbf{e}_{i}"><strong>e</strong>i</span> et <span class="m" data-tex="\mathbf{e}_{j}"><strong>e</strong>j</span>.</li>
+</ul>
+<p>Pour un matériau orthotrope :</p>
+<div class="eq" data-tex="\begin{bmatrix} \varepsilon_{xx} \\ \varepsilon_{yy} \\ \varepsilon_{zz} \\ 2\varepsilon_{yz} \\ 2\varepsilon_{xz} \\ 2\varepsilon_{xy} \end{bmatrix}
+=
+\begin{bmatrix}
+\dfrac{1}{E_x} &amp; -\dfrac{\nu_{yx}}{E_y} &amp; -\dfrac{\nu_{zx}}{E_z} &amp; 0 &amp; 0 &amp; 0 \\
+ &amp; \dfrac{1}{E_y} &amp; -\dfrac{\nu_{zy}}{E_z} &amp; 0 &amp; 0 &amp; 0 \\
+ &amp; &amp; \dfrac{1}{E_z} &amp; 0 &amp; 0 &amp; 0 \\
+ &amp; &amp; &amp; \dfrac{1}{G_{yz}} &amp; 0 &amp; 0 \\
+ &amp; \text{sym.} &amp; &amp; &amp; \dfrac{1}{G_{xz}} &amp; 0 \\
+ &amp; &amp; &amp; &amp; &amp; \dfrac{1}{G_{xy}}
+\end{bmatrix}
+\begin{bmatrix} \sigma_{xx} \\ \sigma_{yy} \\ \sigma_{zz} \\ \tau_{yz} \\ \tau_{xz} \\ \tau_{xy} \end{bmatrix} \tag{3.10}"><code>\begin{bmatrix} \varepsilon_{xx} \\ \varepsilon_{yy} \\ \varepsilon_{zz} \\ 2\varepsilon_{yz} \\ 2\varepsilon_{xz} \\ 2\varepsilon_{xy} \end{bmatrix}
+=
+\begin{bmatrix}
+\dfrac{1}{E_x} &amp; -\dfrac{\nu_{yx}}{E_y} &amp; -\dfrac{\nu_{zx}}{E_z} &amp; 0 &amp; 0 &amp; 0 \\
+ &amp; \dfrac{1}{E_y} &amp; -\dfrac{\nu_{zy}}{E_z} &amp; 0 &amp; 0 &amp; 0 \\
+ &amp; &amp; \dfrac{1}{E_z} &amp; 0 &amp; 0 &amp; 0 \\
+ &amp; &amp; &amp; \dfrac{1}{G_{yz}} &amp; 0 &amp; 0 \\
+ &amp; \text{sym.} &amp; &amp; &amp; \dfrac{1}{G_{xz}} &amp; 0 \\
+ &amp; &amp; &amp; &amp; &amp; \dfrac{1}{G_{xy}}
+\end{bmatrix}
+\begin{bmatrix} \sigma_{xx} \\ \sigma_{yy} \\ \sigma_{zz} \\ \tau_{yz} \\ \tau_{xz} \\ \tau_{xy} \end{bmatrix} \tag{3.10}</code></div>
+<h3 id="37-materiau-transversalement-isotrope">3.7 Matériau transversalement isotrope</h3>
+<p>La forme d'anisotropie la plus courante dans les roches est celle où l'un des trois axes est un axe de symétrie de révolution : toutes les directions perpendiculaires à cet axe sont élastiquement équivalentes, et la roche est isotrope dans tout plan normal à l'axe. C'est le cas des roches litées ou foliées. Une telle roche est dite <strong>transversalement isotrope</strong>, terme quelque peu trompeur puisqu'elle est en réalité anisotrope.</p>
+<figure><img src="fig/f15.png" alt="Orthotrope et transversalement isotrope" loading="lazy"><figcaption>Figure 3.2 — Matériau orthotrope (trois plans de symétrie) et matériau transversalement isotrope (symétrie de révolution autour de l'axe <span class="m" data-tex="z">z</span>).</figcaption></figure>
+<p>En prenant l'axe de révolution comme axe <span class="m" data-tex="z">z</span> :</p>
+<ul>
+<li>les modules de Young dans le plan d'isotropie sont égaux : <span class="m" data-tex="E_{x} = E_{y} = E">Ex = Ey = E</span> ;</li>
+<li>de même, <span class="m" data-tex="G_{xz} = G_{yz} = G&#x27;">Gxz = Gyz = G′</span> et <span class="m" data-tex="\nu_{xz} = \nu_{yz} = \nu&#x27;">νxz = νyz = ν′</span> ; on note aussi <span class="m" data-tex="E_{z} = E&#x27;">Ez = E′</span> et <span class="m" data-tex="\nu_{yx} = \nu">νyx = ν</span> ;</li>
+<li>l'invariance de la loi par rotation autour de z impose <span class="m" data-tex="G_{xy} = G = E / [2(1 + \nu)]">Gxy = G = E / [2(1 + ν)]</span>.</li>
+</ul>
+<p>Il ne reste que <strong>cinq constantes indépendantes</strong> : <span class="m" data-tex="E">E</span> et <span class="m" data-tex="\nu">ν</span>, qui décrivent le comportement dans le plan d'isotropie, et <span class="m" data-tex="E&#x27;, \nu&#x27;">E′, ν′</span> et <span class="m" data-tex="G&#x27;">G′</span>, qui décrivent le comportement dans la direction perpendiculaire à ce plan.</p>
+<div class="eq" data-tex="\begin{bmatrix} \varepsilon_{xx} \\ \varepsilon_{yy} \\ \varepsilon_{zz} \\ 2\varepsilon_{yz} \\ 2\varepsilon_{xz} \\ 2\varepsilon_{xy} \end{bmatrix}
+=
+\begin{bmatrix}
+\dfrac{1}{E} &amp; -\dfrac{\nu}{E} &amp; -\dfrac{\nu&#x27;}{E&#x27;} &amp; 0 &amp; 0 &amp; 0 \\
+ &amp; \dfrac{1}{E} &amp; -\dfrac{\nu&#x27;}{E&#x27;} &amp; 0 &amp; 0 &amp; 0 \\
+ &amp; &amp; \dfrac{1}{E&#x27;} &amp; 0 &amp; 0 &amp; 0 \\
+ &amp; &amp; &amp; \dfrac{1}{G&#x27;} &amp; 0 &amp; 0 \\
+ &amp; \text{sym.} &amp; &amp; &amp; \dfrac{1}{G&#x27;} &amp; 0 \\
+ &amp; &amp; &amp; &amp; &amp; \dfrac{2(1+\nu)}{E}
+\end{bmatrix}
+\begin{bmatrix} \sigma_{xx} \\ \sigma_{yy} \\ \sigma_{zz} \\ \tau_{yz} \\ \tau_{xz} \\ \tau_{xy} \end{bmatrix} \tag{3.11}"><code>\begin{bmatrix} \varepsilon_{xx} \\ \varepsilon_{yy} \\ \varepsilon_{zz} \\ 2\varepsilon_{yz} \\ 2\varepsilon_{xz} \\ 2\varepsilon_{xy} \end{bmatrix}
+=
+\begin{bmatrix}
+\dfrac{1}{E} &amp; -\dfrac{\nu}{E} &amp; -\dfrac{\nu&#x27;}{E&#x27;} &amp; 0 &amp; 0 &amp; 0 \\
+ &amp; \dfrac{1}{E} &amp; -\dfrac{\nu&#x27;}{E&#x27;} &amp; 0 &amp; 0 &amp; 0 \\
+ &amp; &amp; \dfrac{1}{E&#x27;} &amp; 0 &amp; 0 &amp; 0 \\
+ &amp; &amp; &amp; \dfrac{1}{G&#x27;} &amp; 0 &amp; 0 \\
+ &amp; \text{sym.} &amp; &amp; &amp; \dfrac{1}{G&#x27;} &amp; 0 \\
+ &amp; &amp; &amp; &amp; &amp; \dfrac{2(1+\nu)}{E}
+\end{bmatrix}
+\begin{bmatrix} \sigma_{xx} \\ \sigma_{yy} \\ \sigma_{zz} \\ \tau_{yz} \\ \tau_{xz} \\ \tau_{xy} \end{bmatrix} \tag{3.11}</code></div>
+<h3 id="38-materiau-isotrope">3.8 Matériau isotrope</h3>
+<p>Un matériau isotrope a les mêmes propriétés dans toutes les directions. La loi de Hooke ne dépend plus que de <strong>deux constantes</strong>, <span class="m" data-tex="E">E</span> et <span class="m" data-tex="\nu">ν</span> :</p>
+<div class="eq" data-tex="\begin{bmatrix} \varepsilon_{xx} \\ \varepsilon_{yy} \\ \varepsilon_{zz} \\ 2\varepsilon_{yz} \\ 2\varepsilon_{xz} \\ 2\varepsilon_{xy} \end{bmatrix}
+=
+\begin{bmatrix}
+\dfrac{1}{E} &amp; -\dfrac{\nu}{E} &amp; -\dfrac{\nu}{E} &amp; 0 &amp; 0 &amp; 0 \\
+ &amp; \dfrac{1}{E} &amp; -\dfrac{\nu}{E} &amp; 0 &amp; 0 &amp; 0 \\
+ &amp; &amp; \dfrac{1}{E} &amp; 0 &amp; 0 &amp; 0 \\
+ &amp; &amp; &amp; \dfrac{2(1+\nu)}{E} &amp; 0 &amp; 0 \\
+ &amp; \text{sym.} &amp; &amp; &amp; \dfrac{2(1+\nu)}{E} &amp; 0 \\
+ &amp; &amp; &amp; &amp; &amp; \dfrac{2(1+\nu)}{E}
+\end{bmatrix}
+\begin{bmatrix} \sigma_{xx} \\ \sigma_{yy} \\ \sigma_{zz} \\ \tau_{yz} \\ \tau_{xz} \\ \tau_{xy} \end{bmatrix} \tag{3.12}"><code>\begin{bmatrix} \varepsilon_{xx} \\ \varepsilon_{yy} \\ \varepsilon_{zz} \\ 2\varepsilon_{yz} \\ 2\varepsilon_{xz} \\ 2\varepsilon_{xy} \end{bmatrix}
+=
+\begin{bmatrix}
+\dfrac{1}{E} &amp; -\dfrac{\nu}{E} &amp; -\dfrac{\nu}{E} &amp; 0 &amp; 0 &amp; 0 \\
+ &amp; \dfrac{1}{E} &amp; -\dfrac{\nu}{E} &amp; 0 &amp; 0 &amp; 0 \\
+ &amp; &amp; \dfrac{1}{E} &amp; 0 &amp; 0 &amp; 0 \\
+ &amp; &amp; &amp; \dfrac{2(1+\nu)}{E} &amp; 0 &amp; 0 \\
+ &amp; \text{sym.} &amp; &amp; &amp; \dfrac{2(1+\nu)}{E} &amp; 0 \\
+ &amp; &amp; &amp; &amp; &amp; \dfrac{2(1+\nu)}{E}
+\end{bmatrix}
+\begin{bmatrix} \sigma_{xx} \\ \sigma_{yy} \\ \sigma_{zz} \\ \tau_{yz} \\ \tau_{xz} \\ \tau_{xy} \end{bmatrix} \tag{3.12}</code></div>
+<blockquote class="ex">
+<p><strong>Exemple 3.1</strong> — Essai de compression hydrostatique (<span class="m" data-tex="\sigma_{1} = \sigma_{2} = \sigma_{3} = 10">σ1 = σ2 = σ3 = 10</span> MPa). Calculer les déformations de trois cubes de roche : a) isotrope, <span class="m" data-tex="E = 35">E = 35</span> MPa et <span class="m" data-tex="\nu = 0{,}15">ν = 0,15</span> ; b) transversalement isotrope, <span class="m" data-tex="E&#x27; = 25">E′ = 25</span> MPa, <span class="m" data-tex="E = 35">E = 35</span> MPa et <span class="m" data-tex="\nu \approx  \nu&#x27; = 0{,}15">ν ≈ ν′ = 0,15</span> ; c) orthotrope, <span class="m" data-tex="E_{x} = 35">Ex = 35</span> MPa, <span class="m" data-tex="E_{y} = 30">Ey = 30</span> MPa, <span class="m" data-tex="E_{z} = 25">Ez = 25</span> MPa et <span class="m" data-tex="\nu_{yx} \approx  \nu_{zx} \approx  \nu_{yz} = 0{,}15">νyx ≈ νzx ≈ νyz = 0,15</span>.</p>
+</blockquote>
+<figure><img src="fig/f16.png" alt="Exemple 3.1" loading="lazy"><figcaption>Figure 3.3 — Exemple 3.1 : matériaux isotrope, transversalement isotrope et orthotrope soumis à une compression hydrostatique.</figcaption></figure>
+
+<div class="w" id="w-cube">
+<span class="tag">Figure interactive 3.1</span>
+<h5>Déformation d'un cube de roche sous compression hydrostatique</h5>
+<p class="note">Déformations calculées avec la matrice de souplesse (3.10), (3.11) ou (3.12). Valeurs par défaut : celles de l'exemple 3.1. Le cube déformé (plein) est comparé au cube initial (pointillés) ; l'amplification grossit les déformations à l'écran seulement.</p>
+<div class="row">
+<div class="fig"><svg id="cube-svg"></svg></div>
+<div>
+<label><span>Matériau</span><select id="cu-m"><option value="iso">Isotrope</option><option value="ti">Transversalement isotrope (axe z)</option><option value="ortho">Orthotrope</option></select></label>
+<div class="ctl" id="cu-p"></div>
+<div class="ctl"><label><span><span class="m" data-tex="\sigma_{1} = \sigma_{2} = \sigma_{3}">σ1 = σ2 = σ3</span> (MPa)</span><input id="cu-s" type="number" value="10" step="1"></label>
+<label><span>Amplification ×<b id="cu-av"></b></span><input id="cu-a" type="range" min="0.2" max="3" step="0.1" value="1"></label></div>
+</div></div>
+<div class="out" id="cube-out"></div>
+</div>
+
+<details class="sol"><summary>Solution de l'exemple 3.1</summary>
+<p>Sous compression hydrostatique, <span class="m" data-tex="\sigma_{xx} = \sigma_{yy} = \sigma_{zz} = \sigma = 10">σxx = σyy = σzz = σ = 10</span> MPa et les cisaillements sont nuls. Chaque déformation normale vaut <span class="m" data-tex="\sigma">σ</span> fois la somme d'une ligne de la matrice de souplesse.</p>
+<p><strong>a) Matériau isotrope</strong> (3.12) :</p>
+<div class="eq" data-tex="\varepsilon_{xx} = \varepsilon_{yy} = \varepsilon_{zz} = \frac{\sigma(1 - 2\nu)}{E} = \frac{10 \times 0{,}70}{35} = 0{,}200"><code>\varepsilon_{xx} = \varepsilon_{yy} = \varepsilon_{zz} = \frac{\sigma(1 - 2\nu)}{E} = \frac{10 \times 0{,}70}{35} = 0{,}200</code></div>
+<p>Le cube se raccourcit de la même quantité dans les trois directions : il change de volume sans changer de forme.</p>
+<p><strong>b) Matériau transversalement isotrope</strong> (3.11) :</p>
+<div class="eq" data-tex="\begin{aligned}
+\varepsilon_{xx} = \varepsilon_{yy} &amp;= \sigma\left(\frac{1 - \nu}{E} - \frac{\nu&#x27;}{E&#x27;}\right) = 10\left(\frac{0{,}85}{35} - \frac{0{,}15}{25}\right) = 0{,}183 \\
+\varepsilon_{zz} &amp;= \frac{\sigma(1 - 2\nu&#x27;)}{E&#x27;} = \frac{10 \times 0{,}70}{25} = 0{,}280
+\end{aligned}"><code>\begin{aligned}
+\varepsilon_{xx} = \varepsilon_{yy} &amp;= \sigma\left(\frac{1 - \nu}{E} - \frac{\nu&#x27;}{E&#x27;}\right) = 10\left(\frac{0{,}85}{35} - \frac{0{,}15}{25}\right) = 0{,}183 \\
+\varepsilon_{zz} &amp;= \frac{\sigma(1 - 2\nu&#x27;)}{E&#x27;} = \frac{10 \times 0{,}70}{25} = 0{,}280
+\end{aligned}</code></div>
+<p><strong>c) Matériau orthotrope</strong> (3.10) :</p>
+<div class="eq" data-tex="\begin{aligned}
+\varepsilon_{xx} &amp;= 10\left(\tfrac{1}{35} - \tfrac{0{,}15}{30} - \tfrac{0{,}15}{25}\right) = 0{,}176 \\
+\varepsilon_{yy} &amp;= 10\left(-\tfrac{0{,}15}{30} + \tfrac{1}{30} - \tfrac{0{,}15}{25}\right) = 0{,}223 \\
+\varepsilon_{zz} &amp;= 10\left(-\tfrac{0{,}15}{25} - \tfrac{0{,}15}{25} + \tfrac{1}{25}\right) = 0{,}280
+\end{aligned}"><code>\begin{aligned}
+\varepsilon_{xx} &amp;= 10\left(\tfrac{1}{35} - \tfrac{0{,}15}{30} - \tfrac{0{,}15}{25}\right) = 0{,}176 \\
+\varepsilon_{yy} &amp;= 10\left(-\tfrac{0{,}15}{30} + \tfrac{1}{30} - \tfrac{0{,}15}{25}\right) = 0{,}223 \\
+\varepsilon_{zz} &amp;= 10\left(-\tfrac{0{,}15}{25} - \tfrac{0{,}15}{25} + \tfrac{1}{25}\right) = 0{,}280
+\end{aligned}</code></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Matériau</th>
+<th><span class="m" data-tex="\varepsilon_{xx}">εxx</span></th>
+<th><span class="m" data-tex="\varepsilon_{yy}">εyy</span></th>
+<th><span class="m" data-tex="\varepsilon_{zz}">εzz</span></th>
+<th><span class="m" data-tex="\varepsilon_{v} \approx  \varepsilon_{xx} + \varepsilon_{yy} + \varepsilon_{zz}">εv ≈ εxx + εyy + εzz</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Isotrope</td>
+<td>0,200</td>
+<td>0,200</td>
+<td>0,200</td>
+<td>0,600</td>
+</tr>
+<tr>
+<td>Transversalement isotrope</td>
+<td>0,183</td>
+<td>0,183</td>
+<td>0,280</td>
+<td>0,646</td>
+</tr>
+<tr>
+<td>Orthotrope</td>
+<td>0,176</td>
+<td>0,223</td>
+<td>0,280</td>
+<td>0,679</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Conclusion.</strong> Sous une même pression uniforme, seul le matériau isotrope conserve sa forme ; les matériaux anisotropes changent de volume et de forme, comme la sphère de la section 1.3.5.</p>
+<p><strong>Remarque sur les unités.</strong> Avec des modules en MPa, comme dans l'énoncé, les déformations atteignent 20 % et sortent du domaine des petites déformations : la formule exacte de la section 2.11.7 donne alors <span class="m" data-tex="\varepsilon_{v} = 0{,}488">εv = 0,488</span> pour le cas isotrope, au lieu de 0,600. Avec des modules en GPa, ordre de grandeur usuel pour les roches, toutes les déformations seraient 1000 fois plus petites.</p>
+</details>
+<h3 id="39-choix-dune-loi-de-comportement">3.9 Choix d'une loi de comportement</h3>
+<p>En mécanique des roches, on utilise presque toujours les lois isotrope et transversalement isotrope. La loi orthotrope s'emploie dans des conditions particulières, pour les massifs rocheux recoupés par des familles de joints perpendiculaires entre elles (chapitre 8).</p>
+<h3 id="310-mesure-des-constantes-elastiques-en-laboratoire">3.10 Mesure des constantes élastiques en laboratoire</h3>
+<p>Pour une roche visuellement isotrope, <span class="m" data-tex="E">E</span> et <span class="m" data-tex="\nu">ν</span> se mesurent par un essai de compression uniaxiale sur une éprouvette cylindrique instrumentée de jauges de déformation axiale et radiale. On applique la contrainte axiale <span class="m" data-tex="\sigma_{a}">σa</span> selon <span class="m" data-tex="z">z</span> ; toutes les autres composantes du tenseur des contraintes sont nulles.</p>
+<figure><img src="fig/f17.png" alt="Mesure des constantes élastiques" loading="lazy"><figcaption>Figure 3.4 — Mesure des constantes élastiques : éprouvette cylindrique équipée de jauges de déformation axiale et radiale, et courbes contrainte–déformation axiale et radiale.</figcaption></figure>
+<p>La loi isotrope (3.12) appliquée à cet état de contrainte donne :</p>
+<div class="eq" data-tex="\begin{bmatrix} \varepsilon_r \\ \varepsilon_r \\ \varepsilon_a \\ 0 \\ 0 \\ 0 \end{bmatrix}
+= \mathbf{S}
+\begin{bmatrix} 0 \\ 0 \\ \sigma_a \\ 0 \\ 0 \\ 0 \end{bmatrix}
+\quad\Longrightarrow\quad
+\varepsilon_a = \frac{\sigma_a}{E}, \qquad \varepsilon_r = -\frac{\nu}{E}\,\sigma_a"><code>\begin{bmatrix} \varepsilon_r \\ \varepsilon_r \\ \varepsilon_a \\ 0 \\ 0 \\ 0 \end{bmatrix}
+= \mathbf{S}
+\begin{bmatrix} 0 \\ 0 \\ \sigma_a \\ 0 \\ 0 \\ 0 \end{bmatrix}
+\quad\Longrightarrow\quad
+\varepsilon_a = \frac{\sigma_a}{E}, \qquad \varepsilon_r = -\frac{\nu}{E}\,\sigma_a</code></div>
+<p>Les deux constantes se déduisent des pentes des courbes contrainte–déformation :</p>
+<div class="eq" data-tex="E = \frac{\Delta\sigma_a}{\Delta\varepsilon_a}, \qquad \nu = -\frac{\Delta\varepsilon_r}{\Delta\varepsilon_a} \tag{3.13}"><code>E = \frac{\Delta\sigma_a}{\Delta\varepsilon_a}, \qquad \nu = -\frac{\Delta\varepsilon_r}{\Delta\varepsilon_a} \tag{3.13}</code></div>
+<h3 id="311-synthese-les-equations-de-lelasticite">3.11 Synthèse : les équations de l'élasticité</h3>
+<p>Les chapitres 2 et 3 fournissent l'ensemble des équations qui gouvernent un solide élastique linéaire. En chaque point, le problème compte 15 inconnues : les 6 composantes des contraintes, les 6 composantes des déformations et les 3 composantes du déplacement. Elles sont reliées par 15 équations :</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Équations</th>
+<th>Nombre</th>
+<th>Référence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Équilibre</td>
+<td>3</td>
+<td>(2.20)</td>
+</tr>
+<tr>
+<td>Relations déformations–déplacements</td>
+<td>6</td>
+<td>(2.26)</td>
+</tr>
+<tr>
+<td>Loi de comportement (loi de Hooke)</td>
+<td>6</td>
+<td>(3.1) à (3.12)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ces équations, complétées par les conditions aux limites (forces ou déplacements imposés sur la frontière du domaine), forment un problème aux limites. Sauf pour des géométries simples, comme celle de Kirsch (section 1.4), il n'admet pas de solution analytique. Les méthodes numériques fondées sur la mécanique des milieux continus, comme les différences finies et les éléments finis, le résolvent de façon approchée pour déterminer le champ de déplacement, puis les déformations et les contraintes. Elles sont étudiées dans le cours GLQ8175, Mécanique des roches appliquée.</p>
+</main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const f = (x, d = 1) => (Math.abs(x) < 0.5 * 10 ** -d ? 0 : x).toFixed(d).replace('.', ',').replace('-', '−');
+const D = Math.PI / 180;
+const col = v => { const e = document.createElement('i'); e.style.color = `var(${v})`; document.body.appendChild(e); const c = getComputedStyle(e).color; e.remove(); return c; };
+const T = (x, y, s, a = '') => `<text x="${x}" y="${y}" ${a} style="font:13px 'IBM Plex Sans',sans-serif;fill:var(--ink)">${s}</text>`;
+/* étiquettes mathématiques (même rendu que KaTeX) : 'σ_1', 'σ_{θθ} = p', 'τ (+)' */
+const mch = (c, sz) => { const up = /[0-9()+\-−=,.:\s°]/.test(c); return `<tspan style="font-family:${up ? 'KaTeX_Main' : 'KaTeX_Math'},'Times New Roman',serif;font-style:${up ? 'normal' : 'italic'}${sz ? ';font-size:' + sz : ''}">${c === ' ' ? '&#160;' : c}</tspan>`; };
+const MT = (x, y, s, size = 16, anchor = 'start') => {
+  let o = '', i = 0;
+  while (i < s.length) {
+    if (s[i] === '_') {
+      let sub; if (s[i + 1] === '{') { const j = s.indexOf('}', i); sub = s.slice(i + 2, j); i = j + 1; } else { sub = s[i + 1]; i += 2; }
+      o += `<tspan dy="${size * 0.28}">${[...sub].map(c => mch(c, (size * 0.72) + 'px')).join('')}</tspan><tspan dy="${-size * 0.28}"></tspan>`;
+    } else { o += mch(s[i], ''); i++; }
+  }
+  return `<text x="${x}" y="${y}" text-anchor="${anchor}" style="font-size:${size}px;fill:var(--ink)">${o}</text>`;
+};
+const CM = (ctx, x0, y, s, color, size = 16, halo = '') => {
+  const glyphs = []; let i = 0;
+  const add = (c, sz, dy) => glyphs.push([c, sz, dy, /[0-9()+\-−=,.:\s]/.test(c)]);
+  while (i < s.length) {
+    if (s[i] === '_') { let sub; if (s[i + 1] === '{') { const j = s.indexOf('}', i); sub = s.slice(i + 2, j); i = j + 1; } else { sub = s[i + 1]; i += 2; } [...sub].forEach(c => add(c, size * 0.72, size * 0.28)); }
+    else { add(s[i], size, 0); i++; }
+  }
+  const font = g => `${g[3] ? '' : 'italic '}${g[1]}px ${g[3] ? 'KaTeX_Main' : 'KaTeX_Math'}, "Times New Roman", serif`;
+  for (const pass of halo ? ['h', 'f'] : ['f']) {
+    let x = x0;
+    for (const g of glyphs) {
+      ctx.font = font(g);
+      if (pass === 'h') { ctx.strokeStyle = halo; ctx.lineWidth = 4; ctx.lineJoin = 'round'; ctx.strokeText(g[0], x, y + g[2]); }
+      else { ctx.fillStyle = color; ctx.fillText(g[0], x, y + g[2]); }
+      x += ctx.measureText(g[0]).width;
+    }
+  }
+};
+const K = n => f(n, 2).replace(',', '{,}').replace('−', '-');
+const M = (tex, alt = '') => { try { return window.katex ? katex.renderToString(tex, { throwOnError: false }) : alt || tex; } catch (e) { return alt || tex; } };
+const arrow = (x1, y1, x2, y2, c, w = 2) => {
+  const a = Math.atan2(y2 - y1, x2 - x1), h = 9;
+  return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="stroke:${c};stroke-width:${w}"/>` +
+    `<path d="M${x2} ${y2} L${x2 - h * Math.cos(a - 0.4)} ${y2 - h * Math.sin(a - 0.4)} L${x2 - h * Math.cos(a + 0.4)} ${y2 - h * Math.sin(a + 0.4)}Z" style="fill:${c}"/>`;
+};
+const watch = (el, fn) => { const ro = new ResizeObserver(fn); ro.observe(el); return ro; };
+
+/* ---------- équations ---------- */
+const renderEqs = () => {
+  if (!window.katex) return;
+  for (const el of document.querySelectorAll('.eq[data-tex]')) {
+    try { katex.render(el.dataset.tex, el, { displayMode: true, throwOnError: false, strict: false }); el.removeAttribute('data-tex'); } catch (e) { }
+  }
+  for (const el of document.querySelectorAll('.m[data-tex]')) {
+    try { katex.render(el.dataset.tex, el, { displayMode: false, throwOnError: false, strict: false }); el.removeAttribute('data-tex'); } catch (e) { }
+  }
+  document.dispatchEvent(new Event('katex-ready'));
+};
+renderEqs();
+if (!window.katex) window.addEventListener('load', renderEqs);
+
+/* ---------- sommaire actif ---------- */
+const links = new Map([...document.querySelectorAll('nav.toc a')].map(a => [a.getAttribute('href').slice(1), a]));
+const navObs = new IntersectionObserver(es => {
+  for (const e of es) if (e.isIntersecting) {
+    links.forEach(a => a.classList.remove('on'));
+    const a = links.get(e.target.id); if (a) { a.classList.add('on'); $('toc-cur').textContent = a.textContent; }
+  }
+}, { rootMargin: '0px 0px -75% 0px' });
+document.querySelectorAll('main h2[id],main h3[id]').forEach(h => navObs.observe(h));
+
+{
+  const nav = $('toc'), b = $('toc-b');
+  const set = o => { nav.classList.toggle('open', o); b.setAttribute('aria-expanded', o); };
+  b.addEventListener('click', () => set(!nav.classList.contains('open')));
+  nav.querySelectorAll('a').forEach(l => l.addEventListener('click', () => set(false)));
+}
+/* ---------- 1.1 Kirsch ---------- */
+{
+  const svg = $('kirsch-svg'), k = $('kirsch-k');
+  const draw = () => {
+    const W = svg.clientWidth, H = svg.clientHeight, Kv = +k.value, m = Math.min(W, H);
+    $('kirsch-kv').textContent = f(Kv, 2);
+    const cx = W / 2, cy = H / 2, a = m * 0.16, mx = Math.max(3, Math.abs(3 - Kv), Math.abs(3 * Kv - 1)), ks = (m / 2 - 34 - a) / mx;
+    let g = '';
+    for (let t = 0; t < 360; t += 2) {
+      const pts = [t, t + 2].map(d => { const s = (1 + Kv) + 2 * (1 - Kv) * Math.cos(2 * d * D); return [d, s]; });
+      const s = (pts[0][1] + pts[1][1]) / 2, c = s >= 0 ? 'var(--acc)' : 'var(--red)';
+      const P = ([d, sv], r) => `${cx + r * Math.cos(d * D)} ${cy - r * Math.sin(d * D)}`;
+      g += `<path d="M${P(pts[0], a)} L${P(pts[0], a + pts[0][1] * ks)} L${P(pts[1], a + pts[1][1] * ks)} L${P(pts[1], a)}Z" style="fill:${c};stroke:${c};stroke-width:.6;opacity:.8"/>`;
+    }
+    const la = m / 2 - 6;
+    let ar = arrow(cx, cy - la, cx, cy - la + 26, 'var(--ink)') + arrow(cx, cy + la, cx, cy + la - 26, 'var(--ink)') + MT(cx + 8, cy - la + 16, 'p');
+    if (Kv > 0.02) { const l = 26 * Math.min(Kv, 1.6); ar += arrow(cx - la - 4 + 0, cy, cx - la + l, cy, 'var(--ink)') + arrow(cx + la, cy, cx + la - l, cy, 'var(--ink)') + MT(cx - la, cy - 10, 'Kp'); }
+    svg.innerHTML = g + `<circle cx="${cx}" cy="${cy}" r="${a}" style="fill:var(--bg);stroke:var(--ink);stroke-width:2"/>` +
+      `<circle cx="${cx}" cy="${cy}" r="${a + ks}" style="fill:none;stroke:var(--mute);stroke-dasharray:3 4"/>` + MT(cx + (a + ks) * 0.72 + 6, cy - (a + ks) * 0.72 - 6, 'σ_{θθ} = p', 14) + ar;
+    const side = 3 - Kv, crown = 3 * Kv - 1;
+    $('kirsch-out').innerHTML = `<span>Parois latérales, ${M('\\theta = 0^\\circ')} : ${M('\\sigma_{\\theta\\theta} = ' + K(side) + '\\,p')}</span><span>Toit et radier, ${M('\\theta = 90^\\circ')} : ${M('\\sigma_{\\theta\\theta} = ' + K(crown) + '\\,p')}</span>` +
+      (crown < 0 ? `<span style="color:var(--red)">Traction au toit et au radier (${M('K < 1/3')})</span>` : '');
+  };
+  k.addEventListener('input', draw); watch(svg, draw);
+}
+
+/* ---------- 2.1 Mohr ---------- */
+{
+  const el = $('mohr-el'), cs = $('mohr-c'), mode = $('m-mode');
+  const clampT = () => { const m = Math.floor(Math.sqrt(+$('m-sxx').value * +$('m-syy').value) * 2) / 2, t = $('m-txy'); t.min = -m; t.max = m; if (+t.value > m) t.value = m; if (+t.value < -m) t.value = -m; };
+  const pr = () => mode.value === 'pr';
+  const st = () => {
+    let sx, sy, tx, th;
+    if (pr()) {
+      if (+$('m-s2').value > +$('m-s1').value) $('m-s2').value = $('m-s1').value;
+      sx = +$('m-s1').value; sy = +$('m-s2').value; tx = 0; th = +$('m-th1').value;
+    } else { clampT(); [sx, sy, tx, th] = ['m-sxx', 'm-syy', 'm-txy', 'm-th'].map(i => +$(i).value); }
+    const c = (sx + sy) / 2, R = Math.hypot((sx - sy) / 2, tx), t2 = 2 * th * D;
+    const s = c + (sx - sy) / 2 * Math.cos(t2) + tx * Math.sin(t2);
+    const t = (sx - sy) / 2 * Math.sin(t2) - tx * Math.cos(t2);
+    let tp = 0.5 * Math.atan2(2 * tx, sx - sy) / D; if (tp < 0) tp += 180;
+    return { sx, sy, tx, th, c, R, s, t, s1: c + R, s2: c - R, tp };
+  };
+  const drawEl = S => {
+    const W = el.clientWidth, H = el.clientHeight, cx = W / 2, cy = H / 2, h = Math.min(W, H) * 0.2;
+    const n = [Math.cos(S.th * D), -Math.sin(S.th * D)], tt = [-Math.sin(S.th * D), -Math.cos(S.th * D)];
+    const corner = (a, b) => [cx + a * h * n[0] + b * h * tt[0], cy + a * h * n[1] + b * h * tt[1]];
+    const sq = [corner(1, 1), corner(1, -1), corner(-1, -1), corner(-1, 1)].map(p => p.join(' ')).join(' L');
+    const fc = [cx + h * n[0], cy + h * n[1]], big = Math.max(Math.abs(S.s1), Math.abs(S.s2), 1);
+    const ls = 22 + 60 * Math.abs(S.s) / big, lt = 22 + 60 * Math.abs(S.t) / big;
+    let g = `<line x1="${cx - h * 2.3}" y1="${cy}" x2="${cx + h * 2.3}" y2="${cy}" style="stroke:var(--line)"/><line x1="${cx}" y1="${cy + h * 2.3}" x2="${cx}" y2="${cy - h * 2.3}" style="stroke:var(--line)"/>` +
+      MT(cx + h * 2.3 - 12, cy - 8, pr() ? 'σ_1' : 'x') + MT(cx + 6, cy - h * 2.3 + 14, pr() ? 'σ_2' : 'y');
+    g += `<path d="M${sq}Z" style="fill:var(--plane);stroke:var(--ink);stroke-width:1.5"/>`;
+    g += `<line x1="${fc[0] + h * tt[0]}" y1="${fc[1] + h * tt[1]}" x2="${fc[0] - h * tt[0]}" y2="${fc[1] - h * tt[1]}" style="stroke:var(--hi);stroke-width:5"/>`;
+    const out = [fc[0] + n[0] * (ls + 6), fc[1] + n[1] * (ls + 6)];
+    g += S.s >= 0 ? arrow(out[0], out[1], fc[0] + n[0] * 4, fc[1] + n[1] * 4, 'var(--acc)', 3) : arrow(fc[0] + n[0] * 4, fc[1] + n[1] * 4, out[0], out[1], 'var(--red)', 3);
+    g += MT(out[0] + n[0] * 12 - 4, out[1] + n[1] * 12 + 5, 'σ');
+    const sg = Math.sign(S.t) || 1, te = [fc[0] + sg * tt[0] * lt, fc[1] + sg * tt[1] * lt];
+    if (Math.abs(S.t) > 1e-9) g += arrow(fc[0], fc[1], te[0], te[1], 'var(--ink)', 2.5) + MT(te[0] + 6, te[1] + 5, 'τ');
+    const ar = 34;
+    g += `<path d="M${cx + ar} ${cy} A${ar} ${ar} 0 ${S.th > 180 ? 1 : 0} 0 ${cx + ar * n[0]} ${cy + ar * n[1]}" style="fill:none;stroke:var(--mute)"/>` + MT(cx + ar + 4, cy - 8, 'θ', 14);
+    el.innerHTML = g;
+  };
+  /* éprouvette : σ1 vertical (essai de compression), plan de pendage θ */
+  const drawSpec = S => {
+    const W = el.clientWidth, H = el.clientHeight, cx = W / 2, cy = H / 2;
+    const hw = Math.min(W * 0.2, H * 0.17), hh = hw * 1.7, th = S.th * D;
+    const P = (x, y) => [cx + x, cy - y];                       // repère : x à droite, y vers le haut
+    const n = [-Math.sin(th), Math.cos(th)], d = [Math.cos(th), Math.sin(th)], tc = [-n[1], n[0]];
+    let g = `<rect x="${cx - hw}" y="${cy - hh}" width="${2 * hw}" height="${2 * hh}" style="fill:var(--plane);stroke:var(--ink);stroke-width:1.5"/>`;
+    // trace du plan, découpée par l'éprouvette
+    let s1 = Infinity; if (Math.abs(d[0]) > 1e-9) s1 = Math.min(s1, hw / Math.abs(d[0])); if (Math.abs(d[1]) > 1e-9) s1 = Math.min(s1, hh / Math.abs(d[1]));
+    const A = P(-d[0] * s1, -d[1] * s1), B = P(d[0] * s1, d[1] * s1);
+    g += `<line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" style="stroke:var(--hi);stroke-width:5"/>`;
+    // forces de compression aux faces
+    const big = Math.max(S.s1, 1), L1 = 16 + 34 * S.s1 / big, L2 = 16 + 34 * Math.max(S.s2, 0) / big;
+    for (const fx of [-0.6, 0, 0.6]) { const x = cx + fx * hw; g += arrow(x, cy - hh - L1 - 4, x, cy - hh - 3, 'var(--acc)', 2.2) + arrow(x, cy + hh + L1 + 4, x, cy + hh + 3, 'var(--acc)', 2.2); }
+    if (S.s2 > 0.05) for (const fy of [-0.6, 0, 0.6]) { const y = cy + fy * hh; g += arrow(cx - hw - L2 - 4, y, cx - hw - 3, y, 'var(--mute)', 1.8) + arrow(cx + hw + L2 + 4, y, cx + hw + 3, y, 'var(--mute)', 1.8); }
+    g += MT(cx + 0.6 * hw + 8, cy - hh - L1 + 8, 'σ_1') + MT(cx + hw + 8, cy - 0.6 * hh - 8, 'σ_2');
+    // pendage θ : angle entre l'horizontale et le plan
+    const r = hw * 0.62, e2 = P(-r * Math.cos(th), -r * Math.sin(th));
+    g += `<line x1="${cx}" y1="${cy}" x2="${cx - r * 1.35}" y2="${cy}" style="stroke:var(--mute);stroke-dasharray:3 3"/>`;
+    if (th > 1e-3) g += `<path d="M${cx - r} ${cy} A${r} ${r} 0 0 0 ${e2[0]} ${e2[1]}" style="fill:none;stroke:var(--ink);stroke-width:1.4"/>`;
+    { const lm = P(-r * 1.2 * Math.cos(th / 2), -r * 1.2 * Math.sin(th / 2)); g += MT(lm[0] - 10, lm[1] + 10, 'θ', 15); }
+    // normale n et angle θ depuis σ1 (vertical)
+    const N = P(n[0] * hh * 0.75, n[1] * hh * 0.75), V = P(0, hh * 0.75);
+    g += `<line x1="${cx}" y1="${cy}" x2="${V[0]}" y2="${V[1]}" style="stroke:var(--mute);stroke-dasharray:3 3"/>` + arrow(cx, cy, N[0], N[1], 'var(--mute)', 1.4) + MT(N[0] - 16, N[1] - 4, 'n', 15);
+    const rn = hh * 0.42, en = P(rn * n[0], rn * n[1]);
+    g += `<path d="M${cx} ${cy - rn} A${rn} ${rn} 0 0 0 ${en[0]} ${en[1]}" style="fill:none;stroke:var(--mute);stroke-width:1.2"/>` + MT((cx + en[0]) / 2 - 12, cy - rn - 4, 'θ', 14);
+    // σ et τ sur la facette (forces exercées sur la facette inférieure)
+    const fp = [d[0] * s1 * 0.74, d[1] * s1 * 0.74], F = P(...fp), bigS = Math.max(S.s1, 1);
+    const ls = 18 + 40 * Math.abs(S.s) / bigS, lt = 18 + 40 * Math.abs(S.t) / bigS;
+    const o = P(fp[0] + n[0] * ls, fp[1] + n[1] * ls);
+    g += arrow(o[0], o[1], F[0], F[1], 'var(--acc)', 3) + MT(o[0] + 6, o[1] - 2, 'σ', 15);
+    if (Math.abs(S.t) > 1e-9) { const sg = Math.sign(S.t), te = P(fp[0] + sg * tc[0] * lt, fp[1] + sg * tc[1] * lt); g += arrow(F[0], F[1], te[0], te[1], 'var(--ink)', 2.5) + MT((F[0] + te[0]) / 2 + Math.sin(th) * 16 - 4, (F[1] + te[1]) / 2 + Math.cos(th) * 16 + 6, 'τ', 15); }
+    el.innerHTML = g;
+  };
+  const drawC = S => {
+    const W = cs.clientWidth, H = cs.clientHeight, p = 34;
+    const lo = 0, hi = Math.max(S.s1, 1), span = Math.max(hi - lo, 1e-6), R = Math.max(S.R, span * 0.05);
+    const k = Math.min((W - 2 * p) / span, (H - 2 * p) / (2 * R));
+    const X = v => p + (v - lo) * k + ((W - 2 * p) - span * k) / 2, Y = v => H / 2 - v * k;
+    const pt = (x, y, lab, c, r = 5) => { const dx = X(x) - X(S.c), dy = Y(y) - Y(0), dl = Math.hypot(dx, dy) || 1, ux = dl < 2 ? 0.7 : dx / dl, uy = dl < 2 ? -0.7 : dy / dl; return `<circle cx="${X(x)}" cy="${Y(y)}" r="${r}" style="fill:${c};stroke:var(--bg);stroke-width:1.5"/>` + MT(X(x) + ux * 17 - 6, Y(y) + uy * 17 + 6, lab, 15); };
+    let g = `<line x1="0" y1="${Y(0)}" x2="${W}" y2="${Y(0)}" style="stroke:var(--mute)"/>` + MT(W - 16, Y(0) - 10, 'σ');
+    if (X(0) > 2 && X(0) < W - 2) g += `<line x1="${X(0)}" y1="4" x2="${X(0)}" y2="${H - 4}" style="stroke:var(--mute)"/>` + MT(X(0) + 6, 18, 'τ (+)', 15) + MT(X(0) + 6, H - 8, 'τ (−)', 15);
+    g += `<circle cx="${X(S.c)}" cy="${Y(0)}" r="${S.R * k}" style="fill:none;stroke:var(--acc);stroke-width:2.5"/>`;
+    if (!pr()) g += `<line x1="${X(S.sx)}" y1="${Y(-S.tx)}" x2="${X(S.sy)}" y2="${Y(S.tx)}" style="stroke:var(--mute);stroke-dasharray:4 3"/>`;
+    g += `<line x1="${X(S.c)}" y1="${Y(0)}" x2="${X(S.s)}" y2="${Y(S.t)}" style="stroke:var(--hi);stroke-width:3"/>`;
+    if (!pr()) g += pt(S.sx, -S.tx, 'X', 'var(--mute)', 4) + pt(S.sy, S.tx, 'Y', 'var(--mute)', 4);
+    g += pt(S.s1, 0, 'σ_1', 'var(--acc)', 4) + pt(S.s2, 0, 'σ_2', 'var(--acc)', 4) + pt(S.s, S.t, 'A', 'var(--hi)', 7);
+    cs.innerHTML = g;
+  };
+  const upd = () => {
+    const S = st(), P = pr();
+    $('m-prc').hidden = !P; $('m-xyc').hidden = P; $('m-btn').hidden = P;
+    $('m-s1-v').textContent = f(+$('m-s1').value); $('m-s2-v').textContent = f(+$('m-s2').value); $('m-th1-v').textContent = f(+$('m-th1').value);
+    $('m-sxx-v').textContent = f(+$('m-sxx').value); $('m-syy-v').textContent = f(+$('m-syy').value); $('m-txy-v').textContent = f(+$('m-txy').value); $('m-th-v').textContent = f(+$('m-th').value);
+    (pr() ? drawSpec : drawEl)(S); drawC(S);
+    let o = `<span>Plan ${M('\\theta')} : ${M('\\sigma = ' + K(S.s))}, ${M('\\tau = ' + K(S.t))} MPa</span>`;
+    o += P ? `<span>Centre ${M('(\\sigma_1 + \\sigma_2)/2 = ' + K(S.c))}, rayon ${M('(\\sigma_1 - \\sigma_2)/2 = ' + K(S.R))} MPa</span>`
+           : `<span>${M('\\sigma_1 = ' + K(S.s1))}, ${M('\\sigma_2 = ' + K(S.s2))} MPa</span><span>Direction de ${M('\\sigma_1')} : ${M('\\theta = ' + K(S.tp) + '^\\circ')}</span><span>Invariants : ${M('\\sigma_{xx} + \\sigma_{yy} = ' + K(S.sx + S.sy))} ; ${M('\\sigma_{xx}\\sigma_{yy} - \\tau_{xy}^2 = ' + K(S.sx * S.sy - S.tx ** 2))}</span>`;
+    $('mohr-out').innerHTML = o;
+  };
+  document.querySelectorAll('#w-mohr input, #w-mohr select').forEach(i => i.addEventListener('input', upd));
+  $('m-ex').addEventListener('click', () => { $('m-sxx').value = 9.5; $('m-syy').value = 5; $('m-txy').value = 1; upd(); });
+  $('m-pr').addEventListener('click', () => { $('m-th').value = Math.round(st().tp * 2) / 2; upd(); });
+  document.addEventListener('katex-ready', upd);
+  watch(el, upd); watch(cs, upd);
+}
+
+/* ---------- 2.2 transformation 3D ---------- */
+{
+  const box = $('tr-in'), def = [[55, 0, 0], [0, 25, 0], [0, 0, 20]], N = ['x', 'y', 'z'];
+  box.innerHTML = def.map((r, i) => r.map((v, j) => `<input type="number" step="1" id="tr-${i}${j}" value="${v}" aria-label="sigma ${N[i]}${N[j]}" ${j < i ? 'disabled' : ''}>`).join('')).join('');
+  const inv = M => [M[0][0] + M[1][1] + M[2][2],
+    M[0][1] ** 2 + M[0][2] ** 2 + M[1][2] ** 2 - M[0][0] * M[1][1] - M[0][0] * M[2][2] - M[1][1] * M[2][2],
+    M[0][0] * M[1][1] * M[2][2] + 2 * M[0][1] * M[0][2] * M[1][2] - M[0][0] * M[1][2] ** 2 - M[1][1] * M[0][2] ** 2 - M[2][2] * M[0][1] ** 2];
+  const bm = (A, d) => '\\begin{bmatrix}' + A.map(r => r.map(v => f(v, d).replace(',', '{,}').replace('−', '-')).join(' & ')).join(' \\\\ ') + '\\end{bmatrix}';
+  const upd = () => {
+    for (let i = 0; i < 3; i++) for (let j = 0; j < i; j++) $(`tr-${i}${j}`).value = $(`tr-${j}${i}`).value;
+    const S = [0, 1, 2].map(i => [0, 1, 2].map(j => +$(`tr-${Math.min(i, j)}${Math.max(i, j)}`).value || 0));
+    const t = (+$('tr-th').value || 0) * D, l = (+$('tr-la').value || 0) * D;
+    const L = [[Math.cos(l), -Math.sin(l), 0], [Math.cos(t) * Math.sin(l), Math.cos(t) * Math.cos(l), -Math.sin(t)], [Math.sin(t) * Math.sin(l), Math.sin(t) * Math.cos(l), Math.cos(t)]];
+    const P = [0, 1, 2].map(i => [0, 1, 2].map(j => { let s = 0; for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++) s += L[i][a] * S[a][b] * L[j][b]; return s; }));
+    const I = inv(S), Ip = inv(P);
+    $('tr-out').innerHTML = `<p style="margin:0 0 6px">${M('\\mathbf{L} = ' + bm(L, 3))}</p><p style="margin:12px 0 6px">${M("\\boldsymbol{\\sigma}' = \\mathbf{L}\\boldsymbol{\\sigma}\\mathbf{L}^{\\mathrm{T}} = " + bm(P, 2))} MPa</p>` +
+      `<p style="margin:12px 0 0">${M('I_1 = ' + K(I[0]) + ' \\to ' + K(Ip[0]))}<br>${M('I_2 = ' + K(I[1]) + ' \\to ' + K(Ip[1]))}<br>${M('I_3 = ' + f(I[2], 0).replace('−', '-') + ' \\to ' + f(Ip[2], 0).replace('−', '-'))}</p>`;
+  };
+  /* figure : repère original et repère tourné */
+  const cv = $('tr-c'), ctx = cv.getContext('2d'); let yaw = -0.45, pitch = 0.38, drag = null;
+  const drawAx = () => {
+    const W = cv.clientWidth, H = cv.clientHeight, dpr = window.devicePixelRatio || 1;
+    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+    const C = { ink: col('--ink'), mute: col('--mute'), acc: col('--acc'), hi: col('--hi'), red: col('--red'), bg: col('--bg'), line: col('--line') };
+    const t = (+$('tr-th').value) * D, l = (+$('tr-la').value) * D, k = Math.min(W, H) * 0.4;
+    const pr = ([x, y, z]) => { const cy = Math.cos(yaw), sy = Math.sin(yaw), X = x * cy - y * sy, Y = x * sy + y * cy, cp = Math.cos(pitch), sp = Math.sin(pitch); return [W / 2 + Y * k, H * 0.58 - (z * cp - X * sp) * k]; };
+    const seg = (p, q, c, w, d = []) => { const A = pr(p), B = pr(q); ctx.strokeStyle = c; ctx.lineWidth = w; ctx.setLineDash(d); ctx.beginPath(); ctx.moveTo(...A); ctx.lineTo(...B); ctx.stroke(); ctx.setLineDash([]); };
+    const arr = (q, c, w) => { const A = pr([0, 0, 0]), B = pr(q), an = Math.atan2(B[1] - A[1], B[0] - A[0]), L = Math.hypot(B[0] - A[0], B[1] - A[1]); seg([0, 0, 0], q, c, w); if (L < 3) return; const h = Math.min(11, L * .35); ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(...B); ctx.lineTo(B[0] - h * Math.cos(an - .38), B[1] - h * Math.sin(an - .38)); ctx.lineTo(B[0] - h * Math.cos(an + .38), B[1] - h * Math.sin(an + .38)); ctx.closePath(); ctx.fill(); };
+    const lab = (q, s, c) => { const B = pr(q.map(v => v * 1.12)); CM(ctx, B[0] - 6, B[1] + 6, s, c, 17, C.bg); };
+    const ex = [Math.cos(l), -Math.sin(l), 0], ey = [Math.cos(t) * Math.sin(l), Math.cos(t) * Math.cos(l), -Math.sin(t)], ez = [Math.sin(t) * Math.sin(l), Math.sin(t) * Math.cos(l), Math.cos(t)];
+    // élément de roche tourné
+    if ($('tr-cube').checked) {
+      const h = 0.38, V = (a, b, c) => [0, 1, 2].map(i => h * (a * ex[i] + b * ey[i] + c * ez[i]));
+      const E = [[-1, -1, -1], [1, -1, -1], [1, 1, -1], [-1, 1, -1], [-1, -1, 1], [1, -1, 1], [1, 1, 1], [-1, 1, 1]].map(v => V(...v));
+      [[0, 1], [1, 2], [2, 3], [3, 0], [4, 5], [5, 6], [6, 7], [7, 4], [0, 4], [1, 5], [2, 6], [3, 7]].forEach(([i, j]) => seg(E[i], E[j], C.acc, 1, [3, 3]));
+    }
+    // repère original
+    [[[1, 0, 0], 'x (E)'], [[0, 1, 0], 'y (N)'], [[0, 0, 1], 'z']].forEach(([q, s]) => { arr(q, C.mute, 1.6); lab(q, s, C.mute); });
+    seg([-0.5, 0, 0], [0, 0, 0], C.line, 1); seg([0, -0.5, 0], [0, 0, 0], C.line, 1);
+    // arcs : lambda (autour de z, de x vers la projection de x') et theta (de z vers z')
+    const arc = (f, c, lbl) => { ctx.strokeStyle = c; ctx.lineWidth = 1.5; ctx.beginPath(); for (let i = 0; i <= 30; i++) { const P = pr(f(i / 30)); i ? ctx.lineTo(...P) : ctx.moveTo(...P); } ctx.stroke(); const m = pr(f(0.5)); CM(ctx, m[0] + 4, m[1] + 4, lbl, c, 15, C.bg); };
+    seg([0, 0, 0], [Math.sin(l), Math.cos(l), 0], C.mute, 1, [2, 3]);
+    if (Math.abs(l) > 1e-3) arc(u => [0.45 * Math.sin(u * l), 0.45 * Math.cos(u * l), 0], C.ink, 'λ');
+    if (Math.abs(t) > 1e-3) arc(u => [0.6 * Math.sin(u * t) * Math.sin(l), 0.6 * Math.sin(u * t) * Math.cos(l), 0.6 * Math.cos(u * t)], C.ink, 'θ');
+    // repère tourné
+    [[ex, "x'", C.acc], [ey, "y'", C.hi], [ez, "z'", C.red]].forEach(([q, s, c]) => { arr(q, c, 3); lab(q, s, c); });
+  };
+  cv.addEventListener('pointerdown', ev => { drag = [ev.clientX, ev.clientY, yaw, pitch]; cv.setPointerCapture(ev.pointerId); });
+  cv.addEventListener('pointermove', ev => { if (!drag) return; yaw = drag[2] + (ev.clientX - drag[0]) * 0.01; pitch = Math.max(-1.2, Math.min(1.4, drag[3] + (ev.clientY - drag[1]) * 0.01)); drawAx(); });
+  cv.addEventListener('pointerup', () => drag = null); cv.style.touchAction = 'none';
+  const all = () => { $('tr-th-v').textContent = f(+$('tr-th').value, 0); $('tr-la-v').textContent = f(+$('tr-la').value, 0); upd(); drawAx(); };
+  document.querySelectorAll('#w-tr input').forEach(i => i.addEventListener('input', all)); all(); watch(cv, drawAx);
+  $('tr-ex').addEventListener('click', () => { const v = { '00': 49.64, '01': 11.49, '02': 0, '11': 30.36, '12': 0, '22': 20 }; for (const k in v) $('tr-' + k).value = v[k]; $('tr-th').value = 25; $('tr-la').value = 45; all(); });
+}
+
+/* ---------- 2.3 espace des contraintes principales ---------- */
+{
+  const cv = $('oct-c'), ctx = cv.getContext('2d');
+  let yaw = -0.75, pitch = 0.45, drag = null;
+  const draw = () => {
+    const W = cv.clientWidth, H = cv.clientHeight, dpr = window.devicePixelRatio || 1;
+    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+    const s = [1, 2, 3].map(i => +$('o' + i).value); [1, 2, 3].forEach(i => $(`o${i}v`).textContent = f(s[i - 1], 0));
+    const C = { ink: col('--ink'), mute: col('--mute'), acc: col('--acc'), hi: col('--hi'), red: col('--red'), line: col('--line'), bg: col('--bg') };
+    const k = Math.min(W, H) / 225;
+    // world: sigma1 up, sigma2 / sigma3 on horizontal plane
+    const pr = ([a, b, c]) => {
+      let x = b, y = c, z = a; const cy = Math.cos(yaw), sy = Math.sin(yaw);
+      [x, y] = [x * cy - y * sy, x * sy + y * cy];
+      const cp = Math.cos(pitch), sp = Math.sin(pitch);
+      const zz = z * cp - y * sp;
+      return [W * 0.4 + x * k, H * 0.66 - zz * k];
+    };
+    const ln = (p, q, c, w = 1.5, d = []) => { const A = pr(p), B = pr(q); ctx.strokeStyle = c; ctx.lineWidth = w; ctx.setLineDash(d); ctx.beginPath(); ctx.moveTo(...A); ctx.lineTo(...B); ctx.stroke(); ctx.setLineDash([]); };
+    const tx = (p, t, c) => { const A = pr(p); CM(ctx, A[0] + 6, A[1] - 6, t, c, 16); };
+    const Lx = Math.max(110, s[0] + s[1] + s[2] + 15);
+    [[Lx, 0, 0, 'σ_1'], [0, Lx, 0, 'σ_2'], [0, 0, Lx, 'σ_3']].forEach(([a, b, c, t]) => { ln([0, 0, 0], [a, b, c], C.mute, 1.5); tx([a, b, c], t, C.ink); });
+    const I1 = s[0] + s[1] + s[2], so = I1 / 3, h = 120;
+    ln([-20, -20, -20], [h, h, h], C.mute, 1, [5, 4]); tx([h, h, h], 'σ_1 = σ_2 = σ_3', C.mute);
+    if (I1 > 0) { // plan pi passant par P
+      const a = [I1, 0, 0], b = [0, I1, 0], c = [0, 0, I1].map(v => v);
+      const A = pr(a), B = pr(b), Cc = pr(c);
+      ctx.fillStyle = C.acc; ctx.globalAlpha = 0.1; ctx.beginPath(); ctx.moveTo(...A); ctx.lineTo(...B); ctx.lineTo(...Cc); ctx.closePath(); ctx.fill(); ctx.globalAlpha = 1;
+      ctx.strokeStyle = C.acc; ctx.lineWidth = 1; ctx.stroke();
+    }
+    const r3 = Math.sqrt(3), pv = s.map(v => v / r3), sn = [so, so, so].map(v => v / r3);
+    const ar3 = (p, q, c, w) => { const A = pr(p), B = pr(q), an = Math.atan2(B[1] - A[1], B[0] - A[0]), L = Math.hypot(B[0] - A[0], B[1] - A[1]); if (L < 2) return; ctx.strokeStyle = c; ctx.fillStyle = c; ctx.lineWidth = w; ctx.setLineDash([]); ctx.beginPath(); ctx.moveTo(...A); ctx.lineTo(...B); ctx.stroke(); const h = Math.min(11, L * 0.4); ctx.beginPath(); ctx.moveTo(...B); ctx.lineTo(B[0] - h * Math.cos(an - 0.38), B[1] - h * Math.sin(an - 0.38)); ctx.lineTo(B[0] - h * Math.cos(an + 0.38), B[1] - h * Math.sin(an + 0.38)); ctx.closePath(); ctx.fill(); };
+    const mid = (p, q, dx, dy) => { const A = pr(p), B = pr(q); return [(A[0] + B[0]) / 2 + dx, (A[1] + B[1]) / 2 + dy]; };
+    ln([0, 0, 0], s, C.mute, 1, [3, 3]);
+    const H0 = [so, so, so], add = (u, v) => u.map((x, i) => x + v[i]), tv = pv.map((x, i) => x - sn[i]);
+    // vecteurs à l'origine, atténués
+    if ($('oct-vo').checked) { ctx.globalAlpha = 0.3; ar3([0, 0, 0], sn, C.acc, 2.5); ar3(sn, pv, C.hi, 2.5); ar3([0, 0, 0], pv, C.ink, 2); ctx.globalAlpha = 1; }
+    const showH = $('oct-vh').checked;
+    // vecteurs sur le plan octaédrique, au point H (axe hydrostatique ∩ plan π)
+    if (showH) {
+      // forces exercées sur la facette : compression positive -> flèches dirigées vers le plan
+      ln(add(H0, sn), add(H0, pv), C.mute, 1, [2, 3]); ln(add(H0, tv), add(H0, pv), C.mute, 1, [2, 3]);
+      ar3(add(H0, sn), H0, C.acc, 3); ar3(add(H0, tv), H0, C.hi, 3); ar3(add(H0, pv), H0, C.ink, 2.4);
+    }
+    { const HH = pr(H0); ctx.fillStyle = C.acc; ctx.beginPath(); ctx.arc(HH[0], HH[1], 4, 0, 7); ctx.fill(); CM(ctx, HH[0] - 20, HH[1] + 4, 'H', C.ink, 15); }
+    const P = pr(s); ctx.fillStyle = C.ink; ctx.beginPath(); ctx.arc(P[0], P[1], 4.5, 0, 7); ctx.fill(); CM(ctx, P[0] + 8, P[1] - 6, 'P', C.ink, 16);
+    const lab = (tip, t, c, w) => { const A = pr(H0), B = pr(tip); let ux = B[0] - A[0], uy = B[1] - A[1]; const L = Math.hypot(ux, uy) || 1; ux /= L; uy /= L; return [B[0] + ux * 12 - (ux < -0.3 ? w : ux < 0.3 ? w / 2 : 0), B[1] + uy * 12 + (uy > 0.3 ? 12 : uy > -0.3 ? 5 : 0)]; };
+    if (showH) {
+      { const q = lab(add(H0, sn), 'σ_{oct}', C.acc, 34); CM(ctx, q[0], q[1], 'σ_{oct}', C.acc, 17, C.bg); }
+      { const q = lab(add(H0, tv), 'τ_{oct}', C.ink, 34); CM(ctx, q[0], q[1], 'τ_{oct}', C.hi, 17, C.bg); }
+      { const q = lab(add(H0, pv), 'p', C.ink, 10); ctx.font = 'bold 18px KaTeX_Main, "Times New Roman", serif'; ctx.strokeStyle = C.bg; ctx.lineWidth = 4; ctx.strokeText('p', q[0], q[1]); ctx.fillStyle = C.ink; ctx.fillText('p', q[0], q[1]); }
+    }
+    const t = Math.sqrt((s[0] - s[1]) ** 2 + (s[1] - s[2]) ** 2 + (s[2] - s[0]) ** 2) / 3;
+    const I2 = -(s[0] * s[1] + s[1] * s[2] + s[0] * s[2]), J2 = 3 * so ** 2 + I2;
+    $('oct-out').innerHTML = `<span>${M('\\sigma_{oct} = I_1/3 = ' + K(so))} MPa</span><span>${M('\\tau_{oct} = ' + K(t))} MPa</span><span>${M('I_1 = ' + K(I1))}</span><span>${M('I_2 = ' + K(I2))}</span><span>${M('J_2 = ' + K(J2) + ' = \\tfrac{3}{2}\\tau_{oct}^2 = ' + K(1.5 * t * t))}</span>`;
+  };
+  ['o1', 'o2', 'o3', 'oct-vh', 'oct-vo'].forEach(i => $(i).addEventListener('input', draw));
+  cv.addEventListener('pointerdown', e => { drag = [e.clientX, e.clientY, yaw, pitch]; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', e => { if (!drag) return; yaw = drag[2] + (e.clientX - drag[0]) * 0.01; pitch = Math.max(-1.2, Math.min(1.2, drag[3] + (e.clientY - drag[1]) * 0.01)); draw(); });
+  cv.addEventListener('pointerup', () => drag = null);
+  cv.style.touchAction = 'none';
+  watch(cv, draw);
+}
+
+/* ---------- 3.1 cube ---------- */
+{
+  const svg = $('cube-svg'), sel = $('cu-m'), box = $('cu-p');
+  const P = {
+    iso: [['E', 'E', ' (MPa)', 35], ['nu', '\\nu', '', 0.15]],
+    ti: [['E', 'E', ' (MPa), plan d\u2019isotropie', 35], ['nu', '\\nu', '', 0.15], ['Ep', "E'", ' (MPa), selon z', 25], ['nup', "\\nu'", '', 0.15]],
+    ortho: [['Ex', 'E_x', ' (MPa)', 35], ['Ey', 'E_y', ' (MPa)', 30], ['Ez', 'E_z', ' (MPa)', 25], ['nyx', '\\nu_{yx}', '', 0.15], ['nzx', '\\nu_{zx}', '', 0.15], ['nzy', '\\nu_{zy}', '', 0.15]]
+  };
+  const build = () => { box.innerHTML = P[sel.value].map(([k, l, u, v]) => `<label><span>${M(l)}${u}</span><input type="number" id="cu-${k}" value="${v}" step="${v < 1 ? 0.01 : 1}"></label>`).join(''); box.querySelectorAll('input').forEach(i => i.addEventListener('input', draw)); draw(); };
+  const v = k => +$('cu-' + k).value;
+  const Smat = () => {
+    const m = sel.value;
+    if (m === 'iso') { const E = v('E'), n = v('nu'); return [[1 / E, -n / E, -n / E], [-n / E, 1 / E, -n / E], [-n / E, -n / E, 1 / E]]; }
+    if (m === 'ti') { const E = v('E'), n = v('nu'), Ep = v('Ep'), np = v('nup'); return [[1 / E, -n / E, -np / Ep], [-n / E, 1 / E, -np / Ep], [-np / Ep, -np / Ep, 1 / Ep]]; }
+    const Ex = v('Ex'), Ey = v('Ey'), Ez = v('Ez'), a = v('nyx'), b = v('nzx'), c = v('nzy');
+    return [[1 / Ex, -a / Ey, -b / Ez], [-a / Ey, 1 / Ey, -c / Ez], [-b / Ez, -c / Ez, 1 / Ez]];
+  };
+  function draw() {
+    if (!$('cu-' + P[sel.value][0][0])) return;
+    const s = +$('cu-s').value || 0, amp = +$('cu-a').value; $('cu-av').textContent = f(amp, 1);
+    const S = Smat(), e = S.map(r => s * (r[0] + r[1] + r[2]));
+    const W = svg.clientWidth, H = svg.clientHeight, L = Math.min(W, H) * 0.42;
+    const c30 = Math.cos(30 * D), s30 = 0.5, ox = W / 2, oy = H * 0.66;
+    const pj = (x, y, z) => [ox + (x - y) * c30 * L * 0.75, oy + (x + y) * s30 * L * 0.75 - z * L * 0.95];
+    const box3 = (a, b, c) => { const V = (x, y, z) => pj(x * a - a / 2, y * b - b / 2, z * c).join(' '); return { top: `M${V(0, 0, 1)} L${V(1, 0, 1)} L${V(1, 1, 1)} L${V(0, 1, 1)}Z`, fx: `M${V(1, 0, 0)} L${V(1, 1, 0)} L${V(1, 1, 1)} L${V(1, 0, 1)}Z`, fy: `M${V(0, 1, 0)} L${V(1, 1, 0)} L${V(1, 1, 1)} L${V(0, 1, 1)}Z` }; };
+    const d = e.map(x => Math.max(0.05, 1 - x * amp));
+    const B0 = box3(1, 1, 1), B = box3(d[0], d[1], d[2]);
+    let g = `<path d="${B.fx}" style="fill:var(--acc);opacity:.55"/><path d="${B.fy}" style="fill:var(--acc);opacity:.8"/><path d="${B.top}" style="fill:var(--acc);opacity:.35"/>`;
+    g += ['top', 'fx', 'fy'].map(k => `<path d="${B0[k]}" style="fill:none;stroke:var(--ink);stroke-dasharray:4 4"/>`).join('');
+    const ax = (x, y, z, t) => { const a = pj(0, 0, 0), b = pj(x, y, z); return arrow(a[0], a[1], b[0], b[1], 'var(--mute)', 1.2) + T(b[0] + 4, b[1] + 4, t); };
+    g = `<g transform="translate(${-W * 0.0} 0)">${g}</g>`;
+    const o = pj(-0.95, -0.95, 0);
+    const O = pj(0, 0, 0), A = (x, y, z, t) => { const b = pj(x, y, z), a0 = [28, H - 24], b0 = [a0[0] + (b[0] - O[0]) * 0.5, a0[1] + (b[1] - O[1]) * 0.5]; return arrow(a0[0], a0[1], b0[0], b0[1], 'var(--mute)', 1.2) + MT(b0[0] + 3, b0[1] + 5, t, 15); };
+    g += A(0.35, 0, 0, 'x') + A(0, 0.35, 0, 'y') + A(0, 0, 0.35, 'z');
+    svg.innerHTML = g;
+    const ev = 1 - (1 - e[0]) * (1 - e[1]) * (1 - e[2]);
+    $('cube-out').innerHTML = `<span>${M('\\varepsilon_{xx} = ' + K(e[0] * 100) + '\\,\\%')}</span><span>${M('\\varepsilon_{yy} = ' + K(e[1] * 100) + '\\,\\%')}</span><span>${M('\\varepsilon_{zz} = ' + K(e[2] * 100) + '\\,\\%')}</span><span>${M('\\varepsilon_v = ' + K(ev * 100) + '\\,\\%')} (exacte)</span><span>${M('\\varepsilon_{xx} + \\varepsilon_{yy} + \\varepsilon_{zz} = ' + K((e[0] + e[1] + e[2]) * 100) + '\\,\\%')}</span>`;
+  }
+  sel.addEventListener('change', build); $('cu-s').addEventListener('input', draw); $('cu-a').addEventListener('input', draw);
+  build(); watch(svg, draw);
+}
+
+/* ---------- 2.4 équilibre du carré ---------- */
+{
+  const svg = $('eq-svg'), cs = $('eq-case'), A = $('eq-a');
+  const fns = { lin: a => [y => a * y, x => a * x], quad: () => [y => y * y, x => x * x], bad: a => [null, null] };
+  const S = 0.1, N = 200;
+  const integ = (f, a, b) => { let s = 0, h = (b - a) / N; for (let i = 0; i <= N; i++) { const w = i === 0 || i === N ? 1 : (i % 2 ? 4 : 2); s += w * f(a + i * h); } return s * h / 3; };
+  const draw = () => {
+    const c = cs.value, a = +A.value; $('eq-al').hidden = c === 'quad'; $('eq-av').textContent = f(a, 1);
+    // σxx(x, y) et σyy(x, y)
+    let sxx, syy, dsx, dsy;
+    if (c === 'lin') { sxx = (x, y) => a * y; syy = (x, y) => a * x; dsx = '0'; dsy = '0'; }
+    else if (c === 'quad') { sxx = (x, y) => y * y; syy = (x, y) => x * x; dsx = '0'; dsy = '0'; }
+    else { sxx = (x, y) => a * x; syy = (x, y) => a * y; dsx = K(a); dsy = K(a); }
+    // résultantes (par unité d'épaisseur) et lignes d'action
+    const FL = integ(y => sxx(0, y), 0, S), FR = integ(y => sxx(S, y), 0, S), FB = integ(x => syy(x, 0), 0, S), FT = integ(x => syy(x, S), 0, S);
+    const cen = (g, F) => Math.abs(F) > 1e-12 ? integ(t => t * g(t), 0, S) / F : S / 2;
+    const yL = cen(y => sxx(0, y), FL), yR = cen(y => sxx(S, y), FR), xB = cen(x => syy(x, 0), FB), xT = cen(x => syy(x, S), FT);
+    const Fx = FL - FR, Fy = FB - FT, xc = S / 2;
+    const Mz = -(yL - xc) * FL + (yR - xc) * FR + (xB - xc) * FB - (xT - xc) * FT;
+    // dessin
+    const W = svg.clientWidth, H = svg.clientHeight, side = Math.min(W, H) * 0.5, ox = (W - side) / 2, oy = (H + side) / 2;
+    const P = (x, y) => [ox + x / S * side, oy - y / S * side];
+    let big = 1e-9; for (let i = 0; i <= 10; i++) { const t = i / 10 * S; big = Math.max(big, Math.abs(sxx(0, t)), Math.abs(sxx(S, t)), Math.abs(syy(t, 0)), Math.abs(syy(t, S))); }
+    const Lmax = side * 0.32, len = v => v / big * Lmax;
+    let g = `<rect x="${ox}" y="${oy - side}" width="${side}" height="${side}" style="fill:var(--plane);stroke:var(--ink);stroke-width:1.5"/>`;
+    for (let i = 1; i < 10; i++) {
+      const t = i / 10 * S;
+      // face gauche (x = 0) : compression -> vers +x
+      let v = sxx(0, t), p = P(0, t); if (Math.abs(v) > 1e-12) g += v > 0 ? arrow(p[0] - len(v) - 2, p[1], p[0] - 2, p[1], 'var(--acc)', 1.6) : arrow(p[0] - 2, p[1], p[0] - 2 + len(v), p[1], 'var(--red)', 1.6);
+      v = sxx(S, t); p = P(S, t); if (Math.abs(v) > 1e-12) g += v > 0 ? arrow(p[0] + len(v) + 2, p[1], p[0] + 2, p[1], 'var(--acc)', 1.6) : arrow(p[0] + 2, p[1], p[0] + 2 - len(v), p[1], 'var(--red)', 1.6);
+      v = syy(t, 0); p = P(t, 0); if (Math.abs(v) > 1e-12) g += v > 0 ? arrow(p[0], p[1] + len(v) + 2, p[0], p[1] + 2, 'var(--acc)', 1.6) : arrow(p[0], p[1] + 2, p[0], p[1] + 2 - len(v), 'var(--red)', 1.6);
+      v = syy(t, S); p = P(t, S); if (Math.abs(v) > 1e-12) g += v > 0 ? arrow(p[0], p[1] - len(v) - 2, p[0], p[1] - 2, 'var(--acc)', 1.6) : arrow(p[0], p[1] - 2, p[0], p[1] - 2 + len(v), 'var(--red)', 1.6);
+    }
+    // résultantes
+    const Fm = Math.max(Math.abs(FL), Math.abs(FR), Math.abs(FB), Math.abs(FT), 1e-12), RL = F => 18 + 30 * Math.abs(F) / Fm;
+    const res = (x, y, dx, dy, F) => { if (Math.abs(F) < 1e-12) return ''; const p = P(x, y), l = RL(F), s = Math.sign(F); return s > 0 ? arrow(p[0] - dx * l, p[1] - dy * l, p[0], p[1], 'var(--ink)', 3.2) : arrow(p[0], p[1], p[0] - dx * l, p[1] - dy * l, 'var(--ink)', 3.2); };
+    // place les résultantes à l'intérieur du carré, sur la ligne d'action
+    g += res(S * 0.35, yL, 1, 0, FL) + res(S * 0.65, yR, -1, 0, FR) + res(xB, S * 0.35, 0, -1, FB) + res(xT, S * 0.65, 0, 1, FT);
+    g += MT(ox - 14, oy + 18, '0', 13) + MT(ox + side - 10, oy + 18, '0,1', 13) + MT(ox - 30, oy - side + 4, '0,1', 13) + MT(ox + side + 26, oy + 4, 'x', 15) + MT(ox - 4, oy - side - 24, 'y', 15);
+    svg.innerHTML = g;
+    const e = v => Math.abs(v) < 1e-12 ? '0' : v.toExponential(2).replace('.', '{,}').replace(/e([+-])(\d+)/, (m, s, d) => `\\times 10^{${s === '-' ? '-' : ''}${d}}`).replace('-', '-');
+    const ok = Math.abs(Fx) < 1e-9 && Math.abs(Fy) < 1e-9 && Math.abs(Mz) < 1e-9;
+    $('eq-out').innerHTML = `<p style="margin:0 0 6px">${M('\\partial\\sigma_{xx}/\\partial x = ' + dsx)}, ${M('\\partial\\sigma_{yy}/\\partial y = ' + dsy)}</p>` +
+      `<p style="margin:0 0 6px">Faces normales à ${M('x')} : ${M('F_{x=0} = ' + e(FL))}, ${M('F_{x=0{,}1} = ' + e(FR))}</p>` +
+      `<p style="margin:0 0 6px">Faces normales à ${M('y')} : ${M('F_{y=0} = ' + e(FB))}, ${M('F_{y=0{,}1} = ' + e(FT))}</p>` +
+      `<p style="margin:0 0 6px">${M('\\sum F_x = ' + e(Fx))}, ${M('\\sum F_y = ' + e(Fy))}, ${M('\\sum M = ' + e(Mz))}</p>` +
+      `<p style="margin:0;font-weight:600;color:${ok ? 'var(--acc)' : 'var(--red)'}">${ok ? 'Équilibre vérifié' : 'Pas d\u2019équilibre sans force de volume'}</p>`;
+  };
+  cs.addEventListener('change', draw); A.addEventListener('input', draw); watch(svg, draw); document.addEventListener('katex-ready', draw);
+}
+
+/* ---------- 2.5 gradient du déplacement ---------- */
+{
+  const svg = $('def-svg'), ids = ['d-xx', 'd-xy', 'd-yx', 'd-yy'], sh = $('d-show');
+  const pres = { uni: [-0.15, 0, 0, 0.05], pure: [0, 0.12, 0.12, 0], simple: [0, 0.24, 0, 0], rot: [0, -0.2, 0.2, 0] };
+  const draw = () => {
+    const [gxx, gxy, gyx, gyy] = ids.map(i => +$(i).value); ids.forEach(i => $(i + '-v').textContent = f(+$(i).value, 2));
+    // gradient G = [[dux/dx, dux/dy],[duy/dx, duy/dy]]; partie symétrique et antisymétrique
+    const sym = [[gxx, (gxy + gyx) / 2], [(gxy + gyx) / 2, gyy]], w = (gxy - gyx) / 2, anti = [[0, w], [-w, 0]];
+    const G = sh.value === 'tot' ? [[gxx, gxy], [gyx, gyy]] : sh.value === 'eps' ? sym : anti;
+    const W = svg.clientWidth, H = svg.clientHeight, s = Math.min(W, H) * 0.5, ox = W * 0.3, oy = H * 0.72;
+    const P = ([x, y]) => [ox + x * s, oy - y * s], def = ([x, y]) => [x + G[0][0] * x + G[0][1] * y, y + G[1][0] * x + G[1][1] * y];
+    const sq = [[0, 0], [1, 0], [1, 1], [0, 1]], pth = pts => 'M' + pts.map(p => P(p).join(' ')).join(' L') + 'Z';
+    let g = `<line x1="${ox - 20}" y1="${oy}" x2="${ox + s * 1.6}" y2="${oy}" style="stroke:var(--line)"/><line x1="${ox}" y1="${oy + 20}" x2="${ox}" y2="${oy - s * 1.6}" style="stroke:var(--line)"/>` + MT(ox + s * 1.6 + 4, oy + 5, 'x', 15) + MT(ox - 5, oy - s * 1.6 - 8, 'y', 15);
+    g += `<path d="${pth(sq)}" style="fill:none;stroke:var(--mute);stroke-dasharray:4 4"/>`;
+    g += `<path d="${pth(sq.map(def))}" style="fill:var(--acc);fill-opacity:.18;stroke:var(--acc);stroke-width:2.2"/>`;
+    const lab = [['O', [0, 0], -16, 16], ['B', [1, 0], 6, 16], ['A', [0, 1], -16, -4]];
+    for (const [n, p, dx, dy] of lab) { const a = P(p), b = P(def(p)); g += `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" style="stroke:var(--ink);stroke-width:1"/>` + `<circle cx="${b[0]}" cy="${b[1]}" r="3.5" style="fill:var(--red)"/>` + MT(a[0] + dx, a[1] + dy, n, 15); }
+    svg.innerHTML = g;
+    const exx = -gxx, eyy = -gyy, exy = -(gxy + gyx) / 2, wyx = (gyx - gxy) / 2;
+    $('def-out').innerHTML = `<span>${M('\\varepsilon_{xx} = -\\partial u_x/\\partial x = ' + K(exx))}</span><span>${M('\\varepsilon_{yy} = ' + K(eyy))}</span><span>${M('\\varepsilon_{xy} = ' + K(exy))}</span><span>${M('\\gamma_{xy} = ' + K(2 * exy))}</span><span>${M('\\omega_{yx} = ' + K(wyx) + '\\ \\text{rad}')}</span><span>${M('\\varepsilon_v \\approx \\varepsilon_{xx} + \\varepsilon_{yy} = ' + K(exx + eyy))}</span>`;
+  };
+  ids.forEach(i => $(i).addEventListener('input', draw)); sh.addEventListener('change', draw);
+  document.querySelectorAll('#w-def button[data-p]').forEach(b => b.addEventListener('click', () => { pres[b.dataset.p].forEach((v, i) => $(ids[i]).value = v); draw(); }));
+  watch(svg, draw); document.addEventListener('katex-ready', draw);
+}
+
+}
+
+</script>
+</body>
+</html>
